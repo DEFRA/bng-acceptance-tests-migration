@@ -1,3 +1,4 @@
+/* global browser, $, expect */
 // for attatchments https://github.com/webdriverio-community/wdio-cucumberjs-json-reporter#attachment
 // https://www.npmjs.com/package/cucumber-html-reporter
 // import cucumberJson from "wdio-cucumberjs-json-reporter";
@@ -274,6 +275,33 @@ exports.config = {
    * @param {Object}         browser      instance of created browser/device session
    */
   before: async () => {
+    // Clicking a button that submits a form starts loading the next page, but WebDriver does not
+    // wait for that page before the next command runs. Steps that click Continue and then check
+    // or use the next page would act on the old one. Make those clicks wait for the next page.
+    // Other clicks, such as on radios, checkboxes and links, are unchanged.
+    await browser.overwriteCommand('click', async function (originalClick, options) {
+      await this.waitForExist()
+      const submitsForm = await browser.execute(el => Boolean(el.form) && el.type === 'submit', this)
+      if (!submitsForm) {
+        return originalClick(options)
+      }
+      const page = await browser.execute(() => {
+        document.documentElement.dataset.wdioPage = String(Math.random())
+        return document.documentElement.dataset.wdioPage
+      })
+      const result = await originalClick(options)
+      await browser.waitUntil(async () => {
+        try {
+          return await browser.execute(marker => document.readyState === 'complete' &&
+            document.documentElement.dataset.wdioPage !== marker, page)
+        } catch (err) {
+          // The old page went away while the check ran, so the next page is still loading.
+          return false
+        }
+      }, { timeout: 30000, timeoutMsg: 'The next page did not load within 30 seconds of clicking a submit button' })
+      return result
+    }, true)
+
     // browser.setCookies([{name: 'seen_cookie_message', value: 'true'}])
     const loginPage = require('../features/page_objects/login.page')
     const username = process.env.BNG_FE_LOGIN_USER
@@ -289,14 +317,17 @@ exports.config = {
     // Navigate to the login page URL
     await browser.url(startPageUrl)
     await $('h1').waitForExist()
-    // assert against the page title
-    await expect(await browser.getTitle()).toContain(loginPage.titleText)
 
-    // Log in the user before the feature
-    await loginPage.login(username, password)
+    if ((await browser.getTitle()).includes(loginPage.titleText)) {
+      // Deployed environments redirect /signin to Government Gateway, so log in there
+      await loginPage.login(username, password)
 
-    // And I am logged in to the service
-    await loginPage.isLoggedIn()
+      // And I am logged in to the service
+      await loginPage.isLoggedIn()
+    } else {
+      // A local webapp with DEFRA_ID_MOCK set signs in straight away
+      await expect(browser).toHaveTitle('Manage biodiversity gains', { containing: true })
+    }
   },
   /**
    * Runs before a WebdriverIO command gets executed.
@@ -330,7 +361,7 @@ exports.config = {
         fs.unlinkSync(filePath)
       })
     }
-  },
+  }
   /**
    *
    * Runs before a Cucumber Step.
@@ -376,10 +407,10 @@ exports.config = {
    * @param {String}                   uri      path to feature file
    * @param {GherkinDocument.IFeature} feature  Cucumber feature object
    */
-  afterFeature: function (uri, feature) {
-    // reload browser session for long runs
-    browser.reloadSession()
-  }
+  // Each feature file already runs in its own worker with a new browser session. Reloading the
+  // session here raced with the worker shutting the browser down, and failed the feature.
+  // afterFeature: function (uri, feature) {
+  // }
 
   /**
    * Runs after a WebdriverIO command gets executed

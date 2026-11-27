@@ -27,7 +27,7 @@ When('I choose to upload a {string} metric file', async (version) => {
   }
 
   remoteFilePath = await browser.uploadFile(filePath)
-  browser.url(uploadPage.path)
+  await browser.url(uploadPage.path)
 
   // get the filename for assertions
   const group = filePath.split('\\')

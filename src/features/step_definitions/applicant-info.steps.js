@@ -37,13 +37,13 @@ Given('confirm the {string} details are correct', async (section) => {
   switch (section) {
     case 'applicant-info': {
     // assert against the page title
-      expect(await browser.getTitle()).toContain(checkApplicantInfoPage.titleText)
+      await expect(browser).toHaveTitle(checkApplicantInfoPage.titleText, { containing: true })
       await checkApplicantInfoPage.continueButton.click()
       break
     }
     case 'combined-case-applicant-info': {
     // assert against the page title
-      expect(await browser.getTitle()).toContain(combinedCaseCheckApplicantInfoPage.titleText)
+      await expect(browser).toHaveTitle(combinedCaseCheckApplicantInfoPage.titleText, { containing: true })
       await combinedCaseCheckApplicantInfoPage.continueButton.click()
       break
     }
@@ -55,7 +55,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
     case 'landowner': {
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(agentActingForClientPage.titleText)
+      await expect(browser).toHaveTitle(agentActingForClientPage.titleText, { containing: true })
 
       // Are you an agent acting on behalf of a client? Yes
       await agentActingForClientPage.radioYes.click()
@@ -63,7 +63,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(checkAccountDetailsPage.titleText)
+      await expect(browser).toHaveTitle(checkAccountDetailsPage.titleText, { containing: true })
 
       // Check your Defra account details are up to date
       await checkAccountDetailsPage.confirmAccountDetailsChkBox.click()
@@ -71,7 +71,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(isClientIndividualorOrgPage.titleText)
+      await expect(browser).toHaveTitle(isClientIndividualorOrgPage.titleText, { containing: true })
 
       // Is your client an individual or organisation?
       await isClientIndividualorOrgPage.radioIndividual.click()
@@ -79,7 +79,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsNamePage.titleText)
+      await expect(browser).toHaveTitle(clientsNamePage.titleText, { containing: true })
 
       // What is your client's name?
       await clientsNamePage.addFirstName(firstname)
@@ -88,7 +88,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(isClientAddressUkPage.titleText)
+      await expect(browser).toHaveTitle(isClientAddressUkPage.titleText, { containing: true })
 
       // Is your client's address in the UK?
       await isClientAddressUkPage.radioYes.click()
@@ -96,7 +96,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsUkAddressPage.titleText)
+      await expect(browser).toHaveTitle(clientsUkAddressPage.titleText, { containing: true })
 
       // What is your client's address?
       await clientsUkAddressPage.addAddr1(addr1)
@@ -106,7 +106,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsEmailPage.titleText)
+      await expect(browser).toHaveTitle(clientsEmailPage.titleText, { containing: true })
 
       // What is your client's email address?
       await clientsEmailPage.addEmailAddress(email)
@@ -114,7 +114,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsPhoneNumberPage.titleText)
+      await expect(browser).toHaveTitle(clientsPhoneNumberPage.titleText, { containing: true })
 
       // What is your client's phone number?
       await clientsPhoneNumberPage.addPhone(phonenumber)
@@ -127,23 +127,23 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
     }
     case 'developer': {
       // Are you an agent acting on behalf of a client? No
-      expect(await browser.getTitle()).toContain(developerAgentActingForClientPage.titleText)
+      await expect(browser).toHaveTitle(developerAgentActingForClientPage.titleText, { containing: true })
       await developerAgentActingForClientPage.radioNo.click()
       await developerAgentActingForClientPage.continueButton.click()
 
       // Are you the landowner or leaseholder? Yes
-      expect(await browser.getTitle()).toContain(developerLandownerOrLeaseHolder.titleText)
+      await expect(browser).toHaveTitle(developerLandownerOrLeaseHolder.titleText, { containing: true })
       await developerLandownerOrLeaseHolder.radioYes.click()
       await developerLandownerOrLeaseHolder.continueButton.click()
 
       // Is your client an individual or organisation? Individual
-      expect(await browser.getTitle()).toContain(developerIsClientIndividualorOrgPage.titleText)
+      await expect(browser).toHaveTitle(developerIsClientIndividualorOrgPage.titleText, { containing: true })
       await developerIsClientIndividualorOrgPage.radioIndividual.click()
       await developerIsClientIndividualorOrgPage.continueButton.click()
       // Todo change the continue selector back for consistency
 
       // Check your Defra account details are up to date?
-      expect(await browser.getTitle()).toContain(developerCheckAccountDetailsPage.titleText)
+      await expect(browser).toHaveTitle(developerCheckAccountDetailsPage.titleText, { containing: true })
       await developerCheckAccountDetailsPage.confirmAccountDetailsChkBox.click()
       await developerCheckAccountDetailsPage.continueButton.click()
       break
@@ -151,7 +151,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
     case 'combined-case': {
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(combinedCaseAgentActingForClientPage.titleText)
+      await expect(browser).toHaveTitle(combinedCaseAgentActingForClientPage.titleText, { containing: true })
 
       // Are you an agent acting on behalf of a client? Yes
       await combinedCaseAgentActingForClientPage.radioYes.click()
@@ -159,7 +159,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(checkAccountDetailsPage.titleText)
+      await expect(browser).toHaveTitle(checkAccountDetailsPage.titleText, { containing: true })
 
       // Check your Defra account details are up to date
       await checkAccountDetailsPage.confirmAccountDetailsChkBox.click()
@@ -167,7 +167,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(isClientIndividualorOrgPage.titleText)
+      await expect(browser).toHaveTitle(isClientIndividualorOrgPage.titleText, { containing: true })
 
       // Is your client an individual or organisation?
       await isClientIndividualorOrgPage.radioIndividual.click()
@@ -175,7 +175,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsNamePage.titleText)
+      await expect(browser).toHaveTitle(clientsNamePage.titleText, { containing: true })
 
       // What is your client's name?
       await clientsNamePage.addFirstName(firstname)
@@ -184,7 +184,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(isClientAddressUkPage.titleText)
+      await expect(browser).toHaveTitle(isClientAddressUkPage.titleText, { containing: true })
 
       // Is your client's address in the UK?
       await isClientAddressUkPage.radioYes.click()
@@ -192,7 +192,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsUkAddressPage.titleText)
+      await expect(browser).toHaveTitle(clientsUkAddressPage.titleText, { containing: true })
 
       // What is your client's address?
       await clientsUkAddressPage.addAddr1(addr1)
@@ -202,7 +202,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsEmailPage.titleText)
+      await expect(browser).toHaveTitle(clientsEmailPage.titleText, { containing: true })
 
       // What is your client's email address?
       await clientsEmailPage.addEmailAddress(email)
@@ -210,7 +210,7 @@ async function completeApplicantInfoSection (firstname, lastname, journey, addr1
 
       // assert against the page title
       await $('h1').waitForExist({ timeout: 5000 })
-      expect(await browser.getTitle()).toContain(clientsPhoneNumberPage.titleText)
+      await expect(browser).toHaveTitle(clientsPhoneNumberPage.titleText, { containing: true })
 
       // What is your client's phone number?
       await clientsPhoneNumberPage.addPhone(phonenumber)

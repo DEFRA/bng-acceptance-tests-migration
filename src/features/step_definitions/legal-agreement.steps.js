@@ -65,12 +65,12 @@ Given('I am informed I have to add all {string} files', async (legalType) => {
 
   switch (legalType) {
     case 'Conservation covenant': {
-      expect(await browser.getTitle()).toContain(needAddAllLegalFilesCCPage.titleText)
+      await expect(browser).toHaveTitle(needAddAllLegalFilesCCPage.titleText, { containing: true })
       await needAddAllLegalFilesCCPage.continueButton.click()
       break
     }
     case 'Planning obligation': {
-      expect(await browser.getTitle()).toContain(needAddAllLegalFilesPage.titleText)
+      await expect(browser).toHaveTitle(needAddAllLegalFilesPage.titleText, { containing: true })
       await needAddAllLegalFilesPage.continueButton.click()
       break
     }
@@ -105,7 +105,7 @@ When('I add the local planning authority as {string}', async (lpa) => {
 When('I choose to add another legal party of {string} with a role of {string}', async (fullname, role) => {
   // assert against the page title
   await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(legalPartyListPage.titleText)
+  await expect(browser).toHaveTitle(legalPartyListPage.titleText, { containing: true })
   // select to add another legal party
   await legalPartyListPage.radioYes.click()
   await legalPartyListPage.continueButton.click()
@@ -118,7 +118,7 @@ Then('I can should see the number of legal parties in the title as {string}', as
   await $('h1').waitForExist({ timeout: 5000 })
 
   // assert against the page title
-  expect(await browser.getTitle()).toContain(number)
+  await expect(browser).toHaveTitle(number, { containing: true })
 })
 
 When('I confirm the legal party role as a {string}', async (role) => {
@@ -246,7 +246,7 @@ async function confirmLegalFilesAllAdded (option) {
 
 async function checkPageTitle (expectedTitle) {
   await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(expectedTitle)
+  await expect(browser).toHaveTitle(expectedTitle, { containing: true })
 }
 
 // Helper function to select an option and continue
@@ -274,7 +274,7 @@ async function addResponsibleBody (fullname) {
 async function addOrganisationName (fullname) {
   // assert against the page title
   await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(addLandownerOrganisationCCPage.titleText)
+  await expect(browser).toHaveTitle(addLandownerOrganisationCCPage.titleText, { containing: true })
 
   // add the organisation name
   await addLandownerOrganisationCCPage.organisationName.addValue(fullname)

@@ -8,7 +8,7 @@ const checkAndSubmitPage = new CheckAndSubmitPage()
 Given('I have agreed to the terms and conditions', async () => {
   // assert against the page title
   await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(checkAndSubmitPage.titleText)
+  await expect(browser).toHaveTitle(checkAndSubmitPage.titleText, { containing: true })
   await checkAndSubmitPage.confirmTermsAndConditionsChkBox.click()
 })
 

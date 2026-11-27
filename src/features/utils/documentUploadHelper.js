@@ -139,7 +139,7 @@ async function uploadFileForDocument (UploadPage, filePath) {
   const filename = basename(group[group.length - 1])
 
   // open the upload url page
-  browser.url(UploadPage.path);
+  await browser.url(UploadPage.path);
 
   await UploadPage.govFileUpload.waitForExist({ timeout: 5000 })
 
