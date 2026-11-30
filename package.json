@@ -29,6 +29,6 @@
         "standard": "^17.1.2"
     },
     "dependencies": {
-        "chromedriver": "^121.0.2"
+        "chromedriver": "^158.0.1"
     }
 }
