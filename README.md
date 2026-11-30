@@ -73,6 +73,18 @@ Each npm script runs the scenarios with one tag:
 
 `@skip()` skips a scenario, feature or step. `npm run test:ci '<tag>'` runs the tests with the settings meant for CI: up to 10 browsers at once, and JUnit reports.
 
+## Test browsers and their temporary files
+
+Each run keeps its browsers' profiles, uploads and logs in a folder of its own, `bng-acceptance-tests-<random characters>` in your system's temporary folder. When the run ends, it stops the browsers and chromedrivers it started, then deletes that folder. It does this whether the tests pass or fail, and when you stop the run with Ctrl+C or a test worker crashes. Your own Chrome windows are not touched.
+
+A run that is killed outright, for example with `kill -9`, cannot clean up after itself. Runs from before this was added also left test browsers running, and left their profiles in the temporary folder, at up to 150 MB each. To clear them up, when no tests are running:
+
+```sh
+pkill -f -- '--enable-automation'; pkill -f 'chromedriver --port'; find "${TMPDIR:-/tmp}" -maxdepth 1 \( -name 'org.chromium.Chromium.scoped_dir.*' -o -name 'bng-acceptance-tests-*' \) -exec rm -rf {} +
+```
+
+This stops every browser that WebdriverIO or another test tool started, and every chromedriver. It does not stop the Chrome you browse with.
+
 ## Continuous integration
 
 ### What happened before
