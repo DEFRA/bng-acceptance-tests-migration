@@ -4,7 +4,85 @@
 // import cucumberJson from "wdio-cucumberjs-json-reporter";
 const path = require('path')
 const fs = require('fs')
+const os = require('os')
+const { execFileSync } = require('child_process')
 const downloadDir = path.resolve(process.cwd(), './src/TestFiles/downloads')
+
+// Each run gives its browsers a folder of its own, for their profiles, temporary files and driver
+// logs. When the run ends, however it ends, it stops any browser or chromedriver still using that
+// folder, then deletes the folder. Without this, test browsers and their profiles pile up:
+// WebdriverIO kills chromedriver as soon as a session ends, before chromedriver has deleted the
+// browser's profile, and a worker that crashes leaves its browser and chromedriver running.
+// Only processes started with this run's folder in their arguments are stopped, so other Chrome
+// windows and other test runs are left alone.
+const RUN_DIR_VARIABLE = 'BNG_ACCEPTANCE_RUN_DIR'
+const systemTempDir = os.tmpdir()
+let runDir
+
+function createRunDir () {
+  runDir = fs.mkdtempSync(path.join(systemTempDir, 'bng-acceptance-tests-'))
+  // The workers are started after this, and inherit it
+  process.env[RUN_DIR_VARIABLE] = runDir
+  // Clean up when the run is stopped part-way too, for example with Ctrl+C
+  process.once('exit', cleanUpRunDir)
+}
+
+function cleanUpRunDir () {
+  if (!runDir || !fs.existsSync(runDir)) {
+    return
+  }
+  stopProcessesUsing(runDir)
+  try {
+    fs.rmSync(runDir, { recursive: true, force: true, maxRetries: 3 })
+  } catch (err) {
+    console.warn(`Could not delete ${runDir}: ${err.message}`)
+  }
+}
+
+// Even after a run that passes, a few of the browsers' renderer processes are still running when
+// it ends, and some take more than 20 seconds to exit by themselves, so this stops them too
+function stopProcessesUsing (dir) {
+  const leftRunning = findProcessesUsing(dir)
+  if (leftRunning.length === 0) {
+    return
+  }
+  sendSignal(leftRunning, 'SIGTERM')
+  for (let waited = 0; waited < 5000 && findProcessesUsing(dir).length > 0; waited += 100) {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100)
+  }
+  sendSignal(findProcessesUsing(dir), 'SIGKILL')
+}
+
+// The test browsers, whose profiles chromedriver creates in the folder, and chromedriver, which
+// logs to it (see beforeSession)
+function findProcessesUsing (dir) {
+  const ownArguments = [`--user-data-dir=${dir}${path.sep}`, `--log-path=${dir}${path.sep}`]
+  let processes
+  try {
+    processes = execFileSync('ps', ['-A', '-ww', '-o', 'pid=,args='], { encoding: 'utf8' })
+  } catch (err) {
+    return []
+  }
+  return processes.split('\n')
+    .filter(line => ownArguments.some(argument => line.includes(argument)))
+    .map(line => Number.parseInt(line, 10))
+}
+
+function sendSignal (pids, signal) {
+  for (const pid of pids) {
+    try {
+      process.kill(pid, signal)
+    } catch (err) {
+      // It has already stopped
+    }
+  }
+}
+
+// WebdriverIO starts Chrome on this machine unless the config points it at a remote browser
+function startsChromeOnThisMachine (config, capabilities) {
+  const remote = (config.hostname && config.hostname !== 'localhost') || config.port || (config.user && config.key)
+  return capabilities.browserName?.toLowerCase() === 'chrome' && !remote
+}
 
 exports.config = {
   // Browserstack Config
@@ -56,6 +134,9 @@ exports.config = {
   //
   maxInstances: 3,
   restartBrowserBetweenTests: true, // Restart browser between tests to prevent state leakage
+  // Where WebdriverIO keeps the chromedriver it downloads. Set because the workers change TMPDIR
+  // (see beforeSession), and would otherwise download chromedriver again on every run.
+  cacheDir: systemTempDir,
 
   //
   // If you have trouble getting all important capabilities together, check out the
@@ -233,10 +314,9 @@ exports.config = {
    * @param {Object} config wdio configuration object
    * @param {Array.<Object>} capabilities list of capabilities details
    */
-  // onPrepare: function (config, capabilities) {
-  //   // Remove the `.tmp/` folder that holds the json and report files
-  //   // removeSync('.tmp/');
-  // },
+  onPrepare: () => {
+    createRunDir()
+  },
   /**
    * Gets executed before a worker process is spawned and can be used to initialise specific service
    * for that worker as well as modify runtime environments in an async fashion.
@@ -265,8 +345,23 @@ exports.config = {
    * @param {Array.<String>} specs List of spec file paths that are to be run
    * @param {String} cid worker id (e.g. 0-0)
    */
-  //  beforeSession: function (config, capabilities, specs, cid) {
-  // },
+  beforeSession: (config, capabilities, specs, cid) => {
+    const dir = process.env[RUN_DIR_VARIABLE]
+    if (!dir || !startsChromeOnThisMachine(config, capabilities)) {
+      return
+    }
+    // chromedriver and Chrome create their temporary folders, including the browser's profile, in
+    // the run's folder. On macOS they ignore TMPDIR and read MAC_CHROMIUM_TMPDIR instead. Giving
+    // Chrome a profile with --user-data-dir instead made the browsers several times slower when
+    // more than one ran at once.
+    process.env.MAC_CHROMIUM_TMPDIR = dir
+    process.env.TMPDIR = dir
+    // Puts the run's folder in chromedriver's arguments, so the clean-up can find it
+    capabilities['wdio:chromedriverOptions'] = {
+      ...capabilities['wdio:chromedriverOptions'],
+      logPath: path.join(dir, `chromedriver-${cid}.log`)
+    }
+  },
   /**
    * Gets executed before test execution begins. At this point you can access to all global
    * variables like `browser`. It is the perfect place to define custom commands.
@@ -361,7 +456,7 @@ exports.config = {
         fs.unlinkSync(filePath)
       })
     }
-  }
+  },
   /**
    *
    * Runs before a Cucumber Step.
@@ -447,9 +542,9 @@ exports.config = {
    * @param {Array.<Object>} capabilities list of capabilities details
    * @param {<Object>} results object containing test results
    */
-  // onComplete: function(exitCode, config, capabilities, results) {
-  //   // Generate the report when it all tests are done
-  // },
+  onComplete: () => {
+    cleanUpRunDir()
+  }
   /**
    * Gets executed when a refresh happens.
    * @param {String} oldSessionId session ID of the old session
