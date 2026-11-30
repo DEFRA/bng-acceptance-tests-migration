@@ -1,6 +1,6 @@
 # biodiversity-net-gain-service-acceptance-tests
 
-Acceptance tests for the [Biodiversity Net Gain service](https://github.com/DEFRA/biodiversity-net-gain-service). They use [WebdriverIO](https://webdriver.io/) 9 and Cucumber to drive Chrome through the service's journeys.
+Acceptance tests for the [Biodiversity Net Gain service](https://github.com/DEFRA/bng-service-migration). They use [WebdriverIO](https://webdriver.io/) 9 and Cucumber to drive Chrome through the service's journeys.
 
 ## What you need
 
@@ -11,7 +11,7 @@ Acceptance tests for the [Biodiversity Net Gain service](https://github.com/DEFR
 ## Install
 
 ```sh
-git clone https://github.com/DEFRA/biodiversity-net-gain-service-acceptance-tests.git
+git clone https://github.com/DEFRA/bng-acceptance-tests-migration.git biodiversity-net-gain-service-acceptance-tests
 cd biodiversity-net-gain-service-acceptance-tests
 npm i
 ```
@@ -20,7 +20,7 @@ npm i
 
 The tests use the webapp at `http://localhost:3000` unless `SERVICE_URL` says otherwise.
 
-1. Run the service as its [run-locally guide](https://github.com/DEFRA/biodiversity-net-gain-service/blob/master/docs/run-locally.md) describes, including the acceptance test values in its webapp settings. Restart the webapp after adding them, or it will not see them.
+1. Run the service as its [run-locally guide](https://github.com/DEFRA/bng-service-migration/blob/master/docs/run-locally.md) describes, including the acceptance test values in its webapp settings. Restart the webapp after adding them, or it will not see them.
 2. For the `@e2e` tests, start the Service Bus emulator as described below.
 3. Run the tests:
 
@@ -40,7 +40,7 @@ From the root of the service repository, start the emulator:
 ACCEPT_EULA=Y npm run docker:start-service-bus-emulator
 ```
 
-`ACCEPT_EULA=Y` accepts the licence terms of the emulator and of the SQL Server it uses, and is only needed the first time. The service's [Service Bus emulator guide](https://github.com/DEFRA/biodiversity-net-gain-service/blob/master/docs/service-bus-emulator.md) has the details.
+`ACCEPT_EULA=Y` accepts the licence terms of the emulator and of the SQL Server it uses, and is only needed the first time. The service's [Service Bus emulator guide](https://github.com/DEFRA/bng-service-migration/blob/master/docs/service-bus-emulator.md) has the details.
 
 Then set the connection string in the service's `packages/azure-functions/local.settings.json`:
 
