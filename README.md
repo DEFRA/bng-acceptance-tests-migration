@@ -1,44 +1,100 @@
 # biodiversity-net-gain-service-acceptance-tests
 
-A repository for storing acceptance tests (For testing the front end of the Biodiversity Net Gain Register Project)
+Acceptance tests for the [Biodiversity Net Gain service](https://github.com/DEFRA/bng-service-migration). They use [WebdriverIO](https://webdriver.io/) 9 and Cucumber to drive Chrome through the service's journeys.
 
-# **Prerequisites**
+## What you need
 
-You must use Node.js version 14.x or above. Visit Node.js and choose the version for your system.
+* Node.js 24. The tests are run with 24.22.1, the version the service uses.
+* Google Chrome. WebdriverIO downloads a matching ChromeDriver itself.
+* The service, running locally or deployed.
 
-Install Node Version Manager.
+## Install
 
-# **Installation**
+```sh
+git clone https://github.com/DEFRA/bng-acceptance-tests-migration.git biodiversity-net-gain-service-acceptance-tests
+cd biodiversity-net-gain-service-acceptance-tests
+npm i
+```
 
-First clone the repository and then drop into your new local repo
+## Run the tests against the service on your machine
 
-git clone <https://github.com/DEFRA/biodiversity-net-gain-service-acceptance-tests.git> && cd biodiversity-net-gain-service-acceptance-tests
+The tests use the webapp at `http://localhost:3000` unless `SERVICE_URL` says otherwise.
 
-Next install the dependencies
+1. Run the service as its [run-locally guide](https://github.com/DEFRA/bng-service-migration/blob/master/docs/run-locally.md) describes, including the acceptance test values in its webapp settings. Restart the webapp after adding them, or it will not see them.
+2. For the `@e2e` tests, start the Service Bus emulator as described below.
+3. Run the tests:
 
-'npm i'
+   ```sh
+   npm run e2e
+   ```
 
-# **Execution\***
+The webapp's mock sign-in signs the tests in, so they need no Defra ID account.
 
-'npm run regression' to run all tests
+## Service Bus emulator for the @e2e tests
 
-## CI/CD Pipeline optimised tests
+The `@e2e` tests submit applications. When an application is submitted, the service's functions send it to one of Natural England's Azure Service Bus queues. Without a Service Bus, the tests end on "Sorry, there is a problem with the service". On your machine, the [Azure Service Bus emulator](https://learn.microsoft.com/en-us/azure/service-bus-messaging/overview-emulator) stands in for it.
 
-npm run test:ci '@e2e'
+From the root of the service repository, start the emulator:
 
-### Feature tagging
+```sh
+ACCEPT_EULA=Y npm run docker:start-service-bus-emulator
+```
 
-Use tags to run a specific set of tests e.g. 'npm run e2e' to run all tests tagged @e2e
+`ACCEPT_EULA=Y` accepts the licence terms of the emulator and of the SQL Server it uses, and is only needed the first time. The service's [Service Bus emulator guide](https://github.com/DEFRA/bng-service-migration/blob/master/docs/service-bus-emulator.md) has the details.
 
-The current tags in use are:
+Then set the connection string in the service's `packages/azure-functions/local.settings.json`:
 
-@e2e - UI tests for end to end scenarios which will include submission of the payload to the operator. These will be used in the dev and test environments.
+```json
+"OPERATOR_SB_CONNECTION_STRING": "Endpoint=sb://localhost;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;"
+```
 
-@smoke - UI tests for end to end scenarios. these wil not include submission of the payload to the operator. These will be used in the dev and test environments.
+`SAS_KEY_VALUE` is the emulator's fixed key, not a placeholder. Restart the functions to pick up the setting: Ctrl+C, then `func start` in `packages/azure-functions`.
 
-@regression - UI tests used for a full regression. These will be used in test and staging environment.
+The emulator keeps each message for an hour. Nothing reads the queues on your machine.
 
-@new - for local running of specific tests.
+## Run the tests against a deployed environment
 
-@Bug - Tagging a test where we know there is a bug in the application
-@skip - skips running any scenario, feature, or step tagged with this
+```sh
+SERVICE_URL=https://<environment> BNG_FE_LOGIN_USER=<user ID> BNG_FE_LOGIN_PASSWORD=<password> npm run e2e
+```
+
+The tests sign in through Government Gateway with the Defra ID test account you give them. A deployed environment has its own Service Bus, so the `@e2e` tests send applications to its queues.
+
+## Tags
+
+Each npm script runs the scenarios with one tag:
+
+| Command | Tag | Scenarios |
+| --- | --- | --- |
+| `npm run e2e` | `@e2e` | Complete journeys, including submitting the application |
+| `npm run regression` | `@regression` | The full regression set |
+| `npm run bug` | `@bug` | Tests for a known bug in the service |
+| `npm run smoke` | `@smoke` | None at the moment |
+
+`@skip()` skips a scenario, feature or step. `npm run test:ci '<tag>'` runs the tests with the settings meant for CI: up to 10 browsers at once, and JUnit reports.
+
+## Continuous integration
+
+### What happened before
+
+* The workflow in `.github/workflows/continuous-integration.yml` has never run on GitHub. It is also out of date: it uses Node.js 16, passes no tags, and its environment setting never set `SERVICE_URL`.
+* The tests ran from the service's Azure DevOps release pipelines, against deployed Azure environments. Those environments had a real Azure Service Bus, so nothing was emulated.
+
+### Decision
+
+Recorded 27 November 2026.
+
+Until Natural England confirm how they will receive applications after the service moves to CDP, CI will run the `@e2e` tests against a copy of the service started in the CI job, with the Azure Service Bus emulator in place of Natural England's Service Bus. The job will start the service and the emulator in the way this README describes for your machine.
+
+This is the only option that tests submitting applications without a deployed environment, and the tests run the same way in CI as on a developer's machine. We considered two others:
+
+* Run only tests that stop before submission in CI. That leaves submissions untested.
+* Wait for a deployed environment on CDP and run the tests against it, as before. Nothing would be tested in CI until then.
+
+What follows from the decision:
+
+* The CI job is heavier, because it starts the service, its databases, the emulator and SQL Server.
+* The emulator is for development and testing only, and Microsoft does not support it. The job accepts its licence terms and SQL Server's.
+* Revisit this when Natural England's integration is known. If the service stops using Azure Service Bus, replace the emulator with whatever replaces it.
+
+The CI job has not been built yet. It is a separate piece of work, and the existing workflow stays as it is until then.

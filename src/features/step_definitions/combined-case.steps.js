@@ -11,27 +11,27 @@ const combinedCaseMatchAllocationSummaryPage = new CombinedCaseMatchAllocationSu
 When('I choose to register a gain site and allocate to a development', async () => {
   // assert against the page title
   // await $("h1").waitForExist({ timeout: 5000 });
-  expect(await browser.getTitle()).toContain(combinedCaseApplicationListPage.titleText)
+  await expect(browser).toHaveTitle(combinedCaseApplicationListPage.titleText, { containing: true })
 
   await combinedCaseApplicationListPage.registerNewGainSiteAndAllocateLink.click()
 })
 
 When('I match my habitats', async () => {
-  expect(await browser.getTitle()).toContain(combinedCaseMatchHabitatsPage.titleText)
+  await expect(browser).toHaveTitle(combinedCaseMatchHabitatsPage.titleText, { containing: true })
 
   await combinedCaseMatchHabitatsPage.radioMatch1.click()
   await combinedCaseMatchHabitatsPage.continueButton.click()
 
-  expect(await browser.getTitle()).toContain(combinedCaseMatchHabitatsPage.titleText)
+  await expect(browser).toHaveTitle(combinedCaseMatchHabitatsPage.titleText, { containing: true })
 
   await combinedCaseMatchHabitatsPage.radioMatch1.click()
   await combinedCaseMatchHabitatsPage.continueButton.click()
 
-  expect(await browser.getTitle()).toContain(combinedCaseMatchHabitatsPage.titleText)
+  await expect(browser).toHaveTitle(combinedCaseMatchHabitatsPage.titleText, { containing: true })
 
   await combinedCaseMatchHabitatsPage.radioMatch1.click()
   await combinedCaseMatchHabitatsPage.continueButton.click()
 
-  expect(await browser.getTitle()).toContain(combinedCaseMatchAllocationSummaryPage.titleText)
+  await expect(browser).toHaveTitle(combinedCaseMatchAllocationSummaryPage.titleText, { containing: true })
   await combinedCaseMatchAllocationSummaryPage.continueButton.click()
 })

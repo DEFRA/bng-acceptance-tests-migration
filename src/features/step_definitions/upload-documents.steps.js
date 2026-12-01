@@ -70,7 +70,7 @@ Then('I should be able to upload a {string} file with a filetype of {string}', a
   filename = await uploadFileForDocument(currentUploadPage, filePath)
 
   await $('h1').waitForExist({ timeout: 5000 })
-  await expect(await browser.getTitle()).toContain(currentCheckPage.titleText)
+  await expect(browser).toHaveTitle(currentCheckPage.titleText, { containing: true })
 })
 
 Then('There should be a link to download the {string}', async (document) => {
@@ -107,7 +107,7 @@ When('I upload a file that contains malware or a virus', async () => {
   const filePath = join(__dirname, '../../TestFiles/test_eicar-adobe-acrobat-attachment.pdf')
   const remoteFilePath = await browser.uploadFile(filePath)
 
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setValue(remoteFilePath)
   await UploadPage.continueButton.click()
@@ -120,14 +120,14 @@ When('I choose a file type that is not in the specified format for the {string}'
 
   const filePath = join(__dirname, '../../TestFiles/test.txt')
   const remoteFilePath = await browser.uploadFile(filePath)
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setValue(remoteFilePath)
   await UploadPage.continueButton.click()
 })
 
 Then('I should not be able to upload the file', async () => {
-  expect(await browser.getTitle()).not.toContain(currentCheckPage.titleText)
+  await expect(browser).not.toHaveTitle(currentCheckPage.titleText, { containing: true })
 })
 
 Then('I am informed that the file is empty', async () => {
@@ -211,7 +211,7 @@ When('I choose an empty {string} file', async (document) => {
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setValue(remoteFilePath)
   await UploadPage.continueButton.click()
@@ -225,7 +225,7 @@ When('I choose a metric file with no data', async () => {
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  browser.url(pages['metric-upload'].path)
+  await browser.url(pages['metric-upload'].path)
 
   await pages['metric-upload'].govFileUpload.setValue(remoteFilePath)
   await pages['metric-upload'].continueButton.click()
@@ -239,7 +239,7 @@ When('I choose a {string} file of {string} or {string} Bytes', async (byteType, 
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setValue(remoteFilePath)
   await UploadPage.continueButton.click()

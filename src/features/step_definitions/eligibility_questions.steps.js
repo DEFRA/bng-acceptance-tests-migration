@@ -42,74 +42,74 @@ When('I confirm that my site is not in england', async () => {
 })
 
 When('I have answered yes to all eligibility questions', async () => {
-  expect(await browser.getTitle()).toContain(siteInEnglandPage.titleText)
+  await expect(browser).toHaveTitle(siteInEnglandPage.titleText, { containing: true })
 
   await (siteInEnglandPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(consentPage.titleText)
+  await expect(browser).toHaveTitle(consentPage.titleText, { containing: true })
 
   await (consentPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(legalAgreementPage.titleText)
+  await expect(browser).toHaveTitle(legalAgreementPage.titleText, { containing: true })
 
   await (legalAgreementPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(ownershipProofPage.titleText)
+  await expect(browser).toHaveTitle(ownershipProofPage.titleText, { containing: true })
 
   await (ownershipProofPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(boundaryPage.titleText)
+  await expect(browser).toHaveTitle(boundaryPage.titleText, { containing: true })
 
   await (boundaryPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(biodiversityMetricPage.titleText)
+  await expect(browser).toHaveTitle(biodiversityMetricPage.titleText, { containing: true })
 
   await (biodiversityMetricPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(habitatManagementPlanPage.titleText)
+  await expect(browser).toHaveTitle(habitatManagementPlanPage.titleText, { containing: true })
 
   await (habitatManagementPlanPage.radioYes).click()
   await (basePage.govContinueButton).click()
 })
 
 When('I have answered no or not sure to some of the eligibility questions', async () => {
-  expect(await browser.getTitle()).toContain(siteInEnglandPage.titleText)
+  await expect(browser).toHaveTitle(siteInEnglandPage.titleText, { containing: true })
 
   await (siteInEnglandPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(consentPage.titleText)
+  await expect(browser).toHaveTitle(consentPage.titleText, { containing: true })
 
   await (consentPage.radioNo).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(legalAgreementPage.titleText)
+  await expect(browser).toHaveTitle(legalAgreementPage.titleText, { containing: true })
 
   await (legalAgreementPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(ownershipProofPage.titleText)
+  await expect(browser).toHaveTitle(ownershipProofPage.titleText, { containing: true })
 
   await (ownershipProofPage.radioNo).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(boundaryPage.titleText)
+  await expect(browser).toHaveTitle(boundaryPage.titleText, { containing: true })
 
   await (boundaryPage.radioYes).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(biodiversityMetricPage.titleText)
+  await expect(browser).toHaveTitle(biodiversityMetricPage.titleText, { containing: true })
 
   await (biodiversityMetricPage.radioNotSure).click()
   await (basePage.govContinueButton).click()
 
-  expect(await browser.getTitle()).toContain(habitatManagementPlanPage.titleText)
+  await expect(browser).toHaveTitle(habitatManagementPlanPage.titleText, { containing: true })
 
   await (habitatManagementPlanPage.radioYes).click()
   await (basePage.govContinueButton).click()
@@ -118,5 +118,5 @@ When('I have answered no or not sure to some of the eligibility questions', asyn
 Then('I should be informed that I do not have everything I need to register', async () => {
   await $('h1').waitForExist({ timeout: 5000 })
   // assert against the page title and incomplete prereqs
-  expect(await browser.getTitle()).toContain(resultsPage.dontHaveEverythingTitleText)
+  await expect(browser).toHaveTitle(resultsPage.dontHaveEverythingTitleText, { containing: true })
 })
