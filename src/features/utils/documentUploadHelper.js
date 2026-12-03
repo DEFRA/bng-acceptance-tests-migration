@@ -133,7 +133,6 @@ function setUploadPagesForDocument (document) {
 }
 
 async function uploadFileForDocument (UploadPage, filePath) {
-  const remoteFilePath = await browser.uploadFile(filePath)
 
   const group = filePath.split('\\')
   const filename = basename(group[group.length - 1])
@@ -143,7 +142,7 @@ async function uploadFileForDocument (UploadPage, filePath) {
 
   await UploadPage.govFileUpload.waitForExist({ timeout: 5000 })
 
-  await UploadPage.govFileUpload.setValue(remoteFilePath)
+  await UploadPage.govFileUpload.setFiles(filePath)
   await UploadPage.uploadButton.click()
 
   return filename
