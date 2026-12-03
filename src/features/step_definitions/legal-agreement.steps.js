@@ -61,16 +61,14 @@ Given('I have completed the legal-agreement section', async () => {
 })
 
 Given('I am informed I have to add all {string} files', async (legalType) => {
-  await $('h1').waitForExist({ timeout: 5000 })
-
   switch (legalType) {
     case 'Conservation covenant': {
-      expect(await browser.getTitle()).toContain(needAddAllLegalFilesCCPage.titleText)
+      await expect(browser).toHaveTitle(needAddAllLegalFilesCCPage.titleText, { containing: true })
       await needAddAllLegalFilesCCPage.continueButton.click()
       break
     }
     case 'Planning obligation': {
-      expect(await browser.getTitle()).toContain(needAddAllLegalFilesPage.titleText)
+      await expect(browser).toHaveTitle(needAddAllLegalFilesPage.titleText, { containing: true })
       await needAddAllLegalFilesPage.continueButton.click()
       break
     }
@@ -245,8 +243,7 @@ async function confirmLegalFilesAllAdded (option) {
 }
 
 async function checkPageTitle (expectedTitle) {
-  await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(expectedTitle)
+  await expect(browser).toHaveTitle(expectedTitle, { containing: true })
 }
 
 // Helper function to select an option and continue
@@ -274,7 +271,7 @@ async function addResponsibleBody (fullname) {
 async function addOrganisationName (fullname) {
   // assert against the page title
   await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(addLandownerOrganisationCCPage.titleText)
+  await expect(browser).toHaveTitle(addLandownerOrganisationCCPage.titleText, { containing: true })
 
   // add the organisation name
   await addLandownerOrganisationCCPage.organisationName.addValue(fullname)

@@ -31,12 +31,11 @@ async function completeLandOwnershipSection (journey) {
 
 async function completeProofOfLandOwnership (landOwnershipPage, taskListPage, statusElement) {
   // Ensure the correct page has loaded
-  await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(landOwnershipPage.titleText)
+  await expect(browser).toHaveTitle(landOwnershipPage.titleText, { containing: true })
 
   await landOwnershipPage.radioYes.click()
   await landOwnershipPage.continueButton.click()
 
-  expect(await browser.getTitle()).toContain(taskListPage.titleText)
+  await expect(browser).toHaveTitle(taskListPage.titleText, { containing: true })
   await expect(statusElement).toHaveText(COMPLETED_STATUS_TEXT)
 }

@@ -288,9 +288,17 @@ exports.config = {
 
     // Navigate to the login page URL
     await browser.url(startPageUrl)
-    await $('h1').waitForExist()
-    // assert against the page title
-    await expect(await browser.getTitle()).toContain(loginPage.titleText)
+
+    // Without credentials, the service is using its Defra ID mock, which signs
+    // in straight away and shows the service's start page
+    if (!username || !password) {
+      const ManageBngPage = require('../features/page_objects/manage-biodiversity-gains.page')
+      const manageBiodiversityGainsPage = new ManageBngPage()
+      await expect(browser).toHaveTitle(manageBiodiversityGainsPage.titleText, { containing: true })
+      return
+    }
+
+    await expect(browser).toHaveTitle(loginPage.titleText, { containing: true })
 
     // Log in the user before the feature
     await loginPage.login(username, password)
@@ -376,10 +384,8 @@ exports.config = {
    * @param {String}                   uri      path to feature file
    * @param {GherkinDocument.IFeature} feature  Cucumber feature object
    */
-  afterFeature: function (uri, feature) {
-    // reload browser session for long runs
-    browser.reloadSession()
-  }
+  // afterFeature: function (uri, feature) {
+  // },
 
   /**
    * Runs after a WebdriverIO command gets executed

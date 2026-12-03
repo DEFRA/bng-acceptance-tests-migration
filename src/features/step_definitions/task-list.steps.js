@@ -113,7 +113,7 @@ Then('I should see the {string} section status as {string}', async (task, status
 
     // credit purchase journey tasklist sections
     case 'credits-purchase-metric': {
-      expect(await browser.getTitle()).toContain(creditsTaskListPage.titleText)
+      await expect(browser).toHaveTitle(creditsTaskListPage.titleText, { containing: true })
       await expect(creditsTaskListPage.uploadMetricStatus).toHaveText(status)
       break
     }
@@ -181,53 +181,53 @@ async function getTasklistSections(task, status) {
     }
     // Credits
     case 'Statutory biodiversity metric': {
-      expect(await browser.getTitle()).toContain(creditsTaskListPage.titleText)
+      await expect(browser).toHaveTitle(creditsTaskListPage.titleText, { containing: true })
       await creditsTaskListPage.uploadMetric.click()
       break
     }
     case 'Credits Development Information': {
-      expect(await browser.getTitle()).toContain(creditsTaskListPage.titleText)
+      await expect(browser).toHaveTitle(creditsTaskListPage.titleText, { containing: true })
       await creditsTaskListPage.addDevelopmentInformation.click()
       break
     }
     case 'Statutory biodiversity credit': {
-      expect(await browser.getTitle()).toContain(creditsTaskListPage.titleText)
+      await expect(browser).toHaveTitle(creditsTaskListPage.titleText, { containing: true })
       await creditsTaskListPage.addCredits.click()
       break
     }
     case 'Purchase Order': {
-      expect(await browser.getTitle()).toContain(creditsTaskListPage.titleText)
+      await expect(browser).toHaveTitle(creditsTaskListPage.titleText, { containing: true })
       await creditsTaskListPage.addPurchaseOrder.click()
       break
     }
     case 'Customer due diligence': {
-      expect(await browser.getTitle()).toContain(creditsTaskListPage.titleText)
+      await expect(browser).toHaveTitle(creditsTaskListPage.titleText, { containing: true })
       await creditsTaskListPage.addCustomerDueDiligence.click()
       break
     }
     case 'terms and conditions': {
-      expect(await browser.getTitle()).toContain(creditsTaskListPage.titleText)
+      await expect(browser).toHaveTitle(creditsTaskListPage.titleText, { containing: true })
       await creditsTaskListPage.acceptTermsAndConditions.click()
       break
     }
     // Allocation
     case 'biodiversity gain site information': {
-      expect(await browser.getTitle()).toContain(developerTaskListPage.titleText)
+      await expect(browser).toHaveTitle(developerTaskListPage.titleText, { containing: true })
       await developerTaskListPage.addBiodiversityGainSiteInfo.click()
       break
     }
     case 'developer-applicant-info': {
-      expect(await browser.getTitle()).toContain(developerTaskListPage.titleText)
+      await expect(browser).toHaveTitle(developerTaskListPage.titleText, { containing: true })
       await developerTaskListPage.addapplicantDetails.click()
       break
     }
     case 'Development Project': {
-      expect(await browser.getTitle()).toContain(developerTaskListPage.titleText)
+      await expect(browser).toHaveTitle(developerTaskListPage.titleText, { containing: true })
       await developerTaskListPage.addDevelopmentInformation.click()
       break
     }
     case 'planning-decision-notice': {
-      expect(await browser.getTitle()).toContain(developerTaskListPage.titleText)
+      await expect(browser).toHaveTitle(developerTaskListPage.titleText, { containing: true })
       await developerTaskListPage.addPlanningDecisionNoticeInfo.click()
       break
     }
@@ -270,13 +270,13 @@ async function getTasklistSections(task, status) {
     }
 
     case 'combined-case-developer-metric': {
-      expect(await browser.getTitle()).toContain(combinedCaseTaskListPage.titleText)
+      await expect(browser).toHaveTitle(combinedCaseTaskListPage.titleText, { containing: true })
       await combinedCaseTaskListPage.addMatchAvailableHabitats.click()
       break
     }
 
     case 'combined case Development Project': {
-      expect(await browser.getTitle()).toContain(combinedCaseTaskListPage.titleText)
+      await expect(browser).toHaveTitle(combinedCaseTaskListPage.titleText, { containing: true })
       await combinedCaseTaskListPage.addDevelopmentInformation.click()
       break
     }
