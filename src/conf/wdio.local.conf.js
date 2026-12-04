@@ -232,10 +232,10 @@ exports.config = {
    * @param {Object} config wdio configuration object
    * @param {Array.<Object>} capabilities list of capabilities details
    */
-  // onPrepare: function (config, capabilities) {
-  //   // Remove the `.tmp/` folder that holds the json and report files
-  //   // removeSync('.tmp/');
-  // },
+  onPrepare: () => {
+    // Delete download folders left by earlier runs
+    fs.rmSync(downloadRoot, { recursive: true, force: true })
+  },
   /**
    * Gets executed before a worker process is spawned and can be used to initialise specific service
    * for that worker as well as modify runtime environments in an async fashion.
@@ -268,7 +268,6 @@ exports.config = {
     // Give each worker its own download folder, so workers running at the
     // same time don't empty each other's folder in beforeScenario
     const downloadDir = path.join(downloadRoot, cid)
-    fs.rmSync(downloadDir, { recursive: true, force: true })
     fs.mkdirSync(downloadDir, { recursive: true })
     capabilities['goog:chromeOptions'].prefs['download.default_directory'] = downloadDir
     process.env.DOWNLOAD_DIR = downloadDir

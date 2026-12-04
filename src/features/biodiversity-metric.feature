@@ -16,7 +16,7 @@ Feature: Biodiversity metric display/playback
                 # Wait for the upload to finish before leaving the page
                 And I am on the "metric-check" page
                 When I navigate to the "<metricDisplayPage>" page
-                Then The total for "<HabitatType>" should be "<total>"
+                Then The total for "<HabitatType>" on the "<metricDisplayPage>" page should be "<total>"
                 Examples:
                         | metricDisplayPage      | HabitatType                 | total |
                         | check-habitat-baseline | Habitat type and condition  | 31.75 |
