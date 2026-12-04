@@ -1,4 +1,4 @@
-const { Given, When, Then } = require('@wdio/cucumber-framework')
+const { Given } = require('@wdio/cucumber-framework')
 const AgentActingForClientPage = require('../page_objects/applicant_info/agent-acting-for-client.page')
 const CheckAccountDetailsPage = require('../page_objects/applicant_info/check-defra-account-details.page')
 const IsClientIndividualorOrgPage = require('../page_objects/applicant_info/client-individual-organisation.page')

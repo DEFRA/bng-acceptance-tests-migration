@@ -1,4 +1,4 @@
-const { Given, When, Then } = require('@wdio/cucumber-framework')
+const { Given, When } = require('@wdio/cucumber-framework')
 
 const LegalAgreementCheckAddedAllFilesPage = require('../page_objects/legal_agreement/check-you-added-all-legal-files.page.js')
 const CheckLegalAgreementDetailsPage = require('../page_objects/legal_agreement/check-legal-agreement-details.page.js')
@@ -8,13 +8,8 @@ const NeedAddAllLegalFilesCCPage = require('../page_objects/legal_agreement/cons
 const NeedAddAllResponsibleBodies = require('../page_objects/legal_agreement/conservation_covenant/need-add-all-responsible-bodies.page.js')
 const AddResponsibleBodyConservationCovenantPage = require('../page_objects/legal_agreement/conservation_covenant/add-responsible-body-cc.page.js')
 const CheckResponsibleBodiesPage = require('../page_objects/legal_agreement/conservation_covenant/check-responsible-bodies-cc.page.js')
-const AddLandownerIndividualCCPage = require('../page_objects/legal_agreement/conservation_covenant/add-landowner-individual-conservation-covenant.page.js')
 const AddLandownerOrganisationCCPage = require('../page_objects/legal_agreement/conservation_covenant/add-landowner-organisation-conservation-covenant.page.js')
-const NeedAddAllLandownersCCPage = require('../page_objects/legal_agreement/conservation_covenant/need-add-all-landowners-cc.page.js')
-const NeedAddAllLandownersS106Page = require('../page_objects/legal_agreement/planning_obligation/need-add-all-landowners.page.js')
 const LandownerIndividualOrOrganisationCCPage = require('../page_objects/legal_agreement/conservation_covenant/landowner-cc-individual-organisation.page.js')
-const LandownerIndividualOrganisationS106Page = require('../page_objects/legal_agreement/planning_obligation/landowner-individual-organisation.page.js')
-const LegalAgreementRemoveFilePage = require('../page_objects/legal_agreement/remove-legal-agreement-file.page.js')
 const LegalAgreementCheckLandownersPage = require('../page_objects/legal_agreement/check-landowners.page.js')
 const HabitatPlanLegalAgreementPage = require('../page_objects/management_plan/habitat-plan-legal-agreement.page.js')
 const EnhancementWorksStartDatePage = require('../page_objects/management_plan/enhancement-works-start-date.page.js')
@@ -34,15 +29,9 @@ const needAddAllResponsibleBodies = new NeedAddAllResponsibleBodies()
 const addResponsibleBodyConservationCovenantPage =
   new AddResponsibleBodyConservationCovenantPage()
 const checkResponsibleBodiesPage = new CheckResponsibleBodiesPage()
-const addLandownerIndividualCCPage = new AddLandownerIndividualCCPage()
 const addLandownerOrganisationCCPage = new AddLandownerOrganisationCCPage()
-const needAddAllLandownersCCPage = new NeedAddAllLandownersCCPage()
-const needAddAllLandownersS106Page = new NeedAddAllLandownersS106Page()
 const landownerIndividualOrOrganisationCCPage =
   new LandownerIndividualOrOrganisationCCPage()
-const landownerIndividualOrganisationS106Page =
-  new LandownerIndividualOrganisationS106Page()
-const legalAgreementRemoveFilePage = new LegalAgreementRemoveFilePage()
 const legalAgreementCheckLandownersPage =
   new LegalAgreementCheckLandownersPage()
 const habitatPlanLegalAgreementPage = new HabitatPlanLegalAgreementPage()

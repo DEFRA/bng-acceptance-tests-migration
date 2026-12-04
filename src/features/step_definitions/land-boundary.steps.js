@@ -1,4 +1,4 @@
-const { Given, When, Then } = require('@wdio/cucumber-framework')
+const { Given, When } = require('@wdio/cucumber-framework')
 const GridReferencePage = require('../page_objects/land_boundary/grid-reference.page')
 const AddHectaresPage = require('../page_objects/land_boundary/add-hectares.page')
 const CheckLandBoundaryDetailsPage = require('../page_objects/land_boundary/check-land-boundary-details.page')
