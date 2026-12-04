@@ -7,3 +7,6 @@ TEST-*.xml
 .tmp
 .lighthouseci/
 reports/
+
+# Files the tests download
+src/TestFiles/downloads/

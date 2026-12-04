@@ -85,9 +85,8 @@ Then('I can download the {string}', async (document) => {
   const link = await currentCheckPage.downloadLink
   await link.click()
 
-  // Define the download path and check for the file
-  const downloadDir = join(__dirname, '../../TestFiles/downloads')
-  const filePath = path.join(downloadDir, filename)
+  // The worker's download folder, set in beforeSession
+  const filePath = path.join(process.env.DOWNLOAD_DIR, filename)
 
   // Wait and check if the file is downloaded
   const fileExists = await browser.waitUntil(async () => await fs.existsSync(filePath), {

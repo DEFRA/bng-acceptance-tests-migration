@@ -85,9 +85,9 @@ Feature: Legal Agreement
             | monitoring-start-date      |
 
     Scenario: https://eaflood.atlassian.net/browse/BNGP-5489 - Bug - 1
-        When I select "Conservation covenant" and continue
-        And I am informed I have to add all "Conservation covenant" files
-        And I upload a "legal-agreement" file
+        # Uploading a "legal-agreement" file chooses a conservation covenant first
+        When I upload a "legal-agreement" file
+        And I confirm it is the correct file
         And I confirm all legal agreement files are added
         And I add the responsible body "legal party 2" listed on the legal agreement
         And I confirm other landowners or leaseholders are listed on the legal agreement as "false"
