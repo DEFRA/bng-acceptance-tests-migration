@@ -57,8 +57,11 @@ When('I refresh the page', async () => {
   })
   expect(await browser.execute(() => window.foobar)).toBe('not refreshed yet')
   await browser.refresh()
-  await browser.pause(200) // Wait for page refresh
-  expect(await browser.execute(() => window.foobar)).toBe(undefined)
+  // The marker is gone once the reloaded page is showing
+  await browser.waitUntil(
+    async () => (await browser.execute(() => window.foobar)) === undefined,
+    { timeoutMsg: 'The page did not reload' }
+  )
 })
 
 When('I select {string} and continue', async (option) => {
