@@ -6,7 +6,9 @@
     "scripts": {
         "test": "wdio run wdio.conf.js",
         "eslint": "eslint .",
-        "lint": "standard"
+        "lint": "standard",
+        "format": "prettier --write 'src/**/*.js' '**/*.{js,md,json,config.js}'",
+        "format:check": "prettier --check 'src/**/*.js' '**/*.{js,md,json,config.js}'"
     },
     "author": "Shaun Ricketts",
     "license": "ISC",
@@ -19,6 +21,7 @@
         "@wdio/spec-reporter": "^10.2.0",
         "eslint": "^8.56.0",
         "eslint-plugin-wdio": "^8.24.12",
+        "prettier": "3.9.6",
         "standard": "^17.1.2"
     },
     "dependencies": {
