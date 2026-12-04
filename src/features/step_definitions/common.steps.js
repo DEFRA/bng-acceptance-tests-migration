@@ -198,15 +198,6 @@ Then('the other role value should not be {string}', async (input) => {
   await expect(pages['legal-agreement-upload'].otherRoleTextBox).not.toHaveValue(input)
 })
 
-Then('I can remove the other {string}', async (option) => {
-  if (option === 'legal party') {
-    await pages['legal-party-list'].removeLegalParty1.click()
-    await pages['legal-party-remove'].radioYes.click()
-    await pages['legal-party-remove'].continueButton.click()
-    await expect(pages['legal-party-list'].removeLegalParty1).not.toExist()
-  }
-})
-
 Then(/^I should see the "(.*)" (?:shown as|updated to) "(.*)" on the "(.*)" page$/, async (option, value, page) => {
   const pageKey = page.toLowerCase().replace(/\s/g, '-')
   switch (pageKey) {
