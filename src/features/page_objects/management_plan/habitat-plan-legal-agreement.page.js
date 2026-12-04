@@ -2,15 +2,15 @@
 const Page = require('../page')
 
 class HabitatPlanLegalAgreementPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Is the habitat management and monitoring plan included in the legal agreement?'
   }
 
-  get radioYes () {
+  get radioYes() {
     return $("input[value='Yes']")
   }
 
-  open () {
+  open() {
     return super.open('land/habitat-plan-legal-agreement')
   }
 }

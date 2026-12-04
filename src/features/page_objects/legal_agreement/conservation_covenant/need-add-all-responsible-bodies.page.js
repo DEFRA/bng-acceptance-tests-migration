@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class NeedAddAllResponsibleBodiesPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need to add all responsible bodies listed on the conservation covenant'
   }
 
-  open () {
+  open() {
     return super.open('land/need-add-all-responsible-bodies')
   }
 }

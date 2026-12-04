@@ -1,11 +1,11 @@
 const CheckApplicantInfoPage = require('../../applicant_info/check-applicant-information.page')
 
 class CombinedCaseCheckApplicantInfoPage extends CheckApplicantInfoPage {
-  get path () {
+  get path() {
     return 'combined-case/check-applicant-information'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

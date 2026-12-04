@@ -1,15 +1,15 @@
 const Page = require('./page')
 
 class BiodiversityGainSitePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Biodiversity gain sites'
   }
 
-  get registerNewGainSiteLink () {
+  get registerNewGainSiteLink() {
     return $('#create-registration')
   }
 
-  open () {
+  open() {
     return super.open('land/biodiversity-gain-sites')
   }
 }

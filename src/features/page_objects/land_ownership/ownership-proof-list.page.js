@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class LandOwnershipProofListPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You have added 1 proof of land ownership file'
   }
 
-  open () {
+  open() {
     return super.open('land/ownership-proof-list')
   }
 }

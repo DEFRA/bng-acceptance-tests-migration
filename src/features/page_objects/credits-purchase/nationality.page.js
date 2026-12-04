@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class nationalityPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'What is your nationality?'
   }
 
-  get nationality1 () {
+  get nationality1() {
     return $('#nationality1')
   }
 
-  open () {
+  open() {
     return super.open('credits-purchase/nationality')
   }
 }

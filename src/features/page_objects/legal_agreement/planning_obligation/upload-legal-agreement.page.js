@@ -1,15 +1,15 @@
 const Page = require('../../page')
 
 class LegalAgreementUpload extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the planning obligation (section 106 agreement)'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-legal-agreement'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

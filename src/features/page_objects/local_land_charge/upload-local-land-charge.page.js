@@ -2,15 +2,15 @@
 const Page = require('../page')
 
 class LocalLandChargeUploadPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the local land charge search certificate'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-local-land-charge'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

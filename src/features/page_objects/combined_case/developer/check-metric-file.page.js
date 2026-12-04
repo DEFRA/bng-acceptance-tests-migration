@@ -1,15 +1,15 @@
 const Page = require('../../page')
 
 class CombinedCaseDeveloperCheckMetricUploadPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the allocation metric'
   }
 
-  get path () {
+  get path() {
     return 'combined-case/check-metric-file'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

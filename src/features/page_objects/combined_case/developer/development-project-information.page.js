@@ -1,11 +1,11 @@
 const DeveloperJourneyDevelopmentInformationPage = require('../../developer/development-project-information.page')
 
 class CombinedCaseDeveloperJourneyDevelopmentInformationPage extends DeveloperJourneyDevelopmentInformationPage {
-  get path () {
+  get path() {
     return 'combined-case/development-project-information'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

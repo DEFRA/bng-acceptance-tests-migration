@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class LocalLandChargeNeedPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need a local land charge search certificate'
   }
 
-  open () {
+  open() {
     return super.open('land/need-local-land-charge')
   }
 }

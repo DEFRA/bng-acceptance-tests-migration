@@ -1,23 +1,23 @@
 const Page = require('../page')
 
 class DeveloperAdditionalEmails extends Page {
-  get titleText () {
+  get titleText() {
     return 'Enter additional email addresses'
   }
 
-  get fullname0 () {
+  get fullname0() {
     return $('#fullName-0')
   }
 
-  get emailAddress0 () {
+  get emailAddress0() {
     return $('#email0')
   }
 
-  get skipAdditionalEmails () {
+  get skipAdditionalEmails() {
     return $("a[href='/developer/check-answers']")
   }
 
-  open () {
+  open() {
     return super.open('developer/email-entry')
   }
 }

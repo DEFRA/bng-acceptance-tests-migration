@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class LandBoundaryConfirm extends Page {
-  get Title () {
+  get Title() {
     return 'Confirm the land boundary'
   }
 
-  open () {
+  open() {
     return super.open('land/confirm-land-boundary')
   }
 }

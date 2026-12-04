@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class LegalAgreementCheckFile extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the planning obligation (section 106 agreement) file'
   }
 
-  open () {
+  open() {
     return super.open('land/check-legal-agreement-file')
   }
 }

@@ -2,15 +2,15 @@
 const Page = require('../page')
 
 class CheckWrittenAuthorisationPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check your written authorisation file'
   }
 
-  get path () {
+  get path() {
     return 'land/check-written-authorisation-file'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -13,12 +13,16 @@ const nationalityPage = require('../page_objects/credits-purchase/nationality.pa
 const confirmTermsAndConditionsPage = require('../page_objects/credits-purchase/confirm-terms-conditions.page.js')
 const creditsCheckCutomerDueDiligencePage = require('../page_objects/credits-purchase/check-customer-due-diligence.page.js.js')
 const creditsApplicationListPage = require('../page_objects/credits-purchase/credits-application-list.page.js')
-const addStatutoryBiodiversityCreditsPage = new AddStatutoryBiodiversityCreditsPage()
+const addStatutoryBiodiversityCreditsPage =
+  new AddStatutoryBiodiversityCreditsPage()
 const creditsPurchaseTaskListPage = new CreditsPurchaseTaskListPage()
 
-Given('I have completed the Statutory biodiversity credits section', async () => {
-  await completeAddCreditsSection('1', '£42,000')
-})
+Given(
+  'I have completed the Statutory biodiversity credits section',
+  async () => {
+    await completeAddCreditsSection('1', '£42,000')
+  }
+)
 
 Given('I have completed the Purchase Order section', async () => {
   await completePurchaseOrderSection('PONumber1234')
@@ -29,139 +33,200 @@ Given('I have completed the Customer due diligence section', async () => {
 })
 
 Given('I have completed the Terms and conditions section', async () => {
-  await expect(browser).toHaveTitle(confirmTermsAndConditionsPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(confirmTermsAndConditionsPage.titleText, {
+    containing: true
+  })
   await confirmTermsAndConditionsPage.termsAndConditionsCheckBox.click()
   await confirmTermsAndConditionsPage.continueButton.click()
 
   // tasklist confirm terms and conditions section shows as complete
-  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, { containing: true })
-  await expect(creditsPurchaseTaskListPage.acceptTermsAndConditionsStatus).toHaveText('Completed')
+  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, {
+    containing: true
+  })
+  await expect(
+    creditsPurchaseTaskListPage.acceptTermsAndConditionsStatus
+  ).toHaveText('Completed')
 })
 
 When('I choose to buy new statutory biodiversity credits', async () => {
   // assert against the page title
-  await $("h1").waitForExist({ timeout: 5000 });
-  await expect(browser).toHaveTitle(creditsApplicationListPage.titleText, { containing: true })
+  await $('h1').waitForExist({ timeout: 5000 })
+  await expect(browser).toHaveTitle(creditsApplicationListPage.titleText, {
+    containing: true
+  })
 
   await creditsApplicationListPage.createNewCreditApplicationLink.click()
 })
 
-When('I add a value of {string} to the habitat {string}', async (value, unit) => {
-  switch (unit) {
-    case 'A1': {
-      await addStatutoryBiodiversityCreditsPage.habitatUnitA1.addValue(value)
-      break
+When(
+  'I add a value of {string} to the habitat {string}',
+  async (value, unit) => {
+    switch (unit) {
+      case 'A1': {
+        await addStatutoryBiodiversityCreditsPage.habitatUnitA1.addValue(value)
+        break
+      }
+      case 'A2': {
+        await addStatutoryBiodiversityCreditsPage.habitatUnitA2.addValue(value)
+        break
+      }
+      case 'A3': {
+        await addStatutoryBiodiversityCreditsPage.habitatUnitA3.addValue(value)
+        break
+      }
+      case 'A4': {
+        await addStatutoryBiodiversityCreditsPage.habitatUnitA4.addValue(value)
+        break
+      }
+      case 'A5': {
+        await addStatutoryBiodiversityCreditsPage.habitatUnitA5.addValue(value)
+        break
+      }
+      case 'H': {
+        await addStatutoryBiodiversityCreditsPage.habitatUnitH.addValue(value)
+        break
+      }
+      case 'W': {
+        await addStatutoryBiodiversityCreditsPage.habitatUnitW.addValue(value)
+        break
+      }
     }
-    case 'A2': {
-      await addStatutoryBiodiversityCreditsPage.habitatUnitA2.addValue(value)
-      break
-    }
-    case 'A3': {
-      await addStatutoryBiodiversityCreditsPage.habitatUnitA3.addValue(value)
-      break
-    }
-    case 'A4': {
-      await addStatutoryBiodiversityCreditsPage.habitatUnitA4.addValue(value)
-      break
-    }
-    case 'A5': {
-      await addStatutoryBiodiversityCreditsPage.habitatUnitA5.addValue(value)
-      break
-    }
-    case 'H': {
-      await addStatutoryBiodiversityCreditsPage.habitatUnitH.addValue(value)
-      break
-    }
-    case 'W': {
-      await addStatutoryBiodiversityCreditsPage.habitatUnitW.addValue(value)
-      break
+
+    await addStatutoryBiodiversityCreditsPage.continueButton.click()
+  }
+)
+
+Then(
+  'I should see the estimated cost of {string} for the {string}',
+  async (cost, unit) => {
+    await expect(browser).toHaveTitle(
+      EstimatedCostStatutoryBiodiversityCreditsPage.titleText,
+      { containing: true }
+    )
+
+    switch (unit) {
+      case 'A1': {
+        await expect(
+          await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA1
+        ).toHaveText(cost)
+        break
+      }
+      case 'A2': {
+        await expect(
+          await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA2
+        ).toHaveText(cost)
+        break
+      }
+      case 'A3': {
+        await expect(
+          await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA3
+        ).toHaveText(cost)
+        break
+      }
+      case 'A4': {
+        await expect(
+          await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA4
+        ).toHaveText(cost)
+        break
+      }
+      case 'A5': {
+        await expect(
+          await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA5
+        ).toHaveText(cost)
+        break
+      }
+      case 'H': {
+        await expect(
+          await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostH
+        ).toHaveText(cost)
+        break
+      }
+      case 'W': {
+        await expect(
+          await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostW
+        ).toHaveText(cost)
+        break
+      }
     }
   }
-
-  await addStatutoryBiodiversityCreditsPage.continueButton.click()
-})
-
-Then('I should see the estimated cost of {string} for the {string}', async (cost, unit) => {
-  await expect(browser).toHaveTitle(EstimatedCostStatutoryBiodiversityCreditsPage.titleText, { containing: true })
-
-  switch (unit) {
-    case 'A1': {
-      await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA1).toHaveText(cost)
-      break
-    }
-    case 'A2': {
-      await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA2).toHaveText(cost)
-      break
-    }
-    case 'A3': {
-      await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA3).toHaveText(cost)
-      break
-    }
-    case 'A4': {
-      await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA4).toHaveText(cost)
-      break
-    }
-    case 'A5': {
-      await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA5).toHaveText(cost)
-      break
-    }
-    case 'H': {
-      await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostH).toHaveText(cost)
-      break
-    }
-    case 'W': {
-      await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostW).toHaveText(cost)
-      break
-    }
-  }
-})
+)
 
 Then('I should see the total estimated cost of {string}', async (value) => {
-  await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.totalEstimatedCost).toHaveText(value)
+  await expect(
+    await EstimatedCostStatutoryBiodiversityCreditsPage.totalEstimatedCost
+  ).toHaveText(value)
 })
 
-async function completeAddCreditsSection (credit, creditValue) {
-  await expect(browser).toHaveTitle(addStatutoryBiodiversityCreditsPage.titleText, { containing: true })
+async function completeAddCreditsSection(credit, creditValue) {
+  await expect(browser).toHaveTitle(
+    addStatutoryBiodiversityCreditsPage.titleText,
+    { containing: true }
+  )
   // When I add a value of "1" to the habitat "A1"
   await addStatutoryBiodiversityCreditsPage.habitatUnitA1.addValue(credit)
   await addStatutoryBiodiversityCreditsPage.continueButton.click()
 
-  await expect(browser).toHaveTitle(EstimatedCostStatutoryBiodiversityCreditsPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(
+    EstimatedCostStatutoryBiodiversityCreditsPage.titleText,
+    { containing: true }
+  )
 
-  await expect(await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA1).toHaveText(creditValue)
+  await expect(
+    await EstimatedCostStatutoryBiodiversityCreditsPage.unitCostA1
+  ).toHaveText(creditValue)
   await EstimatedCostStatutoryBiodiversityCreditsPage.continueButton.click()
 
   // tasklist add credits section shows as complete
-  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, { containing: true })
-  await expect(creditsPurchaseTaskListPage.addCreditsStatus).toHaveText('Completed')
+  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, {
+    containing: true
+  })
+  await expect(creditsPurchaseTaskListPage.addCreditsStatus).toHaveText(
+    'Completed'
+  )
 }
 
-async function completePurchaseOrderSection (value) {
-  await expect(browser).toHaveTitle(checkPurchaseOrderPage.titleText, { containing: true })
+async function completePurchaseOrderSection(value) {
+  await expect(browser).toHaveTitle(checkPurchaseOrderPage.titleText, {
+    containing: true
+  })
   await checkPurchaseOrderPage.radioYes.click()
   await checkPurchaseOrderPage.purchaseOrderNumber.addValue(value)
   await checkPurchaseOrderPage.continueButton.click()
 
   // tasklist add po number section shows as complete
-  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, { containing: true })
-  await expect(creditsPurchaseTaskListPage.addPurhaseOrderStatus).toHaveText('Completed')
+  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, {
+    containing: true
+  })
+  await expect(creditsPurchaseTaskListPage.addPurhaseOrderStatus).toHaveText(
+    'Completed'
+  )
 }
 
-async function completeDueDiligenceSection (middleNameValue, dob) {
-  await expect(browser).toHaveTitle(purchasingIndividualOrganisationPage.titleText, { containing: true })
+async function completeDueDiligenceSection(middleNameValue, dob) {
+  await expect(browser).toHaveTitle(
+    purchasingIndividualOrganisationPage.titleText,
+    { containing: true }
+  )
   await purchasingIndividualOrganisationPage.radioIndividual.click()
   await purchasingIndividualOrganisationPage.continueButton.click()
 
-  await expect(browser).toHaveTitle(creditsPurchaseCheckDefraAccountsPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(
+    creditsPurchaseCheckDefraAccountsPage.titleText,
+    { containing: true }
+  )
   await creditsPurchaseCheckDefraAccountsPage.confirmDefraAccountDetailsChkBox.click()
   await creditsPurchaseCheckDefraAccountsPage.continueButton.click()
 
-  await expect(browser).toHaveTitle(middleNamePage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(middleNamePage.titleText, {
+    containing: true
+  })
   await middleNamePage.radioYes.click()
   await middleNamePage.middleName.addValue(middleNameValue)
   await middleNamePage.continueButton.click()
 
-  await expect(browser).toHaveTitle(dateOfBirthPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(dateOfBirthPage.titleText, {
+    containing: true
+  })
 
   /// // Todo ask for new general selectors instead of the specific ones and change this to the generic date function
   // await dateOfBirthPage.enterValidDate(dob)
@@ -181,15 +246,24 @@ async function completeDueDiligenceSection (middleNameValue, dob) {
 
   /// //////////////////////////////////////////////
 
-  await expect(browser).toHaveTitle(nationalityPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(nationalityPage.titleText, {
+    containing: true
+  })
   await nationalityPage.nationality1.addValue('Albania')
   await nationalityPage.continueButton.click()
 
   // cya page
-  await expect(browser).toHaveTitle(creditsCheckCutomerDueDiligencePage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(
+    creditsCheckCutomerDueDiligencePage.titleText,
+    { containing: true }
+  )
   await creditsCheckCutomerDueDiligencePage.continueButton.click()
 
   // tasklist add CDD section shows as complete
-  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, { containing: true })
-  await expect(creditsPurchaseTaskListPage.addCustomerDueDiligenceStatus).toHaveText('Completed')
+  await expect(browser).toHaveTitle(creditsPurchaseTaskListPage.titleText, {
+    containing: true
+  })
+  await expect(
+    creditsPurchaseTaskListPage.addCustomerDueDiligenceStatus
+  ).toHaveText('Completed')
 }

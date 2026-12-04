@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class CreditsCheckCutomerDueDiligencePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check customer due diligence information'
   }
 
-  get path () {
+  get path() {
     return 'credits-purchase/cdd-cya'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -1,15 +1,15 @@
 const AgentActingForClientPage = require('../../applicant_info/agent-acting-for-client.page')
 
 class ClientsPhoneNumberPage extends Page {
-  get titleText () {
+  get titleText() {
     return "What is your client's phone number?"
   }
 
-  get path () {
+  get path() {
     return 'land/clients-phone-number'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

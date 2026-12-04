@@ -3,185 +3,185 @@
  * that is shared across all page objects
  */
 module.exports = class Page {
-  get startButton () {
+  get startButton() {
     return $(".govuk-button--start']")
   }
 
-  get continueButton () {
+  get continueButton() {
     return $('#continue')
   }
 
-  get govContinue () {
+  get govContinue() {
     return $('.govuk-button')
   }
 
-  get backButton () {
+  get backButton() {
     return $('.govuk-back-link')
   }
 
-  get uploadButton () {
+  get uploadButton() {
     return $('*[data-testid="continue"]')
   }
 
-  get govContinueButton () {
+  get govContinueButton() {
     return $('*[data-testid="continue"]')
   }
 
-  get govFileUpload () {
+  get govFileUpload() {
     return $('.govuk-file-upload')
   }
 
-  get manageBngNavLink(){
-    return $("#link-manage-account");
+  get manageBngNavLink() {
+    return $('#link-manage-account')
   }
 
-  get downloadLink () {
+  get downloadLink() {
     return $('#document-download')
   }
 
   get errorMsg() {
-    return $(".govuk-error-message");
+    return $('.govuk-error-message')
   }
 
-  get errorMsgSummary () {
+  get errorMsgSummary() {
     return $('.govuk-error-summary')
   }
 
-  get radioYes () {
+  get radioYes() {
     return $("input[value='yes']")
   }
 
-  get radioNo () {
+  get radioNo() {
     return $("input[value='no']")
   }
 
-  get radioNotSure () {
+  get radioNotSure() {
     return $("input[value='not sure']")
   }
 
-  get radioIndividual () {
+  get radioIndividual() {
     return $("input[value='individual']")
   }
 
-  get radioOrganisation () {
+  get radioOrganisation() {
     return $("input[value='organisation']")
   }
 
-  get filesizeIndicator () {
+  get filesizeIndicator() {
     return $('#filesize')
   }
 
-  get doNotHaveLegalDocument () {
+  get doNotHaveLegalDocument() {
     return $("a[href='/land/need-legal-agreement']")
   }
 
-  get Day () {
+  get Day() {
     return $("[id$='StartDate-day']")
   }
 
-  get Month () {
+  get Month() {
     return $("[id$='StartDate-month']")
   }
 
-  get Year () {
+  get Year() {
     return $("[id$='StartDate-year']")
   }
 
-  get firstName () {
+  get firstName() {
     // return $("[id='firstName']");
     return $('#firstName')
   }
 
-  get lastName () {
+  get lastName() {
     return $("[id='lastName']")
   }
 
-  get organisationName () {
+  get organisationName() {
     return $("[id='organisationName']")
   }
 
-  get addr1 () {
+  get addr1() {
     return $('#addressLine1')
   }
 
-  get addr2 () {
+  get addr2() {
     return $('#addressLine2')
   }
 
-  get town () {
+  get town() {
     return $('#town')
   }
 
-  get county () {
+  get county() {
     return $('#county')
   }
 
-  get postCode () {
+  get postCode() {
     return $('#postcode')
   }
 
-  get phone () {
+  get phone() {
     return $('#phone')
   }
 
-  get emailAddress () {
+  get emailAddress() {
     return $('#email')
   }
 
-  get otherRoleTextBox () {
+  get otherRoleTextBox() {
     return $('#roleOther')
   }
 
-  get habitatTotal () {
+  get habitatTotal() {
     return $('*[data-testid="habitatTotal"]')
   }
 
-  get hedgeTotal () {
+  get hedgeTotal() {
     return $('*[data-testid="hedgeTotal"]')
   }
 
-  get riverTotal () {
+  get riverTotal() {
     return $('*[data-testid="riverTotal"]')
   }
 
-  get progressText () {
+  get progressText() {
     return $('.govuk-\\!-margin-bottom-4')
   }
 
-  get referenceNumber () {
+  get referenceNumber() {
     return $('*[data-testid="application-reference-value"]')
   }
 
   get addDevelopmentInformationStatus() {
-    return $("#add-development-project-information-status");
+    return $('#add-development-project-information-status')
   }
 
-  get localPlanningAuthority () {
+  get localPlanningAuthority() {
     return $('#localPlanningAuthority')
   }
 
-  get planningApplicationNumber () {
+  get planningApplicationNumber() {
     return $('#planning-application-reference-value')
   }
 
-  get developmentName () {
+  get developmentName() {
     return $('#development-name-value')
   }
 
-  get addPlanningDecisionNoticeInfo () {
+  get addPlanningDecisionNoticeInfo() {
     return $("a[href='/developer/upload-planning-decision-notice")
   }
 
-  get addPlanningDecisionNoticeStatus () {
+  get addPlanningDecisionNoticeStatus() {
     return $('#planning-decision-notice-status')
   }
 
-  get submitStatus () {
+  get submitStatus() {
     return $('#check-your-answers-status')
   }
 
-  async addFirstName (value) {
-    await (this.firstName).clearValue()
+  async addFirstName(value) {
+    await this.firstName.clearValue()
     await this.firstName.addValue(value)
     await expect(this.firstName).toHaveValue(value)
   }
@@ -191,59 +191,59 @@ module.exports = class Page {
   //   await expect(this.middleName).toHaveValue(value);
   // }
 
-  async addLastName (value) {
-    await (this.lastName).clearValue()
+  async addLastName(value) {
+    await this.lastName.clearValue()
     await this.lastName.addValue(value)
     await expect(this.lastName).toHaveValue(value)
   }
 
-  async addAddr1 (value) {
-    await (this.addr1).clearValue()
+  async addAddr1(value) {
+    await this.addr1.clearValue()
     await this.addr1.addValue(value)
     await expect(this.addr1).toHaveValue(value)
   }
 
-  async addAddr2 (value) {
-    await (this.addr2).clearValue()
+  async addAddr2(value) {
+    await this.addr2.clearValue()
     await this.addr2.addValue(value)
     await expect(this.addr2).toHaveValue(value)
   }
 
-  async addTown (value) {
-    await (this.town).clearValue()
+  async addTown(value) {
+    await this.town.clearValue()
     await this.town.addValue(value)
     await expect(this.town).toHaveValue(value)
   }
 
-  async addCounty (value) {
-    await (this.county).clearValue()
+  async addCounty(value) {
+    await this.county.clearValue()
     await this.county.addValue(value)
     await expect(this.county).toHaveValue(value)
   }
 
-  async addPostcode (value) {
-    await (this.postCode).clearValue()
+  async addPostcode(value) {
+    await this.postCode.clearValue()
     await this.postCode.addValue(value)
     await expect(this.postCode).toHaveValue(value)
   }
 
-  async addPhone (value) {
-    await (this.phone).clearValue()
+  async addPhone(value) {
+    await this.phone.clearValue()
     await this.phone.addValue(value)
     await expect(this.phone).toHaveValue(value)
   }
 
-  async addEmailAddress (value) {
+  async addEmailAddress(value) {
     // clear the original value
-    await (this.emailAddress).clearValue()
+    await this.emailAddress.clearValue()
     // add the email address
     // // wait for focus on element before adding as addition is being skipped
-    await (this.emailAddress).isFocused()
+    await this.emailAddress.isFocused()
     await this.emailAddress.addValue(value)
     await expect(this.emailAddress).toHaveValue(value)
   }
 
-  async enterValidDate (date) {
+  async enterValidDate(date) {
     const arr = date.split('/')
 
     // clear values
@@ -262,7 +262,7 @@ module.exports = class Page {
    * Opens a sub page of the page
    * @param path path of the sub page (e.g. /path/to/page.html)
    */
-  open (path) {
+  open(path) {
     return browser.url(`./${path}`)
   }
 }

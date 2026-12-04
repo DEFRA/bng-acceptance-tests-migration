@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class ManagementPlanUpload extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the habitat management and monitoring plan'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-management-plan'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

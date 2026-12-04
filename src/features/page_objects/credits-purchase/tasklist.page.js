@@ -1,63 +1,63 @@
 const RegisterTasklistPage = require('../register-land-task-list.page')
 
 class CreditsTaskListPage extends RegisterTasklistPage {
-  get titleText () {
+  get titleText() {
     return 'Buy statutory biodiversity credits'
   }
 
-  get uploadMetric () {
+  get uploadMetric() {
     return $("a[href='/credits-purchase/upload-metric-file']")
   }
 
-  get uploadMetricStatus () {
+  get uploadMetricStatus() {
     return $('#upload-metric-status')
   }
 
-  get addDevelopmentInformation () {
+  get addDevelopmentInformation() {
     return $("a[href='/credits-purchase/development-project-information']")
   }
 
-  get addCredits () {
+  get addCredits() {
     return $("a[href='/credits-purchase/add-statutory-biodiversity-credits']")
   }
 
-  get addCreditsStatus () {
+  get addCreditsStatus() {
     return $('#add-credits-status')
   }
 
-  get addPurchaseOrder () {
+  get addPurchaseOrder() {
     return $("a[href='/credits-purchase/check-purchase-order']")
   }
 
-  get addPurhaseOrderStatus () {
+  get addPurhaseOrderStatus() {
     return $('#add-purchase-order-status')
   }
 
-  get addCustomerDueDiligence () {
+  get addCustomerDueDiligence() {
     return $("a[href='/credits-purchase/purchasing-individual-organisation']")
   }
 
-  get addCustomerDueDiligenceStatus () {
+  get addCustomerDueDiligenceStatus() {
     return $('#customer-due-diligence-status')
   }
 
-  get acceptTermsAndConditions () {
+  get acceptTermsAndConditions() {
     return $("a[href='/credits-purchase/confirm-terms-conditions']")
   }
 
-  get acceptTermsAndConditionsStatus () {
+  get acceptTermsAndConditionsStatus() {
     return $('#terms-and-conditions-status')
   }
 
-  get submitStatus () {
+  get submitStatus() {
     return $('#check-your-answers-status')
   }
 
-  get checkAndSubmitBtn () {
+  get checkAndSubmitBtn() {
     return $("a[href='/credits-purchase/check-and-submit']")
   }
 
-  open () {
+  open() {
     return super.open('credits-purchase/tasklist')
   }
 }

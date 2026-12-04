@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class confirmDevelopmentDetailsPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Confirm the development details'
   }
 
-  open () {
+  open() {
     return super.open('credits-purchase/confirm-development-details')
   }
 }

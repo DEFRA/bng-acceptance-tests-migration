@@ -1,12 +1,11 @@
 const DeveloperUploadPlanningDecisionNoticePage = require('../../developer/upload-planning-decision-notice.page')
 
 class CombinedCaseUploadPlanningDecisionNoticePage extends DeveloperUploadPlanningDecisionNoticePage {
-
-  get path () {
+  get path() {
     return 'combined-case/upload-planning-decision-notice'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class NeedAddAllLegalFilesPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need to add all planning obligation (section 106 agreement) files'
   }
 
-  open () {
+  open() {
     return super.open('land/need-add-all-legal-files')
   }
 }

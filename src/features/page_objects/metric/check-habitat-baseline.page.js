@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class MetricDisplayBaseline extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the habitat baseline information'
   }
 
-  open () {
+  open() {
     return super.open('land/check-habitat-baseline')
   }
 }

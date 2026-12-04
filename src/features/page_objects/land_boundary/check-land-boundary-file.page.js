@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class LandBoundaryCheckImageFile extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the land boundary file'
   }
 
-  open () {
+  open() {
     return super.open('land/check-land-boundary-file')
   }
 }

@@ -2,16 +2,16 @@
 const Page = require('../../page')
 
 class AddResponsibleBodyConservationCovenantPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Add a responsible body listed on the conservation covenant'
   }
 
-  get responsibleBodyName () {
+  get responsibleBodyName() {
     // return $("[id='responsibleBodyName']");
     return $('#responsibleBodyName')
   }
 
-  open () {
+  open() {
     return super.open('land/add-responsible-body-conservation-covenant')
   }
 }

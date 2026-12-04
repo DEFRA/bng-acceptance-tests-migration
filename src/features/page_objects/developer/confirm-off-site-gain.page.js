@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class DeveloperConfirmOffSiteGainPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Confirm habitats being used by the development for off-site gain'
   }
 
-  get path () {
+  get path() {
     return 'developer/confirm-off-site-gain'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

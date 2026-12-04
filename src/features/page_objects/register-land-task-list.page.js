@@ -1,71 +1,71 @@
 const Page = require('./page')
 
 class TaskList extends Page {
-  get titleText () {
+  get titleText() {
     return 'Register a biodiversity gain site'
   }
 
-  get addApplicantInfo () {
+  get addApplicantInfo() {
     return $("a[href^='/land/agent-acting-for-client']")
   }
 
-  get addLandBoundary () {
+  get addLandBoundary() {
     return $("a[href^='/land/upload-land-boundary']")
   }
 
-  get addMetric () {
+  get addMetric() {
     return $("a[href^='/land/upload-metric']")
   }
 
-  get addLandOwnership () {
+  get addLandOwnership() {
     return $("a[href^='/land/upload-ownership-proof']")
   }
 
-  get addLegalAgreement () {
+  get addLegalAgreement() {
     return $("a[href^='/land/legal-agreement-type']")
   }
 
-  get addLocallandCharge () {
+  get addLocallandCharge() {
     return $("a[href^='/land/upload-local-land-charge']")
   }
 
-  get submitInformation () {
+  get submitInformation() {
     return $('#check-your-answers')
   }
 
-  get applicantInfoStatus () {
+  get applicantInfoStatus() {
     return $('#add-applicant-information-status')
   }
 
-  get landBoundaryStatus () {
+  get landBoundaryStatus() {
     return $('#add-land-boundary-status')
   }
 
-  get landOwnershipStatus () {
+  get landOwnershipStatus() {
     return $('#add-land-ownership-status')
   }
 
-  get metricStatus () {
+  get metricStatus() {
     return $('#add-habitat-information-status')
   }
 
-  get hmmpStatus () {
+  get hmmpStatus() {
     return $('#add-habitat-management-status')
   }
 
-  get legalAgreementStatus () {
+  get legalAgreementStatus() {
     return $('#add-legal-agreement-status')
   }
 
-  get localLandChargeStatus () {
+  get localLandChargeStatus() {
     return $('#add-local-land-charge-search-certificate-status')
   }
 
-  get checkAndSubmitBtn () {
+  get checkAndSubmitBtn() {
     return $("a[href='/land/check-and-submit']")
   }
 
-  open () {
+  open() {
     return super.open('land/register-land-task-list')
   }
 }

@@ -1,44 +1,46 @@
 const Page = require('../page')
 
 class EstimatedCostStatutoryBiodiversityCreditsPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Estimated cost of statutory biodiversity credits'
   }
 
-  get unitCostA1 () {
+  get unitCostA1() {
     return $('[data-testid="credits-a1-cost"]')
   }
 
-  get unitCostA2 () {
+  get unitCostA2() {
     return $('*[data-testid="credits-a2-cost"]')
   }
 
-  get unitCostA3 () {
+  get unitCostA3() {
     return $('*[data-testid="credits-a3-cost"]')
   }
 
-  get unitCostA4 () {
+  get unitCostA4() {
     return $('*[data-testid="credits-a4-cost"]')
   }
 
-  get unitCostA5 () {
+  get unitCostA5() {
     return $('*[data-testid="credits-a5-cost"]')
   }
 
-  get unitCostH () {
+  get unitCostH() {
     return $('*[data-testid="credits-h-cost"]')
   }
 
-  get unitCostW () {
+  get unitCostW() {
     return $('*[data-testid="credits-w-cost"]')
   }
 
-  get totalEstimatedCost () {
+  get totalEstimatedCost() {
     return $('*[data-testid="credits-total-cost"]')
   }
 
-  open () {
-    return super.open('credits-purchase/estimated-cost-statutory-biodiversity-credits')
+  open() {
+    return super.open(
+      'credits-purchase/estimated-cost-statutory-biodiversity-credits'
+    )
   }
 }
 module.exports = new EstimatedCostStatutoryBiodiversityCreditsPage()

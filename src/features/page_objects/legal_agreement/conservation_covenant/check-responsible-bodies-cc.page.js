@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class CheckResponsibleBodiesPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You have added 1 responsible body'
   }
 
-  open () {
+  open() {
     return super.open('land/check-responsible-bodies')
   }
 }

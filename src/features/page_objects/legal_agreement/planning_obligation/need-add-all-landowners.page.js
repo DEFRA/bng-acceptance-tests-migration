@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class NeedAddAllLandownersS106Page extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need to add all landowners or leaseholders listed on the planning obligation (Section 106 agreement)'
   }
 
-  open () {
+  open() {
     return super.open('land/need-add-all-landowners')
   }
 }
