@@ -9,10 +9,7 @@
       "request": "launch",
       "name": "run webdriverio",
       "program": "${workspaceFolder}/node_modules/.bin/wdio",
-      "args": [
-          "./wdio.conf.js",
-          "--cucumberOpts.tagExpression='@regression'"
-      ]
-  }
+      "args": ["./wdio.conf.js", "--cucumberOpts.tagExpression='@regression'"]
+    }
   ]
 }

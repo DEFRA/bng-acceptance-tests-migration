@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class LandBoundaryUploadImageFile extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload a document or image showing the biodiversity gain site boundary'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-land-boundary'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

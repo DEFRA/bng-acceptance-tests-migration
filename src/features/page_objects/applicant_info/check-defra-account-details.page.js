@@ -2,19 +2,19 @@
 const Page = require('../page')
 
 class CheckAccountDetailsPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check your Defra account details are up to date'
   }
 
-  get confirmAccountDetailsChkBox () {
+  get confirmAccountDetailsChkBox() {
     return $("input[value='true']")
   }
 
-  get path () {
+  get path() {
     return 'land/check-defra-account-details'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

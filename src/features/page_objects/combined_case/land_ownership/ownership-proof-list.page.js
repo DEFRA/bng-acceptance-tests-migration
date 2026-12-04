@@ -2,7 +2,7 @@
 const LandOwnershipProofListPage = require('../../land_ownership/ownership-proof-list.page')
 
 class CombinedCaseLandOwnershipProofListPage extends LandOwnershipProofListPage {
-  open () {
+  open() {
     return super.open('combined-case/land-ownership-list')
   }
 }

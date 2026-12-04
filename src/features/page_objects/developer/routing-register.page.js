@@ -1,23 +1,23 @@
 const Page = require('../page')
 
 class DeveloperRoutingRegisterPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'What do you want to do?'
   }
 
-  get radioRegisterGainSite () {
+  get radioRegisterGainSite() {
     return $("input[value='register-gain-site']")
   }
 
-  get radioRecordOffsite () {
+  get radioRecordOffsite() {
     return $("input[value='record-off-site']")
   }
 
-  get path () {
+  get path() {
     return 'developer/routing-register'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

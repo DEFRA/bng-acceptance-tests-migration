@@ -1,15 +1,15 @@
 const AgentActingForClientPage = require('../../applicant_info/agent-acting-for-client.page')
 
 class ClientsOrgNamePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'What is your client’s organisation name?'
   }
 
-  get path () {
+  get path() {
     return 'land/clients-organisation-name'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

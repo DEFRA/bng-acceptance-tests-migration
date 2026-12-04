@@ -1,36 +1,36 @@
 const RegisterTasklistPage = require('../register-land-task-list.page')
 
 class DeveloperTaskListPage extends RegisterTasklistPage {
-  get titleText () {
+  get titleText() {
     return 'Record allocation of off-site biodiversity gains to a development'
   }
 
   // developer sections
-  get addapplicantDetails () {
+  get addapplicantDetails() {
     return $("a[href='/developer/agent-acting-for-client")
   }
 
-  get addapplicantDetailsStatus () {
+  get addapplicantDetailsStatus() {
     return $('#applicant-details-status')
   }
 
-  get addBiodiversityGainSiteInfo () {
+  get addBiodiversityGainSiteInfo() {
     return $("a[href='/developer/biodiversity-gain-site-number")
   }
 
-  get addBiodiversityGainSiteInfoStatus () {
+  get addBiodiversityGainSiteInfoStatus() {
     return $('#gain-site-allocation-info-status')
   }
 
-  get addDevelopmentInformation () {
+  get addDevelopmentInformation() {
     return $("a[href='/developer/development-project-information']")
   }
 
-  get devCheckAndSubmitBtn () {
+  get devCheckAndSubmitBtn() {
     return $("a[href='/developer/check-and-submit']")
   }
 
-  open () {
+  open() {
     return super.open('developer/tasklist')
   }
 }

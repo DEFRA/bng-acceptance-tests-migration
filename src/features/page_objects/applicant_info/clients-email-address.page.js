@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class ClientsEmailPage extends Page {
-  get titleText () {
+  get titleText() {
     return "What is your client's email address?"
   }
 
-  open () {
+  open() {
     return super.open('land/clients-email-address')
   }
 }

@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class LegalAgreementCheckAddedAllFilesPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You have added 1 legal agreement file'
   }
 
-  open () {
+  open() {
     return super.open('land/check-you-added-all-legal-files')
   }
 }

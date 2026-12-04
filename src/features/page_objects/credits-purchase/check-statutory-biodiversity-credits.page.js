@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class CreditsPurchaseApplicationListPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Statutory biodiversity credits'
   }
 
-  get buyStatutoryCreditsLink () {
+  get buyStatutoryCreditsLink() {
     return $('#create-credits-purchase')
   }
 
-  open () {
+  open() {
     return super.open('credits-purchase/check-statutory-biodiversity-credits')
   }
 }

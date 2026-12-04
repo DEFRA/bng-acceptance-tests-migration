@@ -1,16 +1,16 @@
 const Page = require('../page')
 
 class CreditsMetricUploadPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the statutory biodiversity metric'
   }
 
-  get path () {
+  get path() {
     return 'credits-purchase/upload-metric-file'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
-  } 
+  }
 }
 module.exports = CreditsMetricUploadPage

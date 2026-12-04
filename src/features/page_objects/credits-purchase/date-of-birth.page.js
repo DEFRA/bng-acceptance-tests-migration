@@ -1,23 +1,23 @@
 const Page = require('../page')
 
 class dateOfBirthPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'What is your date of birth?'
   }
 
-  get DOBDay () {
+  get DOBDay() {
     return $("[id$='dob-day']")
   }
 
-  get DOBMonth () {
+  get DOBMonth() {
     return $("[id$='dob-month']")
   }
 
-  get DOBYear () {
+  get DOBYear() {
     return $("[id$='dob-year']")
   }
 
-  open () {
+  open() {
     return super.open('credits-purchase/date-of-birth')
   }
 }

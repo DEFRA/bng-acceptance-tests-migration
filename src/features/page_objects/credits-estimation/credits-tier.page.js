@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class CreditsTierPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Add statutory biodiversity credits'
   }
 
-  open () {
+  open() {
     return super.open('credits-estimation/credits-tier')
   }
 }

@@ -267,7 +267,8 @@ exports.config = {
     // same time don't empty each other's folder in beforeScenario
     const downloadDir = path.join(downloadRoot, cid)
     fs.mkdirSync(downloadDir, { recursive: true })
-    capabilities['goog:chromeOptions'].prefs['download.default_directory'] = downloadDir
+    capabilities['goog:chromeOptions'].prefs['download.default_directory'] =
+      downloadDir
     process.env.DOWNLOAD_DIR = downloadDir
   },
   /**
@@ -298,7 +299,9 @@ exports.config = {
     if (!username || !password) {
       const ManageBngPage = require('../features/page_objects/manage-biodiversity-gains.page')
       const manageBiodiversityGainsPage = new ManageBngPage()
-      await expect(browser).toHaveTitle(manageBiodiversityGainsPage.titleText, { containing: true })
+      await expect(browser).toHaveTitle(manageBiodiversityGainsPage.titleText, {
+        containing: true
+      })
       return
     }
 
@@ -338,7 +341,7 @@ exports.config = {
     fs.readdirSync(downloadDir).forEach((file) => {
       fs.unlinkSync(path.join(downloadDir, file))
     })
-  },
+  }
   /**
    *
    * Runs before a Cucumber Step.

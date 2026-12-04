@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class NeedAddAllPlanningAuthoritiesPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need to add all local planning authorities listed on the planning obligation (section 106 agreement)'
   }
 
-  open () {
+  open() {
     return super.open('land/need-add-all-planning-authorities')
   }
 }

@@ -1,15 +1,15 @@
 const AgentActingForClientPage = require('../../applicant_info/agent-acting-for-client.page')
 
 class DefraAccountNotlinkedPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Your Defra account must be linked to the landowner or leaseholder’s organisation'
   }
 
-  get path () {
+  get path() {
     return 'land/Defra-account-not-linked'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class NeedAddAllLegalFilesCCPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need to add all conservation covenant files'
   }
 
-  open () {
+  open() {
     return super.open('land/need-add-all-legal-files')
   }
 }

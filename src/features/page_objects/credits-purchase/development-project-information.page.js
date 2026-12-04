@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class creditsPurchaseDevelopmentInformationPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Development project information'
   }
 
-  get path () {
+  get path() {
     return 'credits-purchase/development-project-information'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

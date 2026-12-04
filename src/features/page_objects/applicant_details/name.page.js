@@ -1,22 +1,22 @@
 const Page = require('../page')
 
 class ApplicantDetailsName extends Page {
-  get titleText () {
+  get titleText() {
     return 'What is your name?'
   }
 
-  get fullName () {
+  get fullName() {
     return $('#fullName')
   }
 
-  async addFullName (value) {
-    await (this.fullName).clearValue()
+  async addFullName(value) {
+    await this.fullName.clearValue()
     await this.fullName.addValue(value)
     await expect(this.fullName).toHaveValue(value)
-    await (this.continueButton).click()
+    await this.continueButton.click()
   }
 
-  open () {
+  open() {
     return super.open('land/name')
   }
 }

@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class MetricCheck extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the statutory biodiversity metric file'
   }
 
-  open () {
+  open() {
     return super.open('land/check-metric-file')
   }
 }

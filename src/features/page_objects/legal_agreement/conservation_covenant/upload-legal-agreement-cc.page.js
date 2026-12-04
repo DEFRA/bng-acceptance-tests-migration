@@ -1,15 +1,15 @@
 const Page = require('../../page')
 
 class LegalAgreementConservationCovenantUpload extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the conservation covenant'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-legal-agreement'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

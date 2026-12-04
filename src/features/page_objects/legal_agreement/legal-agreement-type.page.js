@@ -1,19 +1,19 @@
 const Page = require('../page')
 
 class LegalAgreementType extends Page {
-  get titleText () {
+  get titleText() {
     return 'Which legal agreement do you have?'
   }
 
-  get conservationCovenant () {
+  get conservationCovenant() {
     return $('#conservation-covenant')
   }
 
-  get planningObligation () {
+  get planningObligation() {
     return $('#planning-obligation')
   }
 
-  open () {
+  open() {
     return super.open('land/legal-agreement-type')
   }
 }

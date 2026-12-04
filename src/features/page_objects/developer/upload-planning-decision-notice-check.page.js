@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class DeveloperUploadPlanningDecisionNoticePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the planning decision notice file'
   }
 
-  get path () {
+  get path() {
     return 'developer/check-planning-decision-notice-file'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

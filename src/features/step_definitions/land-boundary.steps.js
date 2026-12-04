@@ -28,12 +28,12 @@ When('I add total hectares as {string}', async (value) => {
   await addHectaresPage.addHectares(value)
 })
 
-async function completeLandBoundarySection (gridreference, hectares) {
+async function completeLandBoundarySection(gridreference, hectares) {
   await gridReferencePage.addGridReference(gridreference)
   await addHectaresPage.addHectares(hectares)
 
   // confirm on the cya page
-  await (checkLandBoundaryDetailsPage.continueButton).click()
+  await checkLandBoundaryDetailsPage.continueButton.click()
 
   // tasklist section shows as complete
   await expect(TaskList.landBoundaryStatus).toHaveText('Completed')

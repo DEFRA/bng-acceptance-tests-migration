@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class DeveloperRoutingResultPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Before you record the off-site biodiversity gains for a development project'
   }
 
-  get skipQuestions () {
+  get skipQuestions() {
     return $("a[href='/developer/details-name']")
   }
 
-  open () {
+  open() {
     return super.open('developer/routing-result')
   }
 }

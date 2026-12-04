@@ -2,7 +2,7 @@
 const MetricCheckDetailsPage = require('../../metric/check-metric-details.page')
 
 class CombinedCaseMetricCheckDetailsPage extends MetricCheckDetailsPage {
-  open () {
+  open() {
     return super.open('combined-case/check-metric-details')
   }
 }

@@ -2,15 +2,15 @@
 const Page = require('../page')
 
 class MetricUpload extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the statutory biodiversity metric calculations for the biodiversity gain site'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-metric'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

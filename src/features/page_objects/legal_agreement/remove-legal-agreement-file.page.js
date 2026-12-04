@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class LegalAgreementRemoveFilePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Are you sure you want to remove [file] as a legal agreement file?'
   }
 
-  open () {
+  open() {
     return super.open('land/remove-legal-agreement-file')
   }
 }

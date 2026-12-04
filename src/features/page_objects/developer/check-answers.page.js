@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class DeveloperCheckAnswersPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check your answers before submitting your information'
   }
 
-  get path () {
+  get path() {
     return 'developer/check-answers'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -2,23 +2,23 @@
 const Page = require('../../page')
 
 class LandownerIndividualOrOrganisationCCPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Is the landowner or leaseholder listed on the conservation covenant an individual or organisation?'
   }
 
-  get radioOrganisation () {
+  get radioOrganisation() {
     return $("input[value='organisation']")
   }
 
-  get radioIndividual () {
+  get radioIndividual() {
     return $("input[value='individual']")
   }
 
-  get path () {
+  get path() {
     return 'land/landowner-conservation-covenant-individual-organisation'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

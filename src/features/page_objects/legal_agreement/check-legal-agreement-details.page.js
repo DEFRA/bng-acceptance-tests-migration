@@ -1,47 +1,47 @@
 const Page = require('../page')
 
 class LegalAgreementCheckDetails extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the legal agreement details'
   }
 
-  get acceptBtn () {
+  get acceptBtn() {
     return $('#accept')
   }
 
-  get agreementTypeValue () {
+  get agreementTypeValue() {
     return $('#add-legal-agreement-type-value')
   }
 
-  get fileUploadedValue () {
+  get fileUploadedValue() {
     return $('#add-legal-agreement-file-value')
   }
 
-  get legalPartiesValue () {
+  get legalPartiesValue() {
     return $('#add-legal-agreement-parties-value')
   }
 
-  get startdateValue () {
+  get startdateValue() {
     return $('#add-legal-agreement-start-date-value')
   }
 
-  get changeAgreementType () {
+  get changeAgreementType() {
     return $('#add-legal-agreement-parties')
   }
 
-  get changeFileUploaded () {
+  get changeFileUploaded() {
     return $('#add-legal-agreement-file')
   }
 
-  get changeLegalParties () {
+  get changeLegalParties() {
     return $('#add-legal-agreement-parties')
   }
 
-  get changeStartdate () {
+  get changeStartdate() {
     return $('#add-legal-agreement-start-date')
   }
 
-  open () {
+  open() {
     return super.open('land/check-legal-agreement-details')
   }
 }

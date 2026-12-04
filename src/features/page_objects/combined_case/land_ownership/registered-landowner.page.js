@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class RegisteredLandowner extends Page {
-  get titleText () {
+  get titleText() {
     return 'Are you the only registered landowner?'
   }
 
-  get path () {
+  get path() {
     return 'land/registered-landowner'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -2,15 +2,15 @@
 const Page = require('../page')
 
 class IsClientIndividualorOrgPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Is your client an individual or organisation?'
   }
 
-  get path () {
+  get path() {
     return 'land/client-individual-organisation'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

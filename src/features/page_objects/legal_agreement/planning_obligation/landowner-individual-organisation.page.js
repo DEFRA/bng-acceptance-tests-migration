@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class LandownerIndividualOrganisationS106Page extends Page {
-  get titleText () {
+  get titleText() {
     return 'Is the landowner or leaseholder listed on the planning obligation (Section 106 agreement) an individual or an organisation?'
   }
 
-  open () {
+  open() {
     return super.open('land/landowner-individual-organisation')
   }
 }
