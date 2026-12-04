@@ -8,8 +8,7 @@ Given(/^I navigate to the "(.*)" page$/, async (page) => {
   await pages[page].open()
   
   // assert against the page title
-  await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(pages[page].titleText)
+  await expect(browser).toHaveTitle(pages[page].titleText, { containing: true })
 })
 
 Given('I try to navigate to the {string} page', async (path) => {
@@ -25,8 +24,7 @@ When(/^I (?:am|should be) (?:shown|on|returned to) the "(.*)" page$/, async (pag
   if (page === '404') {
     expect(await browser.getTitle()).toContain('Page not found')
   } else {
-    await $('h1').waitForExist({ timeout: 5000 })
-    expect(await browser.getTitle()).toContain(pages[page].titleText)
+    await expect(browser).toHaveTitle(pages[page].titleText, { containing: true })
   }
 })
 
@@ -101,7 +99,7 @@ When('I confirm the {string} information is correct', async (check) => {
       await confirmLegalAgreementDetails()
       break
     case 'development-details':
-      expect(await browser.getTitle()).toContain(pages['credits-purchase-check-and-submit'].titleText)
+      await expect(browser).toHaveTitle(pages['credits-purchase-check-and-submit'].titleText, { containing: true })
       await pages['credits-purchase-check-and-submit'].radioYes.click()
       await pages['credits-purchase-check-and-submit'].continueButton.click()
       break
@@ -111,7 +109,7 @@ When('I confirm the {string} information is correct', async (check) => {
 })
 
 Then('The page title should be {string}', async (pageTitle) => {
-  expect(await browser.getTitle()).toContain(pageTitle)
+  await expect(browser).toHaveTitle(pageTitle, { containing: true })
 })
 
 async function confirmLegalAgreementDetails () {
@@ -281,7 +279,7 @@ async function confirmApplicantDetails () {
 async function completeAddDevelopmentInfoSection (lpa, applicationNumber, projectName, journey) {
   switch (journey) {
     case 'credits': {
-      expect(await browser.getTitle()).toContain(pages['credits-development-project-information'].titleText)
+      await expect(browser).toHaveTitle(pages['credits-development-project-information'].titleText, { containing: true })
       // add lpa
       await pages['credits-development-project-information'].localPlanningAuthority.addValue(lpa)
       // add planning reference
@@ -291,12 +289,12 @@ async function completeAddDevelopmentInfoSection (lpa, applicationNumber, projec
 
       await pages['credits-development-project-information'].continueButton.click()
       // tasklist add development information section shows as complete
-      expect(await browser.getTitle()).toContain(pages['credits-purchase-tasklist'].titleText)
+      await expect(browser).toHaveTitle(pages['credits-purchase-tasklist'].titleText, { containing: true })
       await expect(pages['credits-purchase-tasklist'].addDevelopmentInformationStatus).toHaveText('Completed')
       break
     }
     case 'allocation': {
-      expect(await browser.getTitle()).toContain(pages['development-project-details'].titleText)
+      await expect(browser).toHaveTitle(pages['development-project-details'].titleText, { containing: true })
       // add lpa
       await pages['development-project-details'].localPlanningAuthority.addValue(lpa)
       // add planning reference
@@ -306,12 +304,12 @@ async function completeAddDevelopmentInfoSection (lpa, applicationNumber, projec
 
       await pages['development-project-details'].continueButton.click()
       // tasklist add development information section shows as complete
-      expect(await browser.getTitle()).toContain(pages['developer/tasklist'].titleText)
+      await expect(browser).toHaveTitle(pages['developer/tasklist'].titleText, { containing: true })
       await expect(pages['developer/tasklist'].addDevelopmentInformationStatus).toHaveText('Completed')
       break
     }
     case 'combined-case':{
-      expect(await browser.getTitle()).toContain(pages['development-project-details'].titleText)
+      await expect(browser).toHaveTitle(pages['development-project-details'].titleText, { containing: true })
       // add lpa
       await pages['combined-case-project-details'].localPlanningAuthority.addValue(lpa)
       // add planning reference
@@ -321,7 +319,7 @@ async function completeAddDevelopmentInfoSection (lpa, applicationNumber, projec
 
       await pages['combined-case-project-details'].continueButton.click()
       // tasklist add development information section shows as complete
-      expect(await browser.getTitle()).toContain(pages['combined-case/tasklist'].titleText)
+      await expect(browser).toHaveTitle(pages['combined-case/tasklist'].titleText, { containing: true })
       await expect(pages['combined-case/tasklist'].addDevelopmentInformationStatus).toHaveText('Completed')
       break
     }

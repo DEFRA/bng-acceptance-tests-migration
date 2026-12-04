@@ -17,9 +17,11 @@ When('I upload a {string} file', async (document) => {
   // pre steps/pages needed to get to the legal agreement upload page
   if (document == 'legal-agreement') {
     // await pages['register-land-task-list'].addLegalAgreement.click()
+    await expect(browser).toHaveTitle(pages['legal-agreement-type'].titleText, { containing: true })
     await pages['legal-agreement-type'].conservationCovenant.click()
     await pages['legal-agreement-type'].continueButton.click()
-    await pages['need-add-all-legal-files'].continueButton.click()
+    await expect(browser).toHaveTitle(pages['need-add-all-legal-files-cc'].titleText, { containing: true })
+    await pages['need-add-all-legal-files-cc'].continueButton.click()
   }
 
   await uploadDocument(document)
@@ -70,7 +72,7 @@ Then('I should be able to upload a {string} file with a filetype of {string}', a
   filename = await uploadFileForDocument(currentUploadPage, filePath)
 
   await $('h1').waitForExist({ timeout: 5000 })
-  await expect(await browser.getTitle()).toContain(currentCheckPage.titleText)
+  await expect(browser).toHaveTitle(currentCheckPage.titleText, { containing: true })
 })
 
 Then('There should be a link to download the {string}', async (document) => {
