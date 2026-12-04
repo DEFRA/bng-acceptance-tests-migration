@@ -3,7 +3,8 @@
 // import cucumberJson from "wdio-cucumberjs-json-reporter";
 const path = require('path')
 const fs = require('fs')
-const downloadDir = path.resolve(process.cwd(), './src/TestFiles/downloads')
+// Each worker gets its own folder under this one (see beforeSession)
+const downloadRoot = path.resolve(process.cwd(), './src/TestFiles/downloads')
 
 exports.config = {
   // Browserstack Config
@@ -82,7 +83,6 @@ exports.config = {
           '--disable-background-timer-throttling'
         ],
         prefs: {
-          'download.default_directory': downloadDir,
           'download.prompt_for_download': false,
           'download.directory_upgrade': true,
           'safebrowsing.enabled': true
@@ -232,10 +232,10 @@ exports.config = {
    * @param {Object} config wdio configuration object
    * @param {Array.<Object>} capabilities list of capabilities details
    */
-  // onPrepare: function (config, capabilities) {
-  //   // Remove the `.tmp/` folder that holds the json and report files
-  //   // removeSync('.tmp/');
-  // },
+  onPrepare: () => {
+    // Delete download folders left by earlier runs
+    fs.rmSync(downloadRoot, { recursive: true, force: true })
+  },
   /**
    * Gets executed before a worker process is spawned and can be used to initialise specific service
    * for that worker as well as modify runtime environments in an async fashion.
@@ -264,8 +264,14 @@ exports.config = {
    * @param {Array.<String>} specs List of spec file paths that are to be run
    * @param {String} cid worker id (e.g. 0-0)
    */
-  //  beforeSession: function (config, capabilities, specs, cid) {
-  // },
+  beforeSession: (config, capabilities, specs, cid) => {
+    // Give each worker its own download folder, so workers running at the
+    // same time don't empty each other's folder in beforeScenario
+    const downloadDir = path.join(downloadRoot, cid)
+    fs.mkdirSync(downloadDir, { recursive: true })
+    capabilities['goog:chromeOptions'].prefs['download.default_directory'] = downloadDir
+    process.env.DOWNLOAD_DIR = downloadDir
+  },
   /**
    * Gets executed before test execution begins. At this point you can access to all global
    * variables like `browser`. It is the perfect place to define custom commands.
@@ -329,15 +335,11 @@ exports.config = {
    * @param {Object}                 context  Cucumber World object
    */
   beforeScenario: async () => {
-    // Check if the download directory exists
-    if (fs.existsSync(downloadDir)) {
-      // Read all files in the directory
-      fs.readdirSync(downloadDir).forEach((file) => {
-        const filePath = path.join(downloadDir, file)
-        // Delete each file individually
-        fs.unlinkSync(filePath)
-      })
-    }
+    // Empty this worker's download folder
+    const downloadDir = process.env.DOWNLOAD_DIR
+    fs.readdirSync(downloadDir).forEach((file) => {
+      fs.unlinkSync(path.join(downloadDir, file))
+    })
   },
   /**
    *

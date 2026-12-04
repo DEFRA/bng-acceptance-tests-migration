@@ -85,9 +85,8 @@ Then('I can download the {string}', async (document) => {
   const link = await currentCheckPage.downloadLink
   await link.click()
 
-  // Define the download path and check for the file
-  const downloadDir = join(__dirname, '../../TestFiles/downloads')
-  const filePath = path.join(downloadDir, filename)
+  // The worker's download folder, set in beforeSession
+  const filePath = path.join(process.env.DOWNLOAD_DIR, filename)
 
   // Wait and check if the file is downloaded
   const fileExists = await browser.waitUntil(async () => await fs.existsSync(filePath), {
@@ -106,7 +105,7 @@ Then('I should be able to see the filesize of the document as {string}', async (
 When('I upload a file that contains malware or a virus', async () => {
   const filePath = join(__dirname, '../../TestFiles/test_eicar-adobe-acrobat-attachment.pdf')
 
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setFiles(filePath)
   await UploadPage.continueButton.click()
@@ -118,7 +117,7 @@ When('I choose a file type that is not in the specified format for the {string}'
   currentCheckPage = CheckPage // Set the active upload check page
 
   const filePath = join(__dirname, '../../TestFiles/test.txt')
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setFiles(filePath)
   await UploadPage.continueButton.click()
@@ -208,7 +207,7 @@ When('I choose an empty {string} file', async (document) => {
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setFiles(filePath)
   await UploadPage.continueButton.click()
@@ -221,7 +220,7 @@ When('I choose a metric file with no data', async () => {
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  browser.url(pages['metric-upload'].path)
+  await browser.url(pages['metric-upload'].path)
 
   await pages['metric-upload'].govFileUpload.setFiles(filePath)
   await pages['metric-upload'].continueButton.click()
@@ -234,7 +233,7 @@ When('I choose a {string} file of {string} or {string} Bytes', async (byteType, 
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  browser.url(UploadPage.path)
+  await browser.url(UploadPage.path)
 
   await UploadPage.govFileUpload.setFiles(filePath)
   await UploadPage.continueButton.click()
