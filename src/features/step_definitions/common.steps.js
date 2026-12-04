@@ -117,10 +117,6 @@ async function confirmLegalAgreementDetails () {
   await pages['check-legal-agreement-details'].acceptBtn.click()
 }
 
-When('I enter a start date of {string}', async (date) => {
-  await pages['legal-agreement-upload'].enterValidDate(date)
-})
-
 Then('I should see the error {string}', async (message) => {
   // Wait for the error message element to exist with a timeout
   await pages['legal-agreement-upload'].errorMsg.waitForExist({ timeout: 5000 })
