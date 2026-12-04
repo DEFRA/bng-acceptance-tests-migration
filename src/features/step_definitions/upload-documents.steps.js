@@ -24,7 +24,6 @@ const fileListPages = {
 }
 
 let UploadPage = ''
-const CheckPage = ''
 let filename = ''
 let filePath = ''
 let currentUploadPage = pages['legal-agreement-cc-upload']
@@ -100,14 +99,14 @@ Then(
   }
 )
 
-Then('There should be a link to download the {string}', async (document) => {
+Then('There should be a link to download the {string}', async (_document) => {
   await currentCheckPage.downloadLink.waitForExist({ timeout: 5000 })
   const link = await currentCheckPage.downloadLink
   await expect(link).toHaveText(filename)
   await expect(link.getAttribute('href')).not.toBeNull()
 })
 
-Then('I can download the {string}', async (document) => {
+Then('I can download the {string}', async (_document) => {
   await currentCheckPage.downloadLink.waitForExist({ timeout: 5000 })
   const link = await currentCheckPage.downloadLink
   await link.click()
@@ -322,9 +321,3 @@ When('I add another {string} file', async (document) => {
   await listPage.radioYes.click()
   await listPage.continueButton.click()
 })
-
-async function getcurrentUploadPagesOrDefault(
-  defaultPage = 'legal-agreement-cc-upload'
-) {
-  return currentUploadPage || pages[defaultPage] // Return the current page if set, otherwise use a default
-}

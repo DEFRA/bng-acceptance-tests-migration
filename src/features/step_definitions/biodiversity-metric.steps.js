@@ -1,9 +1,8 @@
 const { Given, When, Then } = require('@wdio/cucumber-framework')
-const { join, basename } = require('node:path')
+const { join } = require('node:path')
 // Import all page objects
 const pages = require('../page_objects/page_objects')
 
-let filename = ''
 let filePath = ''
 
 When('I choose to upload a {string} metric file', async (version) => {
@@ -23,10 +22,6 @@ When('I choose to upload a {string} metric file', async (version) => {
       break
     }
   }
-
-  // get the filename for assertions
-  const group = filePath.split('\\')
-  filename = basename(group[group.length - 1])
 
   // wait for the journey to reach the upload page
   await expect(browser).toHaveTitle(uploadPage.titleText, { containing: true })

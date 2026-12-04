@@ -1,8 +1,5 @@
-const { Given, When, Then } = require('@wdio/cucumber-framework')
-const {
-  startNewRegistrationJourney,
-  startNewCreditsPurchaseJourney
-} = require('../utils/navigationHelper')
+const { Given, When } = require('@wdio/cucumber-framework')
+const { startNewCreditsPurchaseJourney } = require('../utils/navigationHelper')
 const ManageBngPage = require('../page_objects/manage-biodiversity-gains.page')
 const manageBngPage = new ManageBngPage()
 
