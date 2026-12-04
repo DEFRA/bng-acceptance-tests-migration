@@ -1,4 +1,3 @@
-@regression
 Feature: Developer Journey Tests
 
     As a developer
@@ -23,7 +22,7 @@ Feature: Developer Journey Tests
         And I should see the "planning decision notice" section status as "Not started"
         And I should see the "check-and-submit" section status as "Cannot start yet"
 
-    @e2e
+    # @e2e: a full journey test. All tests are to be recategorised once they are in CDP.
     Scenario: https://eaflood.atlassian.net/browse/BNGP-2964 1 - The Allocation Biodiversity Gain Site Reference is displayed
         # Applicant Info
         # Add details about the applicant

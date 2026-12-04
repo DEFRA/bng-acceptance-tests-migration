@@ -5,15 +5,8 @@
     "main": "index.js",
     "scripts": {
         "test": "wdio run wdio.conf.js",
-        "test:ci": "wdio run wdio.ci.conf.js --cucumberOpts.tags",
-        "e2e": "wdio run wdio.conf.js --cucumberOpts.tags='@e2e'",
-        "regression": "wdio run wdio.conf.js --cucumberOpts.tags='@regression'",
-        "smoke": "wdio run wdio.conf.js --cucumberOpts.tags='@smoke'",
-        "bug": "wdio run wdio.conf.js --cucumberOpts.tags='@bug'",
         "eslint": "eslint .",
-        "lint": "standard",
-        "report": "node index.js",
-        "wdio": "wdio run wdio.conf.js"
+        "lint": "standard"
     },
     "author": "Shaun Ricketts",
     "license": "ISC",
