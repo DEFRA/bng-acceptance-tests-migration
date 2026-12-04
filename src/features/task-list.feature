@@ -1,4 +1,3 @@
-@regression
 Feature: Task List Page
 
     As a Site Provider

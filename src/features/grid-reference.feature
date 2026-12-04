@@ -1,4 +1,3 @@
-@regression
 Feature: BNGP-785 Grid Reference
 
     As a Site Provider

@@ -1,4 +1,3 @@
-@regression
 
 Feature: Check and Submit
     As a Site Provider
@@ -120,7 +119,7 @@ Feature: Check and Submit
             test_12kb.pdf
             """
 
-    @e2e
+    # @e2e: a full journey test. All tests are to be recategorised once they are in CDP.
     Scenario: BNGP-198 1 - The Biodiversity Gain Site Reference is displayed
         # AND https://eaflood.atlassian.net/browse/BNGP-3378 - 3 appropriate fee is displayed for the journey
         When I submit my application

@@ -1,10 +1,9 @@
-@regression
 Feature: Combined Case Check and Submit
         As a combined case user
         I need to review all the application details I have provided
         So that I can confirm my details and submit my application
 
-        @e2e
+        # @e2e: a full journey test. All tests are to be recategorised once they are in CDP.
         Scenario: Complete all combined case details
                 Given I choose to manage biodiversity gains
                 And I choose to register a gain site and record off site gains at the same time
