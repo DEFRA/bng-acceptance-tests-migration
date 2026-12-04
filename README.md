@@ -15,9 +15,12 @@ You only need to do this once.
 
 ### 2. Start the service
 
-From the root of `bng-service-migration`, start Redis, PostGIS, Azurite and the Service Bus emulator:
+These steps assume this repository and `bng-service-migration` are cloned next to each other, in the same folder. Run every command block from the root of this repository.
+
+Start Redis, PostGIS, Azurite and the Service Bus emulator:
 
 ```sh
+cd bng-service-migration
 npm run docker:start-infrastructure
 npm run docker:start-service-bus-emulator
 ```
@@ -25,20 +28,21 @@ npm run docker:start-service-bus-emulator
 If you have pulled new database migrations, run them:
 
 ```sh
-(cd packages/database-version-control && npm run local:cli-up)
+cd bng-service-migration/packages/database-version-control
+npm run local:cli-up
 ```
 
-In a new terminal, from the root of `bng-service-migration`, start the functions:
+In a new terminal, start the functions:
 
 ```sh
-cd packages/azure-functions
+cd bng-service-migration/packages/azure-functions
 func start
 ```
 
-In another new terminal, from the root of `bng-service-migration`, start the webapp:
+In another new terminal, start the webapp:
 
 ```sh
-cd packages/webapp
+cd bng-service-migration/packages/webapp
 npm run local:start
 ```
 
@@ -69,8 +73,9 @@ npm test -- --maxInstances=2
 
 ### 4. Stop the service
 
-Stop the functions and the webapp with Ctrl+C in their terminals. Then, from the root of `bng-service-migration`, stop the containers:
+Stop the functions and the webapp with Ctrl+C in their terminals. Then stop the containers:
 
 ```sh
+cd ../bng-service-migration
 npm run docker:stop
 ```
