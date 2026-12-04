@@ -1,9 +1,6 @@
 // Import page object classes and instantiate them immediately
 const ManageBngPage = require('./manage-biodiversity-gains.page.js')
 const BiodiversityGainSitesPage = require('./biodiversity-gain-sites.page')
-const CheckYouCanRegisterPage = require('./eligibility_questions/check-you-can-register.page')
-const SiteInEnglandPage = require('./eligibility_questions/site-in-england.page')
-const CannotContinuePage = require('./eligibility_questions/cannot-continue.page')
 const ApplicantDetailsNamePage = require('./applicant_details/name.page')
 // const ApplicantDetailsRolePage = require("./applicant_details/role.page");
 // const ApplicantDetailsEmailPage = require("./applicant_details/email.page");
@@ -20,9 +17,7 @@ const LegalAgreementUploadPage = require('./legal_agreement/conservation_covenan
 const LegalAgreementCCUploadPage = require('./legal_agreement/conservation_covenant/upload-legal-agreement-cc.page')
 const LegalAgreementCheckFilePage = require('./legal_agreement/check-legal-agreement-file.page')
 const LegalAgreementCheckFileCCPage = require('./legal_agreement/conservation_covenant/check-legal-agreement-file-cc.page')
-const LegalPartyListPage = require('./legal_agreement/legal-party-list.page')
 const LegalAgreementAddPartiesPage = require('./legal_agreement/add-legal-agreement-parties.page')
-const LegalAgreementStartDatePage = require('./legal_agreement/legal-agreement-start-date.page')
 const LegalAgreementCheckDetailsPage = require('./legal_agreement/check-legal-agreement-details.page')
 const LegalAgreementAnyOtherLandownersPage = require('./legal_agreement/any-other-landowners.page.js')
 const ManagementPlanUploadPage = require('./management_plan/management-plan-upload.page')
@@ -44,8 +39,6 @@ const LandOwnershipCheckPage = require('./land_ownership/land-ownership-check.pa
 const LandownershipRegisteredLandownerPage = require('./land_ownership/registered-landowner.page')
 const GridReferencePage = require('./land_boundary/grid-reference.page')
 const AddHectaresPage = require('./land_boundary/add-hectares.page')
-const MonitoringStartDatePage = require('./management_plan/monitoring-start-date.page')
-// const ResultsPage = require("./eligibility_questions/results.page");
 const ManagementMonitoringCheckDetailsPage = require('./management_plan/check-management-monitoring-details.page')
 const LandOwnershipCheckDetailsPage = require('./land_ownership/check-ownership-details.page')
 const CheckAndSubmitPage = require('./check-and-submit.page')
@@ -53,7 +46,6 @@ const ConfirmationPage = require('./application-submitted.page')
 const LocalLandChargeUploadPage = require('./local_land_charge/upload-local-land-charge.page')
 const LocalLandChargeCheckPage = require('./local_land_charge/check-local-land-charge.page')
 const LocalLandChargeNeedPage = require('./local_land_charge/need-local-land-charge.page')
-const LegalPartyRemovePage = require('./legal_agreement/legal-party-remove.page')
 const HabitatPlanLegalAgreementPage = require('../page_objects/management_plan/habitat-plan-legal-agreement.page.js')
 
 // Developer Journey pages
@@ -112,9 +104,6 @@ module.exports = {
   'manage-biodiversity-gains': new ManageBngPage(),
   'biodiversity-gain-sites': new BiodiversityGainSitesPage(),
   // eligibility questions
-  'check-you-can-register': new CheckYouCanRegisterPage(),
-  'site-in-england': new SiteInEnglandPage(),
-  'cannot-continue': new CannotContinuePage(),
   // "results": new ResultsPage(),
   // applicant details
   'applicant-name': new ApplicantDetailsNamePage(),
@@ -149,7 +138,6 @@ module.exports = {
   // hmmp
   'management-plan-upload': new ManagementPlanUploadPage(),
   'management-plan-check': new ManagementPlanCheckPage(),
-  'monitoring-start-date': new MonitoringStartDatePage(),
   'check-management-monitoring-details': new ManagementMonitoringCheckDetailsPage(),
   // legal agreement
   'legal-agreement-upload': new LegalAgreementUploadPage(),
@@ -160,8 +148,6 @@ module.exports = {
   'need-add-all-legal-files-cc': new NeedAddAllLegalFilesCCPage(),
   'need-legal-agreement': new LegalAgreementNeedPage(),
   'add-legal-agreement-parties': new LegalAgreementAddPartiesPage(),
-  'legal-party-list': new LegalPartyListPage(),
-  'legal-agreement-start-date': new LegalAgreementStartDatePage(),
   'check-legal-agreement-details': new LegalAgreementCheckDetailsPage(),
   'check-legal-agreement-cc-details': new LegalAgreementCheckFileCCPage(),
   'any-other-landowners': new LegalAgreementAnyOtherLandownersPage(),

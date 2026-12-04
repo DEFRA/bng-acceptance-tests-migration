@@ -1,16 +1,13 @@
 const { Given, When, Then } = require('@wdio/cucumber-framework')
 
-const LegalAgreementAddPartiesPage = require('../page_objects/legal_agreement/add-legal-agreement-parties.page.js')
 const LegalAgreementCheckAddedAllFilesPage = require('../page_objects/legal_agreement/check-you-added-all-legal-files.page.js')
 const CheckLegalAgreementDetailsPage = require('../page_objects/legal_agreement/check-legal-agreement-details.page.js')
-const LegalPartyListPage = require('../page_objects/legal_agreement/legal-party-list.page.js')
 const RegisterTaskListPage = require('../page_objects/register-land-task-list.page.js')
 const NeedAddAllLegalFilesPage = require('../page_objects/legal_agreement/planning_obligation/need-add-all-legal-files.page.js')
 const NeedAddAllLegalFilesCCPage = require('../page_objects/legal_agreement/conservation_covenant/need-add-all-legal-files-cc.page.js')
 const NeedAddAllResponsibleBodies = require('../page_objects/legal_agreement/conservation_covenant/need-add-all-responsible-bodies.page.js')
 const AddResponsibleBodyConservationCovenantPage = require('../page_objects/legal_agreement/conservation_covenant/add-responsible-body-cc.page.js')
 const CheckResponsibleBodiesPage = require('../page_objects/legal_agreement/conservation_covenant/check-responsible-bodies-cc.page.js')
-const LegalPartyAddTypePage = require('../page_objects/legal_agreement/legal-party-add-type.page.js')
 const AddLandownerIndividualCCPage = require('../page_objects/legal_agreement/conservation_covenant/add-landowner-individual-conservation-covenant.page.js')
 const AddLandownerOrganisationCCPage = require('../page_objects/legal_agreement/conservation_covenant/add-landowner-organisation-conservation-covenant.page.js')
 const NeedAddAllLandownersCCPage = require('../page_objects/legal_agreement/conservation_covenant/need-add-all-landowners-cc.page.js')
@@ -27,17 +24,14 @@ const ApplicantDetailsEmailpage = require('../page_objects/applicant_details/ema
 const NeedAddAllPlanningAuthoritiesPage = require('../page_objects/legal_agreement/planning_obligation/need-add-all-planning-authorities.page.js')
 const AddPlanningAuthorityPage = require('../page_objects/legal_agreement/planning_obligation/add-planning-authority.page.js')
 
-const legalAgreementAddPartiesPage = new LegalAgreementAddPartiesPage()
 const legalAgreementCheckAddedAllFilesPage = new LegalAgreementCheckAddedAllFilesPage()
 const checkLegalAgreementDetailsPage = new CheckLegalAgreementDetailsPage()
-const legalPartyListPage = new LegalPartyListPage()
 const TaskList = new RegisterTaskListPage()
 const needAddAllLegalFilesPage = new NeedAddAllLegalFilesPage()
 const needAddAllLegalFilesCCPage = new NeedAddAllLegalFilesCCPage()
 const needAddAllResponsibleBodies = new NeedAddAllResponsibleBodies()
 const addResponsibleBodyConservationCovenantPage = new AddResponsibleBodyConservationCovenantPage()
 const checkResponsibleBodiesPage = new CheckResponsibleBodiesPage()
-const legalPartyAddTypePage = new LegalPartyAddTypePage()
 const addLandownerIndividualCCPage = new AddLandownerIndividualCCPage()
 const addLandownerOrganisationCCPage = new AddLandownerOrganisationCCPage()
 const needAddAllLandownersCCPage = new NeedAddAllLandownersCCPage()
@@ -53,8 +47,6 @@ const legalAgreementAnyOtherLandownersPage = new LegalAgreementAnyOtherLandowner
 const applicantDetailsEmailpage = new ApplicantDetailsEmailpage()
 const needAddAllPlanningAuthoritiesPage = new NeedAddAllPlanningAuthoritiesPage()
 const addPlanningAuthorityPage = new AddPlanningAuthorityPage()
-
-const basePage = new LegalAgreementAddPartiesPage()
 
 Given('I have completed the legal-agreement section', async () => {
   await completeLegalAgreementSection('legal party 1', 'landowner@email.com')
@@ -100,38 +92,6 @@ When('I add the local planning authority as {string}', async (lpa) => {
   await addPlanningAuthorityPage.localPlanningAuthority.addValue(lpa)
 })
 
-When('I choose to add another legal party of {string} with a role of {string}', async (fullname, role) => {
-  // assert against the page title
-  await $('h1').waitForExist({ timeout: 5000 })
-  expect(await browser.getTitle()).toContain(legalPartyListPage.titleText)
-  // select to add another legal party
-  await legalPartyListPage.radioYes.click()
-  await legalPartyListPage.continueButton.click()
-
-  // add another legal party
-  await addLegalParty(fullname, role)
-})
-
-Then('I can should see the number of legal parties in the title as {string}', async (number) => {
-  await $('h1').waitForExist({ timeout: 5000 })
-
-  // assert against the page title
-  expect(await browser.getTitle()).toContain(number)
-})
-
-When('I confirm the legal party role as a {string}', async (role) => {
-  await legalAgreementAddPartiesPage.addLegalPartyRole(role)
-  await legalAgreementAddPartiesPage.continueButton.click()
-})
-
-When('I add a legal party role as a {string}', async (role) => {
-  await legalAgreementAddPartiesPage.addLegalPartyRole(role)
-})
-
-// When("I add the legal party fullname or organisation as {string}", async (fullname) => {
-//   // await addLegalPartyFullName(fullname);
-// })
-
 When('I confirm all legal agreement files are added', async () => {
   await confirmLegalFilesAllAdded('radioYes')
 })
@@ -163,10 +123,6 @@ async function completeLegalAgreementSection (fullname, landownerEmailAddress) {
   //* *** Conservation Covenant default at the moment ****
   // And I confirm all legal agreement files are added
     await confirmLegalFilesAllAdded('radioYes')
-
-    //  // And I choose that the landowner or leaseholder is an organisation
-    //  await legalPartyAddTypePage.radioOrganisation.click();
-    //  await legalPartyAddTypePage.continueButton.click();
 
     // And I add the responsible body listed on the conservation covenant
     await addResponsibleBody(fullname)

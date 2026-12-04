@@ -5,15 +5,6 @@ Feature: Task List Page
     I need to see the status of the sections I need to complete
     So that I can track the progress of my registration.
 
-    @skip()
-    Scenario Outline: The task list page should show the correct status of tasks to complete
-        Given I navigate to the "register-land-task-list" page
-        When all sections are complete
-        Then I should see the "<task>" section status as "<status>"
-        Examples:
-            | document            | task             | status    |
-            | Planning obligation | Legal agreements | Completed |
-
     Scenario: BNGP-527 2, 5 - The sections on the task list page should show the status of progress.
         #Given I choose to start a new registration
         Given I choose to manage biodiversity gains
@@ -26,13 +17,6 @@ Feature: Task List Page
         And I should see the "metric" section status as "Not started"
         And I should see the "legal-agreement" section status as "Not started"
         And I should see the "local-land-charge" section status as "Not started"
-        And I should see the "check-and-submit" section status as "Cannot start yet"
-
-    @skip() #allocation
-    Scenario Outline: allocation - The sections on the task list page should show the status of progress.
-        Given I navigate to the "developer/tasklist" page
-        Then I should see my progress as "You have Completed 0 of 6 sections."
-        And I should see the "upload-metric-file" section status as "Not started"
         And I should see the "check-and-submit" section status as "Cannot start yet"
 
     #credits

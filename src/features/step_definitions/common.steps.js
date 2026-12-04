@@ -117,58 +117,6 @@ async function confirmLegalAgreementDetails () {
   await pages['check-legal-agreement-details'].acceptBtn.click()
 }
 
-When('I enter a start date of {string}', async (date) => {
-  await pages['legal-agreement-upload'].enterValidDate(date)
-})
-
-When('I choose to change the {string} answer on the {string} page', async (option, page) => {
-  const pageKey = page.toLowerCase().replace(/\s/g, '-') // Transform page name into the correct key format
-
-  switch (option) {
-    case 'fullname':
-      await pages[pageKey].changeFullname.click()
-      break
-    case 'role':
-      await pages[pageKey].changeRole.click()
-      break
-    case 'email address':
-      await pages[pageKey].changeEmail.click()
-      break
-    default:
-      throw new Error(`Section ${option} doesn't exist`)
-  }
-})
-
-When('I update the {string} to {string}', async (option, value) => {
-  switch (option) {
-    case 'fullname':
-      await pages['applicant-name'].fullName.clearValue()
-      await pages['applicant-name'].fullName.addValue(value)
-      await pages['legal-agreement-upload'].continueButton.click()
-      break
-    case 'role':
-      await pages.role.changeRole.click()
-      await pages['legal-agreement-upload'].continueButton.click()
-      break
-    case 'email address':
-      await pages.email.addEmailAddress(value)
-      await pages['correct-email'].radioYes.click()
-      await pages['correct-email'].continueButton.click()
-      break
-    default:
-      throw new Error(`Page ${option} doesn't exist`)
-  }
-})
-
-When('I add another {string} as {string} and confirm', async (option, value) => {
-  if (option === 'legal party') {
-    await pages['add-legal-agreement-parties'].addAnotherLegalParty.click()
-    await pages['add-legal-agreement-parties'].legalPartyFullName2.addValue(value)
-    await pages['add-legal-agreement-parties'].legalPartyRole2.click()
-    await pages['legal-agreement-upload'].continueButton.click()
-  }
-})
-
 Then('I should see the error {string}', async (message) => {
   // Wait for the error message element to exist with a timeout
   await pages['legal-agreement-upload'].errorMsg.waitForExist({ timeout: 5000 })
@@ -198,45 +146,6 @@ Then('the other role value should not be {string}', async (input) => {
   await expect(pages['legal-agreement-upload'].otherRoleTextBox).not.toHaveValue(input)
 })
 
-Then('I can remove the other {string}', async (option) => {
-  if (option === 'legal party') {
-    await pages['legal-party-list'].removeLegalParty1.click()
-    await pages['legal-party-remove'].radioYes.click()
-    await pages['legal-party-remove'].continueButton.click()
-    await expect(pages['legal-party-list'].removeLegalParty1).not.toExist()
-  }
-})
-
-Then(/^I should see the "(.*)" (?:shown as|updated to) "(.*)" on the "(.*)" page$/, async (option, value, page) => {
-  const pageKey = page.toLowerCase().replace(/\s/g, '-')
-  switch (pageKey) {
-    case 'check-your-details':
-      switch (option) {
-        case 'fullname':
-          await expect(pages[pageKey].fullnameValue).toHaveText(value)
-          break
-        case 'role':
-          await expect(pages[pageKey].roleValue).toHaveText(value, { ignoreCase: true, asString: true })
-          break
-        case 'email address':
-          await expect(pages[pageKey].emailValue).toHaveText(value)
-          break
-      }
-      break
-    case 'check-legal-agreement-details':
-      if (option === 'parties involved') {
-        await expect(pages[pageKey].legalPartiesValue).toHaveText(value)
-      }
-      break
-    case 'check-and-submit':
-      if (option === 'fullname') {
-        await expect(pages[pageKey].fullnameValue).toHaveText(value)
-      }
-      break
-    default:
-      throw new Error(`Page ${pageKey} doesn't exist`)
-  }
-})
 
 async function confirmLandOwnershipDetails () {
   await pages['land-ownership-check'].continueButton.waitForExist({ timeout: 5000 })
