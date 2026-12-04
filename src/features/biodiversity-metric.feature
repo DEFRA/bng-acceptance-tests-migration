@@ -5,12 +5,16 @@ Feature: Biodiversity metric display/playback
         I need to be able to view the data from my uploaded metric file
         So that I can check the habitat baseline and created and enhanced habitats I am registering are correct
 
-        Background: start and add applicant details
-                Given I navigate to the "metric-upload" page
+        Background: Start a new registration and add the metric
+                Given I choose to manage biodiversity gains
+                And I choose to manage my gain sites
+                And I choose to start a new registration
+                And I choose to add "metric" details
 
         Scenario Outline: BNGP-523 1a - The uploaded metric data on the <metricDisplayPage> page has correct totals for <HabitatType>
                 And I upload a "metric" file
-                # And I confirm it is the correct file
+                # Wait for the upload to finish before leaving the page
+                And I am on the "metric-check" page
                 When I navigate to the "<metricDisplayPage>" page
                 Then The total for "<HabitatType>" should be "<total>"
                 Examples:
