@@ -22,84 +22,62 @@ When('I submit my application', async () => {
   await basePage.govContinueButton.click()
 })
 
-Then('I should see the {string} on the summary shown as {string}', async (section, value) => {
-  switch (section) {
-    // case "fullname": {
-    //   await expect(checkAndSubmitPage.fullnameValue).toHaveText(value);
-    //   break;
-    // }
-    // case "role": {
-    //     await expect(checkAndSubmitPage.roleValue).toHaveText(value);
-    //   break;
-    // }
-    // case "email address": {
-    //   await expect(checkAndSubmitPage.emailAddressValue).toHaveText(value);
-    // break;
-    // }
-    // Todo: land boundary file Type
-    case 'Land boundary file uploaded': {
-      await expect(checkAndSubmitPage.landBoundaryFilenameValue).toHaveText(value)
-      break
-    }
-    case 'grid reference': {
-      await expect(checkAndSubmitPage.gridReferenceValue).toHaveText(value)
-      break
-    }
-    case 'hectares': {
-      await expect(checkAndSubmitPage.hectaresValue).toHaveText(value)
-      break
-    }
-    case 'Proof of land ownership file uploaded': {
-      await expect(checkAndSubmitPage.landOwnershipFileNameValue).toHaveText(value)
-      break
-    }
-    case 'Landowner name': {
-      await expect(checkAndSubmitPage.landOwnerNameValue).toHaveText(value)
-      break
-    }
-    // case "Landowner consent": {
-    //   await expect(checkAndSubmitPage.landOwnerNameConsentValue).toHaveText(value);
-    // break;
-    // }
-    case 'Biodiversity Metric file uploaded': {
-      await expect(checkAndSubmitPage.metricFileNameValue).toHaveText(value)
-      break
-    }
-    case 'Habitat baseline information is correct': {
-      await expect(checkAndSubmitPage.metricHabitatBaselineValue).toHaveText(value)
-      break
-    }
-    case 'Habitat creation and enhancement information is correct': {
-      await expect(checkAndSubmitPage.metricHabitatCreationEnhancementValue).toHaveText(value)
-      break
-    }
-    case 'Habitat management and monitoring plan uploaded': {
-      await expect(checkAndSubmitPage.hmmpFileNameValue).toHaveText(value)
-      break
-    }
-    case 'Start date of the 30 year management and monitoring period': {
-      await expect(checkAndSubmitPage.hmmp30YearStartDateValue).toHaveText(value)
-      break
-    }
-    case 'legal-agreement type': {
-      await expect(checkAndSubmitPage.legalAgreementTypeValue).toHaveText(value)
-      break
-    }
-    // Todo: legal-agreement filename
-    case 'legal party name': {
-      await expect(checkAndSubmitPage.legalPartyNameValue).toHaveText(value)
-      break
-    }
-    case 'legal party role': {
-      await expect(checkAndSubmitPage.legalPartyRoleValue).toHaveText(value)
-      break
-    }
-    case 'legal-agreement start date': {
-      await expect(checkAndSubmitPage.legalAgreementStartDateValue).toHaveText(value)
-      break
-    }
-    default:{
-      throw new Error('Section ' + section + " doesn't exist")
-    }
+// Each summary row the tests check, by the label the page shows for it
+const summaryRows = {
+  // Applicant information
+  'Acting on behalf of a client': 'actingForClientValue',
+  'Applying as individual or organisation': 'applicantTypeValue',
+  'Defra account details are up to date': 'accountDetailsUpToDateValue',
+  'Client is an individual or organisation': 'clientTypeValue',
+  "Client's name": 'clientNameValue',
+  "Client's address": 'clientAddressValue',
+  "Client's email address": 'clientEmailValue',
+  "Client's phone number": 'clientPhoneValue',
+  'Written authorisation': 'authorisationFileValue',
+  Address: 'applicantAddressValue',
+  // Land ownership
+  'Proof of land ownership file uploaded': 'landOwnershipFileNameValue',
+  // Biodiversity gain site boundary
+  'File uploaded': 'landBoundaryFilenameValue',
+  'Grid reference': 'gridReferenceValue',
+  'Area in hectares': 'hectaresValue',
+  // Statutory biodiversity metric and habitat declarations
+  'Statutory biodiversity metric file uploaded': 'metricFileNameValue',
+  'Habitat baseline information is correct': 'metricHabitatBaselineValue',
+  'Habitat creation and enhancement information is correct': 'metricHabitatCreationEnhancementValue',
+  // Legal information
+  'Type of legal agreement': 'legalAgreementTypeValue',
+  'Conservation covenant file uploaded': 'legalAgreementFileNameValue',
+  'Responsible body': 'responsibleBodiesValue',
+  'Local planning authority': 'localPlanningAuthoritiesValue',
+  'Other landowners or leaseholders on conservation covenant': 'anyOtherLandownersValue',
+  'Landowner or leaseholder': 'legalAgreementLandownersValue',
+  'Habitat management and monitoring plan included in legal agreement': 'hmmpIncludedInLegalAgreementValue',
+  'Habitat management and monitoring plan uploaded': 'hmmpFileNameValue',
+  'Habitat enhancement works start date': 'habitatWorksStartDateValue',
+  'Habitat creation and enhancement requirement end date': 'habitatWorksEndDateValue',
+  'Local land charge search certificate file uploaded': 'localLandChargeFileNameValue'
+}
+
+function summaryValue (label) {
+  const getter = summaryRows[label]
+  if (!getter) {
+    throw new Error('Summary row ' + label + " doesn't exist")
   }
+  return checkAndSubmitPage[getter]
+}
+
+async function checkSummaryRow (label, value) {
+  const valueElement = summaryValue(label)
+  await expect(valueElement).toHaveText(value)
+  await expect(checkAndSubmitPage.rowLabel(valueElement)).toHaveText(label)
+}
+
+Then('I should see the {string} on the summary shown as {string}', checkSummaryRow)
+
+// For values on more than one line, such as addresses
+Then('I should see the {string} on the summary shown as:', checkSummaryRow)
+
+Then('I should not see the {string} on the summary', async (label) => {
+  await expect(summaryValue(label)).not.toBeExisting()
 })

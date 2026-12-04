@@ -57,35 +57,48 @@ Feature: Check and Submit
         And I am on the "check-and-submit" page
         And I have agreed to the terms and conditions
 
-    @skip()  # skip upload test for release 5
     Scenario: BNGP-190 1 - I can review all sections I have completed
-        # Then I should be on the "check-and-submit" page
         Given I am on the "check-and-submit" page
-        #---- Applicant information
-        # And I should see the "fullname" on the summary shown as "John Smith"
-        # And I should see the "role" on the summary shown as "Landowner"
-        # And I should see the "email address" on the summary shown as "test@example.com"
+        #---- Applicant information (an agent acting for an individual client)
+        Then I should see the "Acting on behalf of a client" on the summary shown as "Yes"
+        And I should see the "Defra account details are up to date" on the summary shown as "Confirmed"
+        And I should see the "Client is an individual or organisation" on the summary shown as "Individual"
+        And I should see the "Client's name" on the summary shown as "John Smith"
+        And I should see the "Client's address" on the summary shown as:
+            """
+            horizon House
+            Bristol
+            BS1 5AH
+            """
+        And I should see the "Client's email address" on the summary shown as "landowner@example.com"
+        And I should see the "Client's phone number" on the summary shown as "121312312312"
+        And I should see the "Written authorisation" on the summary shown as "test_12kb.docx"
+        # rows only shown when not acting for a client
+        And I should not see the "Applying as individual or organisation" on the summary
+        And I should not see the "Address" on the summary
         #---- Land ownership
-        Then I should see the "Proof of land ownership file uploaded" on the summary shown as "test_12kb.docx"
+        And I should see the "Proof of land ownership file uploaded" on the summary shown as "test_12kb.docx"
         #---- Biodiversity gain site boundary
-        And I should see the "Land boundary file uploaded" on the summary shown as "test_12kb.docx"
-        And I should see the "grid reference" on the summary shown as "TL6233"
-        And I should see the "hectares" on the summary shown as "1231.11 ha"
+        And I should see the "File uploaded" on the summary shown as "test_12kb.docx"
+        And I should see the "Grid reference" on the summary shown as "TL6233"
+        And I should see the "Area in hectares" on the summary shown as "1231.11 ha"
         #---- Statutory biodiversity metric and habitat declarations
-
-        And I should see the "Biodiversity Metric file uploaded" on the summary shown as "test_metric.xlsm"
+        And I should see the "Statutory biodiversity metric file uploaded" on the summary shown as "test_metric.xlsm"
         And I should see the "Habitat baseline information is correct" on the summary shown as "Yes"
         And I should see the "Habitat creation and enhancement information is correct" on the summary shown as "Yes"
-
         #---- Legal information
-        # And I should see the "Landowner consent" on the summary shown as "Yes"
-        And I should see the "Habitat management and monitoring plan uploaded" on the summary shown as "test_12kb.docx"
-        And I should see the "Start date of the 30 year management and monitoring period" on the summary shown as "13 October 2022"
-        And I should see the "Landowner name" on the summary shown as "John Smith"
-        And I should see the "legal-agreement type" on the summary shown as "Planning obligation"
-        And I should see the "legal party name" on the summary shown as "legal party 1"
-        And I should see the "legal party role" on the summary shown as "Landowner"
-        And I should see the "legal-agreement start date" on the summary shown as "12 October 2022"
+        And I should see the "Type of legal agreement" on the summary shown as "Conservation covenant"
+        And I should see the "Conservation covenant file uploaded" on the summary shown as "test_12kb.docx"
+        And I should see the "Responsible body" on the summary shown as "legal party 1"
+        And I should see the "Other landowners or leaseholders on conservation covenant" on the summary shown as "Yes"
+        And I should see the "Landowner or leaseholder" on the summary shown as "legal party 1 (landowner@email.com)"
+        And I should see the "Habitat management and monitoring plan included in legal agreement" on the summary shown as "Yes"
+        And I should see the "Habitat enhancement works start date" on the summary shown as "Not started yet"
+        And I should see the "Habitat creation and enhancement requirement end date" on the summary shown as "No end date"
+        And I should see the "Local land charge search certificate file uploaded" on the summary shown as "test_12kb.docx"
+        # rows only shown for a planning obligation, or when the plan is not in the legal agreement
+        And I should not see the "Local planning authority" on the summary
+        And I should not see the "Habitat management and monitoring plan uploaded" on the summary
 
     @e2e
     Scenario: BNGP-198 1 - The Biodiversity Gain Site Reference is displayed

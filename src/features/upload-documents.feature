@@ -113,14 +113,16 @@ Feature: Upload Documents
             | land-boundary   | pdf      |
             | land-boundary   | jpg      |
 
+    # Skipped: the service replies with the error before it has read the whole
+    # upload, so Chrome resends the form and never shows the error page
     @skip()
     Scenario Outline: <jira ticket> 8 I cannot upload a <document> file that is larger than the maximum file size (currently 50MB with 2.43 threshhold that allows for both binary and decimal interpretations of the upload limit)
         When I choose to add "<document>" details
-        And I choose a '<byteType>' file of '<filesize>' or "<byteSize>" Bytes
-        Then I should not be able to upload the file
+        And I upload a "<document>" file of <filesize>
+        Then I should see the error "The selected file must not be larger than 50MB"
         Examples:
-            | jira ticket | document       | byteType | filesize | byteSize |
-            | BNGP-515    | land-ownership | decimal  | 52.43MB  | 52430000 |
+            | jira ticket | document       | filesize |
+            | BNGP-515    | land-ownership | 52.43MB  |
     @skip()
     Scenario: BNGP-3637 malware/virus uploads should display the error message
         When I choose to add "local-land-charge" details

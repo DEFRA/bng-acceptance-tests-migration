@@ -226,17 +226,10 @@ When('I choose a metric file with no data', async () => {
   await pages['metric-upload'].continueButton.click()
 })
 
-When('I choose a {string} file of {string} or {string} Bytes', async (byteType, filesize) => {
+When('I upload a {string} file of {word}', async (document, filesize) => {
+  const { UploadPage } = setUploadPagesForDocument(document)
   filePath = join(__dirname, '../../TestFiles/test_' + filesize + '_decimal.pdf')
-
-
-  const group = filePath.split('\\')
-  filename = basename(group[group.length - 1])
-
-  await browser.url(UploadPage.path)
-
-  await UploadPage.govFileUpload.setFiles(filePath)
-  await UploadPage.continueButton.click()
+  filename = await uploadFileForDocument(UploadPage, filePath)
 })
 
 Then('The original document should be deleted', async function () {

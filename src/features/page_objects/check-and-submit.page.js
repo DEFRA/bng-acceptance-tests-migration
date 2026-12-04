@@ -6,26 +6,53 @@ class CheckAndSubmit extends Page {
     return 'Check your answers before submitting your information'
   }
 
-  get changeFullname () {
-    return $("a[href='/land/name']")
+  // Applicant information
+  get actingForClientValue () {
+    return $('*[data-testid="acting-for-client-value"]')
   }
 
-  get fullnameValue () {
-    return $('*[data-testid="applicant-full-name-value"]')
+  get applicantTypeValue () {
+    return $('*[data-testid="applicant-type-value"]')
   }
 
-  get roleValue () {
-    return $('*[data-testid="applicant-role-value"]')
+  get accountDetailsUpToDateValue () {
+    return $('*[data-testid="account-details-up-to-date-value"]')
   }
 
-  get emailAddressValue () {
-    return $('*[data-testid="applicant-emailaddress-value"]')
+  get clientTypeValue () {
+    return $('*[data-testid="client-type-value"]')
   }
 
-  get landBoundaryTypeValue () {
-    return $('*[data-testid="land-boundary-file-type-value"]')
+  get clientNameValue () {
+    return $('*[data-testid="client-name-value"]')
   }
 
+  get clientAddressValue () {
+    return $('*[data-testid="client-address-value"]')
+  }
+
+  get clientEmailValue () {
+    return $('*[data-testid="client-email-value"]')
+  }
+
+  get clientPhoneValue () {
+    return $('*[data-testid="client-phone-value"]')
+  }
+
+  get authorisationFileValue () {
+    return $('*[data-testid="authorisation-file-value"]')
+  }
+
+  get applicantAddressValue () {
+    return $('*[data-testid="applicant-address-value"]')
+  }
+
+  // Land ownership
+  get landOwnershipFileNameValue () {
+    return $('*[data-testid="proof-land-ownership-file-name-value"]')
+  }
+
+  // Biodiversity gain site boundary
   get landBoundaryFilenameValue () {
     return $('*[data-testid="land-boundary-file-name-value"]')
   }
@@ -38,18 +65,7 @@ class CheckAndSubmit extends Page {
     return $('*[data-testid="area-in-hectares-value"]')
   }
 
-  get landOwnershipFileNameValue () {
-    return $('*[data-testid="proof-land-ownership-file-name-value"]')
-  }
-
-  get landOwnerNameValue () {
-    return $('*[data-testid="land-owner-names-value"]')
-  }
-
-  get landOwnerNameConsentValue () {
-    return $('*[data-testid="land-owner-consent-value"]')
-  }
-
+  // Statutory biodiversity metric and habitat declarations
   get metricFileNameValue () {
     return $('*[data-testid="metric-file-name-value"]')
   }
@@ -62,18 +78,7 @@ class CheckAndSubmit extends Page {
     return $('*[data-testid="habitat-creation-and-enhancement-declaration"]')
   }
 
-  get hmmpFileNameValue () {
-    return $('*[data-testid="habitat-plan-file-name-value"]')
-  }
-
-  get hmmpStartDateValue () {
-    return $('*[data-testid="habitat-work-start-date-value"]')
-  }
-
-  get hmmp30YearStartDateValue () {
-    return $('*[data-testid="management-monitoring-start-date-value"]')
-  }
-
+  // Legal information
   get legalAgreementTypeValue () {
     return $('*[data-testid="legal-agreement-type-value"]')
   }
@@ -82,16 +87,47 @@ class CheckAndSubmit extends Page {
     return $('*[data-testid="legal-agreement-file-name-value"]')
   }
 
-  get legalPartyNameValue () {
-    return $('*[data-testid="legal-agreement-parties-value"]')
+  get responsibleBodiesValue () {
+    return $('*[data-testid="legal-agreement-responsible-bodies-value"]')
   }
 
-  get legalPartyRoleValue () {
-    return $('*[data-testid="legal-agreement-parties-value"]')
+  get localPlanningAuthoritiesValue () {
+    return $('*[data-testid="local-planning-authorities"]')
   }
 
-  get legalAgreementStartDateValue () {
-    return $('*[data-testid="legal-agreement-start-date-value"]')
+  get anyOtherLandownersValue () {
+    return $('*[data-testid="any-other-landowner-value"]')
+  }
+
+  get legalAgreementLandownersValue () {
+    return $('*[data-testid="legal-agreement-landowner-value"]')
+  }
+
+  get hmmpIncludedInLegalAgreementValue () {
+    return $('*[data-testid="legal-agreement-habitatplan-type-value"]')
+  }
+
+  get hmmpFileNameValue () {
+    return $('*[data-testid="habitat-plan-file-name-value"]')
+  }
+
+  get habitatWorksStartDateValue () {
+    return $('*[data-testid="habitat-works-start-date-value"]')
+  }
+
+  get habitatWorksEndDateValue () {
+    return $('*[data-testid="habitat-works-end-date-value"]')
+  }
+
+  get localLandChargeFileNameValue () {
+    return $('*[data-testid="local-land-charge-file-name-value"]')
+  }
+
+  // The label (key) of the summary list row that holds a value element
+  rowLabel (valueElement) {
+    return valueElement
+      .$('./ancestor::div[contains(@class, "govuk-summary-list__row")]')
+      .$('.govuk-summary-list__key')
   }
 
   get confirmTermsAndConditionsChkBox () {
