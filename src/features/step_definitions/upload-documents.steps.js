@@ -4,6 +4,20 @@ const pages = require('../page_objects/page_objects')
 const { setUploadPagesForDocument, uploadFileForDocument, getFilePathForDocument } = require('../utils/documentUploadHelper')
 const fs = require('fs')
 const path = require('path')
+const LandOwnershipProofListPage = require('../page_objects/land_ownership/ownership-proof-list.page')
+const LegalAgreementCheckAddedAllFilesPage = require('../page_objects/legal_agreement/check-you-added-all-legal-files.page')
+
+// The pages that list a section's uploaded files and ask if all are added
+const fileListPages = {
+  'land-ownership': {
+    page: new LandOwnershipProofListPage(),
+    twoFilesTitle: 'You have added 2 proof of land ownership files'
+  },
+  'legal-agreement': {
+    page: new LegalAgreementCheckAddedAllFilesPage(),
+    twoFilesTitle: 'You have added 2 legal agreement files'
+  }
+}
 
 let UploadPage = ''
 const CheckPage = ''
@@ -86,15 +100,17 @@ Then('I can download the {string}', async (document) => {
   await link.click()
 
   // The worker's download folder, set in beforeSession
-  const filePath = path.join(process.env.DOWNLOAD_DIR, filename)
+  const downloadPath = path.join(process.env.DOWNLOAD_DIR, filename)
 
   // Wait and check if the file is downloaded
-  const fileExists = await browser.waitUntil(async () => await fs.existsSync(filePath), {
+  const fileExists = await browser.waitUntil(async () => await fs.existsSync(downloadPath), {
     timeout: 10000,
     timeoutMsg: 'expected file to be downloaded after 10s'
   })
 
   expect(fileExists).toBe(true)
+  // The download is the file that was uploaded
+  expect(fs.readFileSync(downloadPath)).toEqual(fs.readFileSync(filePath))
 })
 
 Then('I should be able to see the filesize of the document as {string}', async (filesize) => {
@@ -226,17 +242,10 @@ When('I choose a metric file with no data', async () => {
   await pages['metric-upload'].continueButton.click()
 })
 
-When('I choose a {string} file of {string} or {string} Bytes', async (byteType, filesize) => {
+When('I upload a {string} file of {word}', async (document, filesize) => {
+  const { UploadPage } = setUploadPagesForDocument(document)
   filePath = join(__dirname, '../../TestFiles/test_' + filesize + '_decimal.pdf')
-
-
-  const group = filePath.split('\\')
-  filename = basename(group[group.length - 1])
-
-  await browser.url(UploadPage.path)
-
-  await UploadPage.govFileUpload.setFiles(filePath)
-  await UploadPage.continueButton.click()
+  filename = await uploadFileForDocument(UploadPage, filePath)
 })
 
 Then('The original document should be deleted', async function () {
@@ -248,11 +257,31 @@ async function uploadDocument (document) {
   currentUploadPage = UploadPage // Set the active upload page
   currentCheckPage = CheckPage // Set the active Check page
 
-  const filePath = getFilePathForDocument(document)
+  filePath = getFilePathForDocument(document)
 
   // Upload the document and get the filename
   filename = await uploadFileForDocument(currentUploadPage, filePath)
 }
+
+// From the list of a section's files: add a second file (a .pdf, so its name
+// differs from the first), then answer that all files are added
+When('I add another {string} file', async (document) => {
+  const { page: listPage, twoFilesTitle } = fileListPages[document]
+  await listPage.open()
+  await expect(browser).toHaveTitle(listPage.titleText, { containing: true })
+  await listPage.radioNo.click()
+  await listPage.continueButton.click()
+
+  const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
+  await uploadFileForDocument(UploadPage, getFilePathForDocument(document, 'pdf'))
+  await expect(browser).toHaveTitle(CheckPage.titleText, { containing: true })
+  await CheckPage.radioYes.click()
+  await CheckPage.continueButton.click()
+
+  await expect(browser).toHaveTitle(twoFilesTitle, { containing: true })
+  await listPage.radioYes.click()
+  await listPage.continueButton.click()
+})
 
 async function getcurrentUploadPagesOrDefault (defaultPage = 'legal-agreement-cc-upload') {
   return currentUploadPage || pages[defaultPage] // Return the current page if set, otherwise use a default

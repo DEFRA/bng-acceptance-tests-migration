@@ -7,7 +7,7 @@ class LandOwnershipProofListPage extends Page {
   }
 
   open () {
-    return super.open('land/land-ownership-list')
+    return super.open('land/ownership-proof-list')
   }
 }
 module.exports = LandOwnershipProofListPage
