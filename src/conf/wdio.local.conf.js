@@ -384,6 +384,10 @@ exports.config = {
    * @param {String}                   uri      path to feature file
    * @param {GherkinDocument.IFeature} feature  Cucumber feature object
    */
+  // This used to call browser.reloadSession() to start each feature with a new browser. It isn't
+  // needed: each feature file already runs in its own worker with its own browser. It also caused
+  // problems: it wasn't awaited, so it raced with the worker closing the browser, failed the
+  // feature and left a Chrome running.
   // afterFeature: function (uri, feature) {
   // },
 
