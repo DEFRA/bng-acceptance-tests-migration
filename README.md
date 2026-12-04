@@ -90,4 +90,12 @@ To format your changes:
 npm run format
 ```
 
+The code is linted with [ESLint](https://eslint.org/), also set up as in the CDP journey test template. To check it:
+
+```sh
+npm run lint
+```
+
+`npm run lint:fix` fixes what ESLint can fix by itself. The lint check doesn't pass yet, so it isn't in the pre-commit hook or the pull request checks.
+
 `npm ci` installs a git pre-commit hook (with [Husky](https://typicode.github.io/husky/)) that runs `npm run format:check` and stops the commit if any file isn't formatted. The same check runs on every pull request.
