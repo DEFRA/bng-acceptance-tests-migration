@@ -5,7 +5,6 @@ const pages = require('../page_objects/page_objects')
 
 let filename = ''
 let filePath = ''
-let remoteFilePath = ''
 
 When('I choose to upload a {string} metric file', async (version) => {
   
@@ -26,7 +25,6 @@ When('I choose to upload a {string} metric file', async (version) => {
     }
   }
 
-  remoteFilePath = await browser.uploadFile(filePath)
   browser.url(uploadPage.path)
 
   // get the filename for assertions
@@ -34,7 +32,7 @@ When('I choose to upload a {string} metric file', async (version) => {
   filename = basename(group[group.length - 1])
 
   // set the remote path value to the upload element and continue
-  await uploadPage.govFileUpload.setValue(remoteFilePath)
+  await uploadPage.govFileUpload.setFiles(filePath)
   await uploadPage.uploadButton.click()
 })
 
