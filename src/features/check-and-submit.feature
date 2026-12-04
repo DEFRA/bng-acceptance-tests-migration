@@ -76,16 +76,20 @@ Feature: Check and Submit
         # rows only shown when not acting for a client
         And I should not see the "Applying as individual or organisation" on the summary
         And I should not see the "Address" on the summary
+        And the "Applicant information" section of the summary should have 8 rows
         #---- Land ownership
         And I should see the "Proof of land ownership file uploaded" on the summary shown as "test_12kb.docx"
+        And the "Land ownership" section of the summary should have 1 row
         #---- Biodiversity gain site boundary
         And I should see the "File uploaded" on the summary shown as "test_12kb.docx"
         And I should see the "Grid reference" on the summary shown as "TL6233"
         And I should see the "Area in hectares" on the summary shown as "1231.11 ha"
+        And the "Biodiversity gain site boundary" section of the summary should have 3 rows
         #---- Statutory biodiversity metric and habitat declarations
         And I should see the "Statutory biodiversity metric file uploaded" on the summary shown as "test_metric.xlsm"
         And I should see the "Habitat baseline information is correct" on the summary shown as "Yes"
         And I should see the "Habitat creation and enhancement information is correct" on the summary shown as "Yes"
+        And the "Statutory biodiversity metric and habitat declarations" section of the summary should have 3 rows
         #---- Legal information
         And I should see the "Type of legal agreement" on the summary shown as "Conservation covenant"
         And I should see the "Conservation covenant file uploaded" on the summary shown as "test_12kb.docx"
@@ -99,6 +103,22 @@ Feature: Check and Submit
         # rows only shown for a planning obligation, or when the plan is not in the legal agreement
         And I should not see the "Local planning authority" on the summary
         And I should not see the "Habitat management and monitoring plan uploaded" on the summary
+        And the "Legal information" section of the summary should have 9 rows
+
+    Scenario: BNGP-190 2 - The summary shows every file when more than one is uploaded
+        Given I add another "land-ownership" file
+        And I add another "legal-agreement" file
+        When I navigate to the "check-and-submit" page
+        Then I should see the "Proof of land ownership files uploaded" on the summary shown as:
+            """
+            test_12kb.docx
+            test_12kb.pdf
+            """
+        And I should see the "Conservation covenant files uploaded" on the summary shown as:
+            """
+            test_12kb.docx
+            test_12kb.pdf
+            """
 
     @e2e
     Scenario: BNGP-198 1 - The Biodiversity Gain Site Reference is displayed

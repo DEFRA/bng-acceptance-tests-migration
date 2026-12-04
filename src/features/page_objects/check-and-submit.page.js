@@ -130,6 +130,20 @@ class CheckAndSubmit extends Page {
       .$('.govuk-summary-list__key')
   }
 
+  // Any summary list row label with this exact text
+  labelWithText (label) {
+    return $(`//dt[contains(@class, "govuk-summary-list__key") and normalize-space() = "${label}"]`)
+  }
+
+  // A section heading, and the rows of the summary list that follows it
+  sectionHeading (heading) {
+    return $(`//h2[normalize-space() = "${heading}"]`)
+  }
+
+  sectionRows (heading) {
+    return $$(`//h2[normalize-space() = "${heading}"]/following-sibling::dl[1]/div[contains(@class, "govuk-summary-list__row")]`)
+  }
+
   get confirmTermsAndConditionsChkBox () {
     return $("input[value='Yes']")
   }

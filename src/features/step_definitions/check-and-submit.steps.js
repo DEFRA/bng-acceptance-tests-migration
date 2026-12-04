@@ -37,6 +37,7 @@ const summaryRows = {
   Address: 'applicantAddressValue',
   // Land ownership
   'Proof of land ownership file uploaded': 'landOwnershipFileNameValue',
+  'Proof of land ownership files uploaded': 'landOwnershipFileNameValue',
   // Biodiversity gain site boundary
   'File uploaded': 'landBoundaryFilenameValue',
   'Grid reference': 'gridReferenceValue',
@@ -48,6 +49,7 @@ const summaryRows = {
   // Legal information
   'Type of legal agreement': 'legalAgreementTypeValue',
   'Conservation covenant file uploaded': 'legalAgreementFileNameValue',
+  'Conservation covenant files uploaded': 'legalAgreementFileNameValue',
   'Responsible body': 'responsibleBodiesValue',
   'Local planning authority': 'localPlanningAuthoritiesValue',
   'Other landowners or leaseholders on conservation covenant': 'anyOtherLandownersValue',
@@ -78,6 +80,15 @@ Then('I should see the {string} on the summary shown as {string}', checkSummaryR
 // For values on more than one line, such as addresses
 Then('I should see the {string} on the summary shown as:', checkSummaryRow)
 
+// Found by label, not test ID: a wrong or renamed test ID would always be
+// missing, so the check would pass without proving anything
 Then('I should not see the {string} on the summary', async (label) => {
-  await expect(summaryValue(label)).not.toBeExisting()
+  summaryValue(label) // fails for a label this file doesn't know, e.g. a typo
+  await expect(checkAndSubmitPage.labelWithText(label)).not.toBeExisting()
+})
+
+// With each row checked one by one, the count shows there are no others
+Then('the {string} section of the summary should have {int} row(s)', async (heading, count) => {
+  await expect(checkAndSubmitPage.sectionHeading(heading)).toBeExisting()
+  await expect(checkAndSubmitPage.sectionRows(heading)).toBeElementsArrayOfSize(count)
 })
