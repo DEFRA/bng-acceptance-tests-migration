@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class AddLandownerOrganisationPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Add a landowner or leaseholder listed on the planning obligation (Section 106 agreement)'
   }
 
-  open () {
+  open() {
     return super.open('land/add-landowner-organisation')
   }
 }

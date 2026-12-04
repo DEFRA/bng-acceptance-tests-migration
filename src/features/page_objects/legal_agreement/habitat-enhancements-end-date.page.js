@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class LegalAgreementEndDatePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Does the requirement to create and maintain habitat enhancements have an end date?'
   }
 
-  open () {
+  open() {
     return super.open('land/habitat-enhancements-end-date')
   }
 }

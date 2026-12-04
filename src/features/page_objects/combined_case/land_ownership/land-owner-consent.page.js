@@ -1,19 +1,19 @@
 const Page = require('../page')
 
 class LandownerConsentPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Landowner consent declaration'
   }
 
-  get landownerConsentChkBox () {
+  get landownerConsentChkBox() {
     return $("input[value='true']")
   }
 
-  get path () {
+  get path() {
     return 'land/landowner-consent'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

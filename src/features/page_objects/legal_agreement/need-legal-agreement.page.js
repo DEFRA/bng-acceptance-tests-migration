@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class LegalAgreementNeed extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need a legal agreement'
   }
 
-  open () {
+  open() {
     return super.open('land/need-legal-agreement')
   }
 }

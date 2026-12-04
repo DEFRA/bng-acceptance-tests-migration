@@ -24,28 +24,35 @@ const ApplicantDetailsEmailpage = require('../page_objects/applicant_details/ema
 const NeedAddAllPlanningAuthoritiesPage = require('../page_objects/legal_agreement/planning_obligation/need-add-all-planning-authorities.page.js')
 const AddPlanningAuthorityPage = require('../page_objects/legal_agreement/planning_obligation/add-planning-authority.page.js')
 
-const legalAgreementCheckAddedAllFilesPage = new LegalAgreementCheckAddedAllFilesPage()
+const legalAgreementCheckAddedAllFilesPage =
+  new LegalAgreementCheckAddedAllFilesPage()
 const checkLegalAgreementDetailsPage = new CheckLegalAgreementDetailsPage()
 const TaskList = new RegisterTaskListPage()
 const needAddAllLegalFilesPage = new NeedAddAllLegalFilesPage()
 const needAddAllLegalFilesCCPage = new NeedAddAllLegalFilesCCPage()
 const needAddAllResponsibleBodies = new NeedAddAllResponsibleBodies()
-const addResponsibleBodyConservationCovenantPage = new AddResponsibleBodyConservationCovenantPage()
+const addResponsibleBodyConservationCovenantPage =
+  new AddResponsibleBodyConservationCovenantPage()
 const checkResponsibleBodiesPage = new CheckResponsibleBodiesPage()
 const addLandownerIndividualCCPage = new AddLandownerIndividualCCPage()
 const addLandownerOrganisationCCPage = new AddLandownerOrganisationCCPage()
 const needAddAllLandownersCCPage = new NeedAddAllLandownersCCPage()
 const needAddAllLandownersS106Page = new NeedAddAllLandownersS106Page()
-const landownerIndividualOrOrganisationCCPage = new LandownerIndividualOrOrganisationCCPage()
-const landownerIndividualOrganisationS106Page = new LandownerIndividualOrganisationS106Page()
+const landownerIndividualOrOrganisationCCPage =
+  new LandownerIndividualOrOrganisationCCPage()
+const landownerIndividualOrganisationS106Page =
+  new LandownerIndividualOrganisationS106Page()
 const legalAgreementRemoveFilePage = new LegalAgreementRemoveFilePage()
-const legalAgreementCheckLandownersPage = new LegalAgreementCheckLandownersPage()
+const legalAgreementCheckLandownersPage =
+  new LegalAgreementCheckLandownersPage()
 const habitatPlanLegalAgreementPage = new HabitatPlanLegalAgreementPage()
 const enhancementWorksStartDatePage = new EnhancementWorksStartDatePage()
 const legalAgreementEndDatePage = new LegalAgreementEndDatePage()
-const legalAgreementAnyOtherLandownersPage = new LegalAgreementAnyOtherLandownersPage()
+const legalAgreementAnyOtherLandownersPage =
+  new LegalAgreementAnyOtherLandownersPage()
 const applicantDetailsEmailpage = new ApplicantDetailsEmailpage()
-const needAddAllPlanningAuthoritiesPage = new NeedAddAllPlanningAuthoritiesPage()
+const needAddAllPlanningAuthoritiesPage =
+  new NeedAddAllPlanningAuthoritiesPage()
 const addPlanningAuthorityPage = new AddPlanningAuthorityPage()
 
 Given('I have completed the legal-agreement section', async () => {
@@ -55,37 +62,48 @@ Given('I have completed the legal-agreement section', async () => {
 Given('I am informed I have to add all {string} files', async (legalType) => {
   switch (legalType) {
     case 'Conservation covenant': {
-      await expect(browser).toHaveTitle(needAddAllLegalFilesCCPage.titleText, { containing: true })
+      await expect(browser).toHaveTitle(needAddAllLegalFilesCCPage.titleText, {
+        containing: true
+      })
       await needAddAllLegalFilesCCPage.continueButton.click()
       break
     }
     case 'Planning obligation': {
-      await expect(browser).toHaveTitle(needAddAllLegalFilesPage.titleText, { containing: true })
+      await expect(browser).toHaveTitle(needAddAllLegalFilesPage.titleText, {
+        containing: true
+      })
       await needAddAllLegalFilesPage.continueButton.click()
       break
     }
-    default:{
+    default: {
       throw new Error('Legaltype ' + legalType + " doesn't exist")
     }
   }
 })
 
-Given('I am informed I have to add all {string} details', async (compliance) => {
-  await $('h1').waitForExist({ timeout: 5000 })
-  
-  const pageTitleText = await $('h1').getText();
+Given(
+  'I am informed I have to add all {string} details',
+  async (compliance) => {
+    await $('h1').waitForExist({ timeout: 5000 })
 
-  switch (compliance) {
-    case 'Local planning authority': {
-      await expect(pageTitleText).toContain(needAddAllPlanningAuthoritiesPage.titleText)
-      await needAddAllPlanningAuthoritiesPage.continueButton.click()
-      break
-    }
-    default:{
-      throw new Error('Legal compliance section ' + compliance + " doesn't exist")
+    const pageTitleText = await $('h1').getText()
+
+    switch (compliance) {
+      case 'Local planning authority': {
+        await expect(pageTitleText).toContain(
+          needAddAllPlanningAuthoritiesPage.titleText
+        )
+        await needAddAllPlanningAuthoritiesPage.continueButton.click()
+        break
+      }
+      default: {
+        throw new Error(
+          'Legal compliance section ' + compliance + " doesn't exist"
+        )
+      }
     }
   }
-})
+)
 
 When('I add the local planning authority as {string}', async (lpa) => {
   // add lpa
@@ -96,32 +114,47 @@ When('I confirm all legal agreement files are added', async () => {
   await confirmLegalFilesAllAdded('radioYes')
 })
 
-When('I add the responsible body {string} listed on the legal agreement', async (fullname) => {
-  await addResponsibleBody(fullname)
-  // And I choose that I have added all responsible bodies
-  await confirmResponsibleBodiesAllAdded('radioYes')
-})
-
-When('I add another landowners or leaseholders as an organisation listed on the legal agreement', async () => {
-  // And I choose to confirm that the leasholder or lanowner listed on the conservation covenant is an organisation
-  await checkPageTitle(landownerIndividualOrOrganisationCCPage.titleText, landownerIndividualOrOrganisationCCPage)
-  await selectOptionAndContinue('radioOrganisation', landownerIndividualOrOrganisationCCPage)
-})
-
-When('I confirm other landowners or leaseholders are listed on the legal agreement as {string}', async (confirm) => {
-  if (confirm == 'true') {
-    confirm = 'radioYes'
-  } else if (confirm == 'false') {
-    confirm = 'radioNo'
+When(
+  'I add the responsible body {string} listed on the legal agreement',
+  async (fullname) => {
+    await addResponsibleBody(fullname)
+    // And I choose that I have added all responsible bodies
+    await confirmResponsibleBodiesAllAdded('radioYes')
   }
+)
 
-  await confirmOtherLandownersAllAdded(confirm)
-})
+When(
+  'I add another landowners or leaseholders as an organisation listed on the legal agreement',
+  async () => {
+    // And I choose to confirm that the leasholder or lanowner listed on the conservation covenant is an organisation
+    await checkPageTitle(
+      landownerIndividualOrOrganisationCCPage.titleText,
+      landownerIndividualOrOrganisationCCPage
+    )
+    await selectOptionAndContinue(
+      'radioOrganisation',
+      landownerIndividualOrOrganisationCCPage
+    )
+  }
+)
 
-async function completeLegalAgreementSection (fullname, landownerEmailAddress) {
+When(
+  'I confirm other landowners or leaseholders are listed on the legal agreement as {string}',
+  async (confirm) => {
+    if (confirm == 'true') {
+      confirm = 'radioYes'
+    } else if (confirm == 'false') {
+      confirm = 'radioNo'
+    }
+
+    await confirmOtherLandownersAllAdded(confirm)
+  }
+)
+
+async function completeLegalAgreementSection(fullname, landownerEmailAddress) {
   try {
-  //* *** Conservation Covenant default at the moment ****
-  // And I confirm all legal agreement files are added
+    //* *** Conservation Covenant default at the moment ****
+    // And I confirm all legal agreement files are added
     await confirmLegalFilesAllAdded('radioYes')
 
     // And I add the responsible body listed on the conservation covenant
@@ -134,14 +167,23 @@ async function completeLegalAgreementSection (fullname, landownerEmailAddress) {
     await confirmOtherLandownersAllAdded('radioYes')
 
     // And I choose to confirm that the leasholder or lanowner listed on the conservation covenant is an organisation
-    await checkPageTitle(landownerIndividualOrOrganisationCCPage.titleText, landownerIndividualOrOrganisationCCPage)
-    await selectOptionAndContinue('radioOrganisation', landownerIndividualOrOrganisationCCPage)
+    await checkPageTitle(
+      landownerIndividualOrOrganisationCCPage.titleText,
+      landownerIndividualOrOrganisationCCPage
+    )
+    await selectOptionAndContinue(
+      'radioOrganisation',
+      landownerIndividualOrOrganisationCCPage
+    )
 
     // And I add the landholder or leaseholders organisation name and email address
     await addOrganisationName(fullname)
     await applicantDetailsEmailpage.addEmailAddress(landownerEmailAddress)
 
-    await checkPageTitle(legalAgreementCheckLandownersPage.titleText, legalAgreementCheckLandownersPage)
+    await checkPageTitle(
+      legalAgreementCheckLandownersPage.titleText,
+      legalAgreementCheckLandownersPage
+    )
     await selectOptionAndContinue('radioYes', legalAgreementCheckLandownersPage)
 
     // Is the habitat managenment plan included in the legal agreement
@@ -158,59 +200,73 @@ async function completeLegalAgreementSection (fullname, landownerEmailAddress) {
 
     // And I confirm the check "legal agreement" details are correct
     // confirm on the cya page
-    await (checkLegalAgreementDetailsPage.acceptBtn).click()
+    await checkLegalAgreementDetailsPage.acceptBtn.click()
 
     // tasklist section shows as complete
     await expect(TaskList.legalAgreementStatus).toHaveText('Completed')
   } catch (error) {
-    console.error(`Error in completing the legal agreement section: ${error.message}`)
+    console.error(
+      `Error in completing the legal agreement section: ${error.message}`
+    )
     throw error // Optionally rethrow the error to propagate it
   }
 }
 
-async function hasStartDate (option) {
-  await checkPageTitle(legalAgreementEndDatePage.titleText, legalAgreementEndDatePage)
+async function hasStartDate(option) {
+  await checkPageTitle(
+    legalAgreementEndDatePage.titleText,
+    legalAgreementEndDatePage
+  )
   await selectOptionAndContinue(option, legalAgreementEndDatePage)
 }
 
-async function haveHabitatEnhancementWorksStarted (option) {
-  await checkPageTitle(enhancementWorksStartDatePage.titleText, enhancementWorksStartDatePage)
+async function haveHabitatEnhancementWorksStarted(option) {
+  await checkPageTitle(
+    enhancementWorksStartDatePage.titleText,
+    enhancementWorksStartDatePage
+  )
   await selectOptionAndContinue(option, enhancementWorksStartDatePage)
 }
 
-async function isHabitatMgtPlanIncluded (option) {
-  await checkPageTitle(habitatPlanLegalAgreementPage.titleText, habitatPlanLegalAgreementPage)
+async function isHabitatMgtPlanIncluded(option) {
+  await checkPageTitle(
+    habitatPlanLegalAgreementPage.titleText,
+    habitatPlanLegalAgreementPage
+  )
   await selectOptionAndContinue(option, habitatPlanLegalAgreementPage)
 }
 
-async function confirmOtherLandownersAllAdded (option) {
-  await checkPageTitle(legalAgreementAnyOtherLandownersPage.titleText, legalAgreementAnyOtherLandownersPage)
+async function confirmOtherLandownersAllAdded(option) {
+  await checkPageTitle(
+    legalAgreementAnyOtherLandownersPage.titleText,
+    legalAgreementAnyOtherLandownersPage
+  )
   await selectOptionAndContinue(option, legalAgreementAnyOtherLandownersPage)
 }
 
-async function confirmResponsibleBodiesAllAdded (option) {
+async function confirmResponsibleBodiesAllAdded(option) {
   //await checkPageTitle(checkResponsibleBodiesPage.titleText, checkResponsibleBodiesPage)
   await selectOptionAndContinue(option, checkResponsibleBodiesPage)
 }
 
-async function confirmLegalFilesAllAdded (option) {
+async function confirmLegalFilesAllAdded(option) {
   await checkPageTitle(legalAgreementCheckAddedAllFilesPage.titleText)
   await selectOptionAndContinue(option, legalAgreementCheckAddedAllFilesPage)
 }
 
-async function checkPageTitle (expectedTitle) {
+async function checkPageTitle(expectedTitle) {
   await expect(browser).toHaveTitle(expectedTitle, { containing: true })
 }
 
 // Helper function to select an option and continue
-async function selectOptionAndContinue (option, pageObject) {
+async function selectOptionAndContinue(option, pageObject) {
   await pageObject[option].click()
   await pageObject.continueButton.click()
 }
 
-async function addResponsibleBody (fullname) {
+async function addResponsibleBody(fullname) {
   // And I am informed that I have to add all responsible bodies to the legal agreement
- // await checkPageTitle(needAddAllResponsibleBodies.titleText, needAddAllResponsibleBodies)
+  // await checkPageTitle(needAddAllResponsibleBodies.titleText, needAddAllResponsibleBodies)
   await needAddAllResponsibleBodies.continueButton.click()
 
   // // assert against the page title
@@ -218,16 +274,20 @@ async function addResponsibleBody (fullname) {
   // expect(await browser.getTitle()).toContain(addResponsibleBodyConservationCovenantPage.titleText)
 
   // Add a conservation covenant responsible body
-  await addResponsibleBodyConservationCovenantPage.responsibleBodyName.addValue(fullname)
+  await addResponsibleBodyConservationCovenantPage.responsibleBodyName.addValue(
+    fullname
+  )
 
   // continue
   await addResponsibleBodyConservationCovenantPage.continueButton.click()
 }
 
-async function addOrganisationName (fullname) {
+async function addOrganisationName(fullname) {
   // assert against the page title
   await $('h1').waitForExist({ timeout: 5000 })
-  await expect(browser).toHaveTitle(addLandownerOrganisationCCPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(addLandownerOrganisationCCPage.titleText, {
+    containing: true
+  })
 
   // add the organisation name
   await addLandownerOrganisationCCPage.organisationName.addValue(fullname)

@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class DevelopmentProjectsPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Development projects'
   }
 
-  get createNewOffSiteDevelopmentGainslink () {
+  get createNewOffSiteDevelopmentGainslink() {
     return $('#create-allocation')
   }
 
-  open () {
+  open() {
     return super.open('developer/development-projects')
   }
 }

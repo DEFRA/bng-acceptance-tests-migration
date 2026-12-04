@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class LegalAgreementCheckFileCC extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the conservation covenant file'
   }
 
-  open () {
+  open() {
     return super.open('land/check-legal-agreement-file')
   }
 }

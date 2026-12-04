@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class DeveloperMetricUploadPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the statutory biodiversity metric file for the development project'
   }
 
-  get path () {
+  get path() {
     return 'developer/upload-metric-file'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

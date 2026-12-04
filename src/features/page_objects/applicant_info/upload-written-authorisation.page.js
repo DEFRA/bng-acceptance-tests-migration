@@ -2,15 +2,15 @@
 const Page = require('../page')
 
 class UploadWrittenAuthorisationPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload written authorisation to apply'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-written-authorisation'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

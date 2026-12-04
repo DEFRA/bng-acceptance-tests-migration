@@ -2,11 +2,11 @@
 const Page = require('../../page')
 
 class NeedAddAllLandownersCCPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You need to add all landowners or leaseholders listed on the conservation covenant'
   }
 
-  open () {
+  open() {
     return super.open('land/need-add-all-landowners-conservation-covenant')
   }
 }

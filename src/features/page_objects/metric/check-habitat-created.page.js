@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class MetricCheckHabitatCreation extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the created and enhanced habitat information'
   }
 
-  open () {
+  open() {
     return super.open('land/check-habitat-created')
   }
 }

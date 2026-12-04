@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class creditsPurchaseCheckAndSubmitPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check your answers before sending your application'
   }
 
-  get path () {
+  get path() {
     return 'credits-purchase/check-and-submit'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -2,15 +2,15 @@
 const Page = require('../page')
 
 class CheckApplicantInfoPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check applicant information'
   }
 
-  get path () {
+  get path() {
     return 'land/check-applicant-information'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

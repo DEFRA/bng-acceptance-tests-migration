@@ -1,35 +1,35 @@
 const Page = require('../page')
 
 class ApplicantDetailsRole extends Page {
-  get titleText () {
+  get titleText() {
     return 'What is your role?'
   }
 
-  get fullName () {
+  get fullName() {
     return $('#fullName')
   }
 
-  get ecologist () {
+  get ecologist() {
     return $('#role-1')
   }
 
-  get landagent () {
+  get landagent() {
     return $('#role-2')
   }
 
-  get landOwner () {
+  get landOwner() {
     return $('#role-3')
   }
 
-  get leaseholder () {
+  get leaseholder() {
     return $('#role-4')
   }
 
-  get other () {
+  get other() {
     return $('#role-5')
   }
 
-  async confirmRole (role) {
+  async confirmRole(role) {
     switch (role) {
       case 'Landowner': {
         await this.landOwner.click()
@@ -44,7 +44,7 @@ class ApplicantDetailsRole extends Page {
     }
   }
 
-  open () {
+  open() {
     return super.open('land/role')
   }
 }

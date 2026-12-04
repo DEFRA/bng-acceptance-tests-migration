@@ -1,42 +1,42 @@
 const Page = require('../page')
 
 class LegalAgreementAddParties extends Page {
-  get titleText () {
+  get titleText() {
     return 'Add all parties listed on the planning obligation (section 106 agreement)'
   }
 
-  get addAnotherLegalParty () {
+  get addAnotherLegalParty() {
     return $('#addOtherOrganisation')
   }
 
-  get legalPartyFullName () {
+  get legalPartyFullName() {
     return $("[id='organisationName']")
   }
 
-  get legalPartyFullName2 () {
+  get legalPartyFullName2() {
     return $("[id='organisation[1][organisationName]']")
   }
 
-  get legalPartyRole () {
+  get legalPartyRole() {
     return $("[id='landOwnerRole']")
   }
 
-  get otherLegalPartyRoleOption () {
+  get otherLegalPartyRoleOption() {
     return $("[id='other[0][role]'")
   }
 
-  get legalPartyRole2 () {
+  get legalPartyRole2() {
     // Todo: switch for changing role
     return $("[id='organisation[1][role]']")
   }
 
-  async addLegalPartyRole (role) {
+  async addLegalPartyRole(role) {
     // Todo add further roles?  //Todo: currently no unique identifiers in code awaiting bug fixes in BNGP-1267
     await this.legalPartyRole.waitForExist({ timeout: 5000 })
     await this.legalPartyRole.click()
   }
 
-  open () {
+  open() {
     return super.open('land/add-legal-agreement-parties')
   }
 }

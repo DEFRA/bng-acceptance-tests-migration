@@ -6,11 +6,14 @@ const CombinedCaseLandOwnershipProofListPage = require('../page_objects/combined
 const COMPLETED_STATUS_TEXT = 'Completed'
 
 // Given step definition
-Given('I have completed the {string} land-ownership section', async (journey) => {
-  await completeLandOwnershipSection(journey)
-})
+Given(
+  'I have completed the {string} land-ownership section',
+  async (journey) => {
+    await completeLandOwnershipSection(journey)
+  }
+)
 
-async function completeLandOwnershipSection (journey) {
+async function completeLandOwnershipSection(journey) {
   switch (journey) {
     case 'combined-case':
       await completeProofOfLandOwnership(
@@ -29,13 +32,21 @@ async function completeLandOwnershipSection (journey) {
   }
 }
 
-async function completeProofOfLandOwnership (landOwnershipPage, taskListPage, statusElement) {
+async function completeProofOfLandOwnership(
+  landOwnershipPage,
+  taskListPage,
+  statusElement
+) {
   // Ensure the correct page has loaded
-  await expect(browser).toHaveTitle(landOwnershipPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(landOwnershipPage.titleText, {
+    containing: true
+  })
 
   await landOwnershipPage.radioYes.click()
   await landOwnershipPage.continueButton.click()
 
-  await expect(browser).toHaveTitle(taskListPage.titleText, { containing: true })
+  await expect(browser).toHaveTitle(taskListPage.titleText, {
+    containing: true
+  })
   await expect(statusElement).toHaveText(COMPLETED_STATUS_TEXT)
 }

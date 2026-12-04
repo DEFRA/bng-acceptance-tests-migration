@@ -4,9 +4,9 @@ const pages = require('../page_objects/page_objects')
 
 Given(/^I navigate to the "(.*)" page$/, async (page) => {
   page = page.toLowerCase()
-  
+
   await pages[page].open()
-  
+
   // assert against the page title
   await expect(browser).toHaveTitle(pages[page].titleText, { containing: true })
 })
@@ -16,17 +16,30 @@ Given('I try to navigate to the {string} page', async (path) => {
   await browser.url(pageUrl)
 })
 
-Given('I have completed the {string} Development Information section', async (journey) => {
-  await completeAddDevelopmentInfoSection('Middlesbrough LPA', '1234', 'New BNG Project', journey)
-})
-
-When(/^I (?:am|should be) (?:shown|on|returned to) the "(.*)" page$/, async (page) => {
-  if (page === '404') {
-    expect(await browser.getTitle()).toContain('Page not found')
-  } else {
-    await expect(browser).toHaveTitle(pages[page].titleText, { containing: true })
+Given(
+  'I have completed the {string} Development Information section',
+  async (journey) => {
+    await completeAddDevelopmentInfoSection(
+      'Middlesbrough LPA',
+      '1234',
+      'New BNG Project',
+      journey
+    )
   }
-})
+)
+
+When(
+  /^I (?:am|should be) (?:shown|on|returned to) the "(.*)" page$/,
+  async (page) => {
+    if (page === '404') {
+      expect(await browser.getTitle()).toContain('Page not found')
+    } else {
+      await expect(browser).toHaveTitle(pages[page].titleText, {
+        containing: true
+      })
+    }
+  }
+)
 
 When('I continue without an action', async () => {
   await pages['legal-agreement-upload'].continueButton.click()
@@ -60,7 +73,9 @@ When('I select {string} and continue', async (option) => {
       await pages['legal-agreement-type'].doNotHaveLegalDocument.click()
       break
     case 'Other role':
-      await pages['add-legal-agreement-parties'].otherLegalPartyRoleOption.click()
+      await pages[
+        'add-legal-agreement-parties'
+      ].otherLegalPartyRoleOption.click()
       await pages['add-legal-agreement-parties'].continueButton.click()
       break
     default:
@@ -99,7 +114,10 @@ When('I confirm the {string} information is correct', async (check) => {
       await confirmLegalAgreementDetails()
       break
     case 'development-details':
-      await expect(browser).toHaveTitle(pages['credits-purchase-check-and-submit'].titleText, { containing: true })
+      await expect(browser).toHaveTitle(
+        pages['credits-purchase-check-and-submit'].titleText,
+        { containing: true }
+      )
       await pages['credits-purchase-check-and-submit'].radioYes.click()
       await pages['credits-purchase-check-and-submit'].continueButton.click()
       break
@@ -112,24 +130,27 @@ Then('The page title should be {string}', async (pageTitle) => {
   await expect(browser).toHaveTitle(pageTitle, { containing: true })
 })
 
-async function confirmLegalAgreementDetails () {
-  await pages['check-legal-agreement-details'].acceptBtn.waitForExist({ timeout: 5000 })
+async function confirmLegalAgreementDetails() {
+  await pages['check-legal-agreement-details'].acceptBtn.waitForExist({
+    timeout: 5000
+  })
   await pages['check-legal-agreement-details'].acceptBtn.click()
 }
 
 Then('I should see the error {string}', async (message) => {
   // Wait for the error message element to exist with a timeout
   await pages['legal-agreement-upload'].errorMsg.waitForExist({ timeout: 5000 })
-  
-  const actualText = await pages['legal-agreement-upload'].errorMsg.getText();
 
-   // Ensure the element is displayed
-   const isDisplayed = await pages['legal-agreement-upload'].errorMsg.isDisplayed();
-   if (!isDisplayed) {
-     throw new Error("Error message element is not displayed.");
-   }
+  const actualText = await pages['legal-agreement-upload'].errorMsg.getText()
 
-  await expect(actualText).toContain(message);
+  // Ensure the element is displayed
+  const isDisplayed =
+    await pages['legal-agreement-upload'].errorMsg.isDisplayed()
+  if (!isDisplayed) {
+    throw new Error('Error message element is not displayed.')
+  }
+
+  await expect(actualText).toContain(message)
 })
 
 Then('I should see the error and the error summary displayed', async () => {
@@ -139,100 +160,165 @@ Then('I should see the error and the error summary displayed', async () => {
 
 Then('I should not see an error message displayed', async () => {
   await expect(pages['legal-agreement-upload'].errorMsg).not.toBeDisplayed()
-  await expect(pages['legal-agreement-upload'].errorMsgSummary).not.toBeDisplayed()
+  await expect(
+    pages['legal-agreement-upload'].errorMsgSummary
+  ).not.toBeDisplayed()
 })
 
 Then('the other role value should not be {string}', async (input) => {
-  await expect(pages['legal-agreement-upload'].otherRoleTextBox).not.toHaveValue(input)
+  await expect(
+    pages['legal-agreement-upload'].otherRoleTextBox
+  ).not.toHaveValue(input)
 })
 
-
-async function confirmLandOwnershipDetails () {
-  await pages['land-ownership-check'].continueButton.waitForExist({ timeout: 5000 })
+async function confirmLandOwnershipDetails() {
+  await pages['land-ownership-check'].continueButton.waitForExist({
+    timeout: 5000
+  })
   await pages['land-ownership-check'].continueButton.click()
 }
 
-async function checkMetricDetails () {
-  await pages['check-metric-details'].continueButton.waitForExist({ timeout: 5000 })
+async function checkMetricDetails() {
+  await pages['check-metric-details'].continueButton.waitForExist({
+    timeout: 5000
+  })
   await pages['check-metric-details'].continueButton.click()
 }
 
-async function confirmMetricBaselineDetails () {
-  await pages['check-habitat-baseline'].continueButton.waitForExist({ timeout: 5000 })
+async function confirmMetricBaselineDetails() {
+  await pages['check-habitat-baseline'].continueButton.waitForExist({
+    timeout: 5000
+  })
   await pages['check-habitat-baseline'].continueButton.click()
 }
 
-async function confirmMetricHabitatCreationDetails () {
-  await pages['check-habitat-created'].continueButton.waitForExist({ timeout: 5000 })
+async function confirmMetricHabitatCreationDetails() {
+  await pages['check-habitat-created'].continueButton.waitForExist({
+    timeout: 5000
+  })
   await pages['check-habitat-created'].continueButton.click()
 }
 
-async function confirmManagementPlanDetails () {
-  await pages['check-management-monitoring-details'].continueButton.waitForExist({ timeout: 5000 })
+async function confirmManagementPlanDetails() {
+  await pages[
+    'check-management-monitoring-details'
+  ].continueButton.waitForExist({ timeout: 5000 })
   await pages['check-management-monitoring-details'].continueButton.click()
 }
 
-async function confirmLandBoundaryDetails () {
-  await pages['check-land-boundary-details'].continueButton.waitForExist({ timeout: 5000 })
+async function confirmLandBoundaryDetails() {
+  await pages['check-land-boundary-details'].continueButton.waitForExist({
+    timeout: 5000
+  })
   await pages['check-land-boundary-details'].continueButton.click()
 }
 
-async function confirmApplicantDetails () {
-  await pages['check-your-details'].continueButton.waitForExist({ timeout: 5000 })
+async function confirmApplicantDetails() {
+  await pages['check-your-details'].continueButton.waitForExist({
+    timeout: 5000
+  })
   await expect(pages['check-your-details'].fullnameValue).not.toBeNull()
   await expect(pages['check-your-details'].roleValue).not.toBeNull()
   await expect(pages['check-your-details'].emailValue).not.toBeNull()
   await pages['check-your-details'].continueButton.click()
 }
 
-async function completeAddDevelopmentInfoSection (lpa, applicationNumber, projectName, journey) {
+async function completeAddDevelopmentInfoSection(
+  lpa,
+  applicationNumber,
+  projectName,
+  journey
+) {
   switch (journey) {
     case 'credits': {
-      await expect(browser).toHaveTitle(pages['credits-development-project-information'].titleText, { containing: true })
+      await expect(browser).toHaveTitle(
+        pages['credits-development-project-information'].titleText,
+        { containing: true }
+      )
       // add lpa
-      await pages['credits-development-project-information'].localPlanningAuthority.addValue(lpa)
+      await pages[
+        'credits-development-project-information'
+      ].localPlanningAuthority.addValue(lpa)
       // add planning reference
-      await pages['credits-development-project-information'].planningApplicationNumber.addValue(applicationNumber)
+      await pages[
+        'credits-development-project-information'
+      ].planningApplicationNumber.addValue(applicationNumber)
       // add development name
-      await pages['credits-development-project-information'].developmentName.addValue(projectName)
+      await pages[
+        'credits-development-project-information'
+      ].developmentName.addValue(projectName)
 
-      await pages['credits-development-project-information'].continueButton.click()
+      await pages[
+        'credits-development-project-information'
+      ].continueButton.click()
       // tasklist add development information section shows as complete
-      await expect(browser).toHaveTitle(pages['credits-purchase-tasklist'].titleText, { containing: true })
-      await expect(pages['credits-purchase-tasklist'].addDevelopmentInformationStatus).toHaveText('Completed')
+      await expect(browser).toHaveTitle(
+        pages['credits-purchase-tasklist'].titleText,
+        { containing: true }
+      )
+      await expect(
+        pages['credits-purchase-tasklist'].addDevelopmentInformationStatus
+      ).toHaveText('Completed')
       break
     }
     case 'allocation': {
-      await expect(browser).toHaveTitle(pages['development-project-details'].titleText, { containing: true })
+      await expect(browser).toHaveTitle(
+        pages['development-project-details'].titleText,
+        { containing: true }
+      )
       // add lpa
-      await pages['development-project-details'].localPlanningAuthority.addValue(lpa)
+      await pages[
+        'development-project-details'
+      ].localPlanningAuthority.addValue(lpa)
       // add planning reference
-      await pages['development-project-details'].planningApplicationNumber.addValue(applicationNumber)
+      await pages[
+        'development-project-details'
+      ].planningApplicationNumber.addValue(applicationNumber)
       // add development name
-      await pages['development-project-details'].developmentName.addValue(projectName)
+      await pages['development-project-details'].developmentName.addValue(
+        projectName
+      )
 
       await pages['development-project-details'].continueButton.click()
       // tasklist add development information section shows as complete
-      await expect(browser).toHaveTitle(pages['developer/tasklist'].titleText, { containing: true })
-      await expect(pages['developer/tasklist'].addDevelopmentInformationStatus).toHaveText('Completed')
+      await expect(browser).toHaveTitle(pages['developer/tasklist'].titleText, {
+        containing: true
+      })
+      await expect(
+        pages['developer/tasklist'].addDevelopmentInformationStatus
+      ).toHaveText('Completed')
       break
     }
-    case 'combined-case':{
-      await expect(browser).toHaveTitle(pages['development-project-details'].titleText, { containing: true })
+    case 'combined-case': {
+      await expect(browser).toHaveTitle(
+        pages['development-project-details'].titleText,
+        { containing: true }
+      )
       // add lpa
-      await pages['combined-case-project-details'].localPlanningAuthority.addValue(lpa)
+      await pages[
+        'combined-case-project-details'
+      ].localPlanningAuthority.addValue(lpa)
       // add planning reference
-      await pages['combined-case-project-details'].planningApplicationNumber.addValue(applicationNumber)
+      await pages[
+        'combined-case-project-details'
+      ].planningApplicationNumber.addValue(applicationNumber)
       // add development name
-      await pages['combined-case-project-details'].developmentName.addValue(projectName)
+      await pages['combined-case-project-details'].developmentName.addValue(
+        projectName
+      )
 
       await pages['combined-case-project-details'].continueButton.click()
       // tasklist add development information section shows as complete
-      await expect(browser).toHaveTitle(pages['combined-case/tasklist'].titleText, { containing: true })
-      await expect(pages['combined-case/tasklist'].addDevelopmentInformationStatus).toHaveText('Completed')
+      await expect(browser).toHaveTitle(
+        pages['combined-case/tasklist'].titleText,
+        { containing: true }
+      )
+      await expect(
+        pages['combined-case/tasklist'].addDevelopmentInformationStatus
+      ).toHaveText('Completed')
       break
     }
-    default:{
+    default: {
       throw new Error('Journey ' + journey + " doesn't exist")
     }
   }

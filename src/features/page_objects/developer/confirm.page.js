@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class DeveloperConfirmationPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Application submitted'
   }
 
-  get referenceNumber () {
+  get referenceNumber() {
     return $('*[data-testid="application-reference-value"]')
   }
 
-  open () {
+  open() {
     return super.open('developer/confirm')
   }
 }

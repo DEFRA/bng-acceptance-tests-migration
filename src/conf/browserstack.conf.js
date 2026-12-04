@@ -40,5 +40,7 @@ const parallelConfig = {
 exports.config = { ...baseConfig, ...parallelConfig }
 // Code to support common capabilities
 exports.config.capabilities.forEach(function (caps) {
-  for (const i in exports.config.commonCapabilities) { caps[i] = { ...caps[i], ...exports.config.commonCapabilities[i] } }
+  for (const i in exports.config.commonCapabilities) {
+    caps[i] = { ...caps[i], ...exports.config.commonCapabilities[i] }
+  }
 })

@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class middleNamePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Do you have a middle name?'
   }
 
-  get middleName () {
+  get middleName() {
     return $('#middle-name')
   }
 
-  open () {
+  open() {
     return super.open('credits-purchase/middle-name')
   }
 }

@@ -1,15 +1,15 @@
 const Page = require('../../page')
 
 class CombinedCaseDeveloperMetricUploadPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload the allocation metric calculations for the biodiversity gain site'
   }
 
-  get path () {
+  get path() {
     return 'combined-case/upload-allocation-metric'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

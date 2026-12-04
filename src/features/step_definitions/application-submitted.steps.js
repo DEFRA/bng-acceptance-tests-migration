@@ -3,21 +3,28 @@ const ApplicationSubmittedPage = require('../page_objects/application-submitted.
 const CreditsPurchaseApplicationSubmittedPage = require('../page_objects/credits-purchase/application-submitted.page.js')
 
 const applicationSubmittedPage = new ApplicationSubmittedPage()
-const creditsPurchaseApplicationSubmittedPage = new CreditsPurchaseApplicationSubmittedPage()
+const creditsPurchaseApplicationSubmittedPage =
+  new CreditsPurchaseApplicationSubmittedPage()
 
 Then('The {string} reference should be displayed', async (refnumber) => {
   switch (refnumber) {
     case 'biodiversity gain site': {
       await expect(applicationSubmittedPage.referenceNumber).toBeDisplayed()
-      await expect(applicationSubmittedPage.referenceNumber).toHaveText(expect.stringContaining('BNGREG'))
+      await expect(applicationSubmittedPage.referenceNumber).toHaveText(
+        expect.stringContaining('BNGREG')
+      )
       break
     }
     case 'biodiversity credit': {
-      await expect(creditsPurchaseApplicationSubmittedPage.referenceNumber).toBeDisplayed()
-      await expect(creditsPurchaseApplicationSubmittedPage.referenceNumber).toHaveText(expect.stringContaining('BNGCRD'))
+      await expect(
+        creditsPurchaseApplicationSubmittedPage.referenceNumber
+      ).toBeDisplayed()
+      await expect(
+        creditsPurchaseApplicationSubmittedPage.referenceNumber
+      ).toHaveText(expect.stringContaining('BNGCRD'))
       break
     }
-    default:{
+    default: {
       throw new Error(`BNG reference number ${refnumber} doesn't exist`)
     }
   }

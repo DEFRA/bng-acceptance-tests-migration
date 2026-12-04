@@ -2,11 +2,11 @@
 const MetricUpload = require('../../metric/metric-upload.page')
 
 class CombinedCaseMetricUpload extends MetricUpload {
-  get path () {
+  get path() {
     return 'combined-case/upload-metric'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

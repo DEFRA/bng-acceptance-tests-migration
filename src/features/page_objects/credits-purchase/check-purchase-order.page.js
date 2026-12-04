@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class creditsPurchaseOrderPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Will you be using a purchase order?'
   }
 
-  get purchaseOrderNumber () {
+  get purchaseOrderNumber() {
     return $('#purchaseOrderNumber')
   }
 
-  open () {
+  open() {
     return super.open('credits-purchase/check-purchase-order')
   }
 }
