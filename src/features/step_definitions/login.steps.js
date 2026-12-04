@@ -3,6 +3,9 @@ const LoginPage = require('../page_objects/login.page')
 const username = process.env.BNG_FE_LOGIN_USER
 const password = process.env.BNG_FE_LOGIN_PASSWORD
 
+// The next two steps are unused: no feature file uses them, and locally the
+// tests sign in with BNG's mock login. They may need reinstating when the
+// tests move to CDP, if they sign in through Government Gateway there.
 When('I login to the Government Gateway', async () => {
   await $('h1').waitForExist({ timeout: 5000 })
 

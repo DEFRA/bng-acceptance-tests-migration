@@ -96,6 +96,6 @@ The code is linted with [ESLint](https://eslint.org/), also set up as in the CDP
 npm run lint
 ```
 
-`npm run lint:fix` fixes what ESLint can fix by itself. The lint check doesn't pass yet, so it isn't in the pre-commit hook or the pull request checks.
+`npm run lint:fix` fixes what ESLint can fix by itself.
 
-`npm ci` installs a git pre-commit hook (with [Husky](https://typicode.github.io/husky/)) that runs `npm run format:check` and stops the commit if any file isn't formatted. The same check runs on every pull request.
+`npm ci` installs a git pre-commit hook (with [Husky](https://typicode.github.io/husky/)) that runs `npm run format:check` and `npm run lint`, and stops the commit if either fails. The same checks run on every pull request.

@@ -194,7 +194,7 @@ Then('I am informed that the selected file is not a valid Metric', async () => {
 Then('I am informed of what the allowed file types should be', async () => {
   await currentUploadPage.errorMsg.waitForDisplayed({ timeout: 5000 })
 
-  let errorTxt = ''
+  let errorTxt
 
   switch (currentUploadPage) {
     case pages['land-boundary-upload']:

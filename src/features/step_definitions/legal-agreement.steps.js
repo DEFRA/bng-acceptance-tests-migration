@@ -141,64 +141,57 @@ When(
 )
 
 async function completeLegalAgreementSection(fullname, landownerEmailAddress) {
-  try {
-    //* *** Conservation Covenant default at the moment ****
-    // And I confirm all legal agreement files are added
-    await confirmLegalFilesAllAdded('radioYes')
+  //* *** Conservation Covenant default at the moment ****
+  // And I confirm all legal agreement files are added
+  await confirmLegalFilesAllAdded('radioYes')
 
-    // And I add the responsible body listed on the conservation covenant
-    await addResponsibleBody(fullname)
+  // And I add the responsible body listed on the conservation covenant
+  await addResponsibleBody(fullname)
 
-    // And I choose that I have added all responsible bodies
-    await confirmResponsibleBodiesAllAdded('radioYes')
+  // And I choose that I have added all responsible bodies
+  await confirmResponsibleBodiesAllAdded('radioYes')
 
-    // And I am confirm if any other landowners or leaseholders are listed on the "legal agreement"
-    await confirmOtherLandownersAllAdded('radioYes')
+  // And I am confirm if any other landowners or leaseholders are listed on the "legal agreement"
+  await confirmOtherLandownersAllAdded('radioYes')
 
-    // And I choose to confirm that the leasholder or lanowner listed on the conservation covenant is an organisation
-    await checkPageTitle(
-      landownerIndividualOrOrganisationCCPage.titleText,
-      landownerIndividualOrOrganisationCCPage
-    )
-    await selectOptionAndContinue(
-      'radioOrganisation',
-      landownerIndividualOrOrganisationCCPage
-    )
+  // And I choose to confirm that the leasholder or lanowner listed on the conservation covenant is an organisation
+  await checkPageTitle(
+    landownerIndividualOrOrganisationCCPage.titleText,
+    landownerIndividualOrOrganisationCCPage
+  )
+  await selectOptionAndContinue(
+    'radioOrganisation',
+    landownerIndividualOrOrganisationCCPage
+  )
 
-    // And I add the landholder or leaseholders organisation name and email address
-    await addOrganisationName(fullname)
-    await applicantDetailsEmailpage.addEmailAddress(landownerEmailAddress)
+  // And I add the landholder or leaseholders organisation name and email address
+  await addOrganisationName(fullname)
+  await applicantDetailsEmailpage.addEmailAddress(landownerEmailAddress)
 
-    await checkPageTitle(
-      legalAgreementCheckLandownersPage.titleText,
-      legalAgreementCheckLandownersPage
-    )
-    await selectOptionAndContinue('radioYes', legalAgreementCheckLandownersPage)
+  await checkPageTitle(
+    legalAgreementCheckLandownersPage.titleText,
+    legalAgreementCheckLandownersPage
+  )
+  await selectOptionAndContinue('radioYes', legalAgreementCheckLandownersPage)
 
-    // Is the habitat managenment plan included in the legal agreement
-    await isHabitatMgtPlanIncluded('radioYes')
+  // Is the habitat managenment plan included in the legal agreement
+  await isHabitatMgtPlanIncluded('radioYes')
 
-    // have the habitat enhancement works started yet
-    await haveHabitatEnhancementWorksStarted('radioNo')
+  // have the habitat enhancement works started yet
+  await haveHabitatEnhancementWorksStarted('radioNo')
 
-    // does the legal agrement have an end date?
-    await hasStartDate('radioNo')
+  // does the legal agrement have an end date?
+  await hasStartDate('radioNo')
 
-    // // And I enter a valid "legal agreement start" date of "<legal-agreement start date>"
-    // await basePage.enterValidDate(date);
+  // // And I enter a valid "legal agreement start" date of "<legal-agreement start date>"
+  // await basePage.enterValidDate(date);
 
-    // And I confirm the check "legal agreement" details are correct
-    // confirm on the cya page
-    await checkLegalAgreementDetailsPage.acceptBtn.click()
+  // And I confirm the check "legal agreement" details are correct
+  // confirm on the cya page
+  await checkLegalAgreementDetailsPage.acceptBtn.click()
 
-    // tasklist section shows as complete
-    await expect(TaskList.legalAgreementStatus).toHaveText('Completed')
-  } catch (error) {
-    console.error(
-      `Error in completing the legal agreement section: ${error.message}`
-    )
-    throw error // Optionally rethrow the error to propagate it
-  }
+  // tasklist section shows as complete
+  await expect(TaskList.legalAgreementStatus).toHaveText('Completed')
 }
 
 async function hasStartDate(option) {

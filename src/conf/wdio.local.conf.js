@@ -289,7 +289,6 @@ exports.config = {
     const startPagePath = '/signin'
     // Combine the baseUrl and startPagePath to get the complete login page URL
     const startPageUrl = baseUrl + startPagePath
-    console.log(`Navigating to: ${startPageUrl}`)
 
     // Navigate to the login page URL
     await browser.url(startPageUrl)
