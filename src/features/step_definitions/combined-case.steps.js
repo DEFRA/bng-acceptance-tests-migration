@@ -1,4 +1,4 @@
-const { Given, When, Then } = require('@wdio/cucumber-framework')
+const { When } = require('@wdio/cucumber-framework')
 const CombinedCaseApplicationListPage = require('../page_objects/combined_case/combined-case-projects.page.js')
 const combinedCaseApplicationListPage = new CombinedCaseApplicationListPage()
 

@@ -79,3 +79,23 @@ Stop the functions and the webapp with Ctrl+C in their terminals. Then stop the 
 cd ../bng-service-migration
 npm run docker:stop
 ```
+
+## Code style
+
+The code is formatted with [Prettier](https://prettier.io/), set up the same way as the [CDP journey test template](https://github.com/DEFRA/cdp-node-journey-test-suite-template).
+
+To format your changes:
+
+```sh
+npm run format
+```
+
+The code is linted with [ESLint](https://eslint.org/), also set up as in the CDP journey test template. To check it:
+
+```sh
+npm run lint
+```
+
+`npm run lint:fix` fixes what ESLint can fix by itself. The lint check doesn't pass yet, so it isn't in the pre-commit hook or the pull request checks.
+
+`npm ci` installs a git pre-commit hook (with [Husky](https://typicode.github.io/husky/)) that runs `npm run format:check` and stops the commit if any file isn't formatted. The same check runs on every pull request.

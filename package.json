@@ -3,26 +3,36 @@
   "version": "1.0.0",
   "description": "BNG Register web app Accpetance tests",
   "main": "index.js",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "test": "wdio run wdio.conf.js",
-    "eslint": "eslint .",
-    "lint": "standard",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "format": "prettier --write 'src/**/*.js' '**/*.{js,md,json,config.js}'",
-    "format:check": "prettier --check 'src/**/*.js' '**/*.{js,md,json,config.js}'"
+    "format:check": "prettier --check 'src/**/*.js' '**/*.{js,md,json,config.js}'",
+    "git:pre-commit-hook": "npm run format:check",
+    "postinstall": "npm run setup:husky",
+    "setup:husky": "node -e \"try { (await import('husky')).default() } catch (e) { if (e.code !== 'ERR_MODULE_NOT_FOUND') throw e }\" --input-type module"
   },
   "author": "Shaun Ricketts",
   "license": "ISC",
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@testing-library/webdriverio": "^3.2.1",
     "@wdio/cli": "^10.2.0",
     "@wdio/cucumber-framework": "^10.2.0",
     "@wdio/junit-reporter": "^10.2.0",
     "@wdio/local-runner": "^10.2.0",
     "@wdio/spec-reporter": "^10.2.0",
-    "eslint": "^8.56.0",
-    "eslint-plugin-wdio": "^8.24.12",
-    "prettier": "3.9.6",
-    "standard": "^17.1.2"
+    "eslint": "10.9.1",
+    "eslint-config-prettier": "10.1.8",
+    "eslint-plugin-prettier": "5.5.6",
+    "eslint-plugin-wdio": "9.31.3",
+    "globals": "17.15.0",
+    "husky": "9.1.7",
+    "prettier": "3.9.6"
   },
   "dependencies": {
     "chromedriver": "^121.0.2"

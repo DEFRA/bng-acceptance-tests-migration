@@ -1,3 +1,5 @@
+// window is used in functions that browser.execute runs inside the page
+/* global window */
 const { Given, When, Then } = require('@wdio/cucumber-framework')
 // Import all page objects
 const pages = require('../page_objects/page_objects')
