@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class DeveloperApplicantCorrectEmail extends Page {
-  get emailTextbox () {
+  get emailTextbox() {
     return $('#newEmailAddress')
   }
 
-  open () {
+  open() {
     return super.open('developer/details-email-confirm')
   }
 }

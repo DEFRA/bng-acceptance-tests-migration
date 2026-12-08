@@ -1,11 +1,11 @@
 const AgentActingForClientPage = require('../../applicant_info/agent-acting-for-client.page')
 
 class CombinedCaseAgentActingForClientPage extends AgentActingForClientPage {
-  get path () {
+  get path() {
     return 'combined-case/applicant-details-is-agent'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

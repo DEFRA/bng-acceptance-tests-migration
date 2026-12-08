@@ -1,15 +1,15 @@
 const Page = require('../../page')
 
 class DeveloperIsClientAddressUkPage extends Page {
-  get titleText () {
+  get titleText() {
     return "Is your client's address in the UK?"
   }
 
-  get path () {
+  get path() {
     return 'developer/is-address-UK'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

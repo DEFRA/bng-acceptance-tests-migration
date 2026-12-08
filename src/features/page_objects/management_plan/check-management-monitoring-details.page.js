@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class ManagementMonitoringPlanCheckDetails extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the habitat management and monitoring details'
   }
 
-  open () {
+  open() {
     return super.open('land/check-management-monitoring-details')
   }
 }

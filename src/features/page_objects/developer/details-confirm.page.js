@@ -1,35 +1,35 @@
 const Page = require('../page')
 
 class DeveloperCheckYourDetails extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check your details'
   }
 
-  get fullnameValue () {
+  get fullnameValue() {
     return $('#fullname-value')
   }
 
-  get roleValue () {
+  get roleValue() {
     return $('#role-value')
   }
 
-  get emailValue () {
+  get emailValue() {
     return $('#email-value')
   }
 
-  get changeFullname () {
+  get changeFullname() {
     return $('#fullname')
   }
 
-  get changeRole () {
+  get changeRole() {
     return $('#role')
   }
 
-  get changeEmail () {
+  get changeEmail() {
     return $('#email')
   }
 
-  open () {
+  open() {
     return super.open('developer/details-confirm')
   }
 }

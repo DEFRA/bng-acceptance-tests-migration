@@ -1,7 +1,7 @@
 const LandBoundaryAddHectares = require('../../land_boundary/add-hectares.page')
 
 class CombinedCaseLandBoundaryAddHectares extends LandBoundaryAddHectares {
-  open () {
+  open() {
     return super.open('combined-case/add-hectares')
   }
 }

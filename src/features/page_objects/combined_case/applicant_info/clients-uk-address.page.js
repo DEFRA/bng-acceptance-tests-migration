@@ -1,15 +1,15 @@
 const AgentActingForClientPage = require('../../applicant_info/agent-acting-for-client.page')
 
 class ClientsUkAddressPage extends Page {
-  get titleText () {
+  get titleText() {
     return "What is your client's address?"
   }
 
-  get path () {
+  get path() {
     return 'land/UK-address'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

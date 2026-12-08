@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class LegalAgreementCheckLandownersPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'You have added 1 landowner or leaseholder'
   }
 
-  open () {
+  open() {
     return super.open('land/check-landowners')
   }
 }

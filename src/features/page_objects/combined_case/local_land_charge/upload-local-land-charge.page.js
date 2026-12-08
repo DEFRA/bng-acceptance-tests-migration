@@ -2,11 +2,11 @@
 const LocalLandChargeUploadPage = require('../../local_land_charge/upload-local-land-charge.page')
 
 class CombinedCaseLocalLandChargeUploadPage extends LocalLandChargeUploadPage {
-  get path () {
+  get path() {
     return 'combined-case/upload-local-land-charge'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

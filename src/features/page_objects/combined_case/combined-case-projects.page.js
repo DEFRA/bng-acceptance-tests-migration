@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class CombinedCaseApplicationListPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Combined biodiversity gain site and development project applications'
   }
 
-  get registerNewGainSiteAndAllocateLink () {
+  get registerNewGainSiteAndAllocateLink() {
     return $('#create-combined-case')
   }
 
-  open () {
+  open() {
     return super.open('combined-case/combined-case-projects')
   }
 }

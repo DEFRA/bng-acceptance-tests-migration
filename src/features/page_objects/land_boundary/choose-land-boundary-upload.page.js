@@ -1,37 +1,37 @@
 const Page = require('../page')
 
 class LandBoundaryChooseUploadOption extends Page {
-  get titleText () {
+  get titleText() {
     return 'Choose how to add the biodiversity gain site boundary'
   }
 
-  get geospatialOption () {
+  get geospatialOption() {
     // location-options
     return $('#landBoundaryUploadType')
   }
 
-  get imageOption () {
+  get imageOption() {
     // location-options-2
     return $('#landBoundaryUploadType-2')
   }
 
-  get geospatialOptionLbl () {
+  get geospatialOptionLbl() {
     return $('#landBoundaryUploadType+ .govuk-radios__label')
   }
 
-  get imageOptionLbl () {
+  get imageOptionLbl() {
     return $('#landBoundaryUploadType-2+ .govuk-radios__label')
   }
 
-  get path () {
+  get path() {
     return 'land/choose-land-boundary-upload'
   }
 
-  async chooseLandboundaryFileType (fileType) {
+  async chooseLandboundaryFileType(fileType) {
     switch (fileType) {
       case 'geospatial':
-        await expect(this.geospatialOption).toBeClickable;
-        (await this.geospatialOption).click()
+        await expect(this.geospatialOption).toBeClickable
+        ;(await this.geospatialOption).click()
         break
       case 'Document or Image':
         await expect(this.imageOption).toBeClickable
@@ -42,7 +42,7 @@ class LandBoundaryChooseUploadOption extends Page {
     await this.continueButton.click()
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

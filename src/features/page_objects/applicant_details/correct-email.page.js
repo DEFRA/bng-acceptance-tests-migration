@@ -1,24 +1,24 @@
 const Page = require('../page')
 
 class ApplicantDetailsCorrectEmail extends Page {
-  get titleText () {
+  get titleText() {
     return 'Is this email address correct?'
   }
 
-  get emailLabel () {
+  get emailLabel() {
     return $('#correctEmail-hint')
   }
 
-  get emailTextbox () {
+  get emailTextbox() {
     return $('#emailAddress')
   }
 
-  async confirmEmailAddress () {
-    await (this.radioYes).click()
-    await (this.continueButton).click()
+  async confirmEmailAddress() {
+    await this.radioYes.click()
+    await this.continueButton.click()
   }
 
-  open () {
+  open() {
     return super.open('land/email')
   }
 }

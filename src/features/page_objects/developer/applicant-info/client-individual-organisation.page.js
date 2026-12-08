@@ -1,15 +1,15 @@
 const Page = require('../../page')
 
 class DeveloperIsClientIndividualorOrgPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Are you applying as an individual or as part of an organisation?'
   }
 
-  get path () {
+  get path() {
     return 'developer/client-individual-organisation'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

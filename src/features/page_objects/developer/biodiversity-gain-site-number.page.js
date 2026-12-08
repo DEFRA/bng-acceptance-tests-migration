@@ -1,19 +1,19 @@
 const Page = require('../page')
 
 class DeveloperBiodiversityGainSiteNumberPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Enter your biodiversity gain site number'
   }
 
-  get path () {
+  get path() {
     return 'developer/biodiversity-gain-site-number'
   }
 
-  get offSiteReferenceNumber () {
+  get offSiteReferenceNumber() {
     return $('#bgsNumber')
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

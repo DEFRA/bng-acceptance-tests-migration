@@ -2,11 +2,11 @@
 const Page = require('../page')
 
 class EnhancementWorksStartDatePage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Have the habitat enhancement works started yet?'
   }
 
-  open () {
+  open() {
     return super.open('land/enhancement-works-start-date')
   }
 }

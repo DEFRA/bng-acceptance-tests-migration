@@ -1,11 +1,11 @@
 const UploadWrittenAuthorisationPage = require('../../applicant_info/upload-written-authorisation.page')
 
 class CombinedCaseUploadWrittenAuthorisationPage extends UploadWrittenAuthorisationPage {
-  get path () {
+  get path() {
     return 'combined-case/upload-written-authorisation'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

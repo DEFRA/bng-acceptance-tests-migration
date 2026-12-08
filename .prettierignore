@@ -1,0 +1,4 @@
+package-lock.json
+node_modules
+docker
+src/TestFiles/test_geospatial.geojson

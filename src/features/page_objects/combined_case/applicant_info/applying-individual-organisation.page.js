@@ -1,15 +1,15 @@
 const AgentActingForClientPage = require('../../applicant_info/agent-acting-for-client.page')
 
 class CheckIfApplyingAsIndividualOrOrgPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Are you applying as an individual or as part of an organisation?'
   }
 
-  get path () {
+  get path() {
     return 'land/applying-individual-organisation'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -2,7 +2,7 @@
 const CheckAndSubmitPage = require('../check-and-submit.page')
 
 class CombinedCaseCheckAndSubmitPage extends CheckAndSubmitPage {
-  open () {
+  open() {
     return super.open('combined-case/check-and-submit')
   }
 }

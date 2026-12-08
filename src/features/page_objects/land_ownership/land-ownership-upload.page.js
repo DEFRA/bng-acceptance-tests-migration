@@ -1,15 +1,15 @@
 const Page = require('../page')
 
 class LandOwnershipUploadPage extends Page {
-  get titleText () {
+  get titleText() {
     return 'Upload proof of land ownership'
   }
 
-  get path () {
+  get path() {
     return 'land/upload-ownership-proof'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

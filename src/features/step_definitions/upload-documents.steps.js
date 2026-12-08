@@ -1,7 +1,11 @@
 const { When, Then } = require('@wdio/cucumber-framework')
 const { join, basename } = require('node:path')
 const pages = require('../page_objects/page_objects')
-const { setUploadPagesForDocument, uploadFileForDocument, getFilePathForDocument } = require('../utils/documentUploadHelper')
+const {
+  setUploadPagesForDocument,
+  uploadFileForDocument,
+  getFilePathForDocument
+} = require('../utils/documentUploadHelper')
 const fs = require('fs')
 const path = require('path')
 const LandOwnershipProofListPage = require('../page_objects/land_ownership/ownership-proof-list.page')
@@ -30,10 +34,15 @@ When('I upload a {string} file', async (document) => {
   // pre steps/pages needed to get to the legal agreement upload page
   if (document == 'legal-agreement') {
     // await pages['register-land-task-list'].addLegalAgreement.click()
-    await expect(browser).toHaveTitle(pages['legal-agreement-type'].titleText, { containing: true })
+    await expect(browser).toHaveTitle(pages['legal-agreement-type'].titleText, {
+      containing: true
+    })
     await pages['legal-agreement-type'].conservationCovenant.click()
     await pages['legal-agreement-type'].continueButton.click()
-    await expect(browser).toHaveTitle(pages['need-add-all-legal-files-cc'].titleText, { containing: true })
+    await expect(browser).toHaveTitle(
+      pages['need-add-all-legal-files-cc'].titleText,
+      { containing: true }
+    )
     await pages['need-add-all-legal-files-cc'].continueButton.click()
   }
 
@@ -53,7 +62,6 @@ When('I try to upload a {string} without choosing a file', async (document) => {
 })
 
 When('I choose and upload the same file', async () => {
-
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
@@ -61,31 +69,36 @@ When('I choose and upload the same file', async () => {
   await UploadPage.continueButton.click()
 })
 
-Then('I should be able to upload a {string} file with a filetype of {string}', async (document, filetype) => {
-  // pre steps/pages needed to get to the legal agreement upload page
-  if (document == 'legal-agreement') {
-    // await pages['register-land-task-list'].addLegalAgreement.click()
-    await pages['legal-agreement-type'].conservationCovenant.click()
-    await pages['legal-agreement-type'].continueButton.click()
-    await pages['need-add-all-legal-files'].continueButton.click()
+Then(
+  'I should be able to upload a {string} file with a filetype of {string}',
+  async (document, filetype) => {
+    // pre steps/pages needed to get to the legal agreement upload page
+    if (document == 'legal-agreement') {
+      // await pages['register-land-task-list'].addLegalAgreement.click()
+      await pages['legal-agreement-type'].conservationCovenant.click()
+      await pages['legal-agreement-type'].continueButton.click()
+      await pages['need-add-all-legal-files'].continueButton.click()
+    }
+
+    const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
+    currentUploadPage = UploadPage // Set the active upload page
+    currentCheckPage = CheckPage // Set the active Check page
+
+    if (document == 'metric') {
+      filePath = join(__dirname, '../../TestFiles/test_metric.' + filetype)
+    } else {
+      filePath = join(__dirname, '../../TestFiles/test_12kb.' + filetype)
+    }
+
+    // Upload the document and get the filename
+    filename = await uploadFileForDocument(currentUploadPage, filePath)
+
+    await $('h1').waitForExist({ timeout: 5000 })
+    await expect(browser).toHaveTitle(currentCheckPage.titleText, {
+      containing: true
+    })
   }
-
-  const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
-  currentUploadPage = UploadPage // Set the active upload page
-  currentCheckPage = CheckPage // Set the active Check page
-
-  if (document == 'metric') {
-    filePath = join(__dirname, '../../TestFiles/test_metric.' + filetype)
-  } else {
-    filePath = join(__dirname, '../../TestFiles/test_12kb.' + filetype)
-  }
-
-  // Upload the document and get the filename
-  filename = await uploadFileForDocument(currentUploadPage, filePath)
-
-  await $('h1').waitForExist({ timeout: 5000 })
-  await expect(browser).toHaveTitle(currentCheckPage.titleText, { containing: true })
-})
+)
 
 Then('There should be a link to download the {string}', async (document) => {
   await currentCheckPage.downloadLink.waitForExist({ timeout: 5000 })
@@ -103,23 +116,32 @@ Then('I can download the {string}', async (document) => {
   const downloadPath = path.join(process.env.DOWNLOAD_DIR, filename)
 
   // Wait and check if the file is downloaded
-  const fileExists = await browser.waitUntil(async () => await fs.existsSync(downloadPath), {
-    timeout: 10000,
-    timeoutMsg: 'expected file to be downloaded after 10s'
-  })
+  const fileExists = await browser.waitUntil(
+    async () => await fs.existsSync(downloadPath),
+    {
+      timeout: 10000,
+      timeoutMsg: 'expected file to be downloaded after 10s'
+    }
+  )
 
   expect(fileExists).toBe(true)
   // The download is the file that was uploaded
   expect(fs.readFileSync(downloadPath)).toEqual(fs.readFileSync(filePath))
 })
 
-Then('I should be able to see the filesize of the document as {string}', async (filesize) => {
-  // get actual filesize of test file
-  await expect(currentCheckPage.filesizeIndicator).toHaveText(filesize)
-})
+Then(
+  'I should be able to see the filesize of the document as {string}',
+  async (filesize) => {
+    // get actual filesize of test file
+    await expect(currentCheckPage.filesizeIndicator).toHaveText(filesize)
+  }
+)
 
 When('I upload a file that contains malware or a virus', async () => {
-  const filePath = join(__dirname, '../../TestFiles/test_eicar-adobe-acrobat-attachment.pdf')
+  const filePath = join(
+    __dirname,
+    '../../TestFiles/test_eicar-adobe-acrobat-attachment.pdf'
+  )
 
   await browser.url(UploadPage.path)
 
@@ -127,17 +149,20 @@ When('I upload a file that contains malware or a virus', async () => {
   await UploadPage.continueButton.click()
 })
 
-When('I choose a file type that is not in the specified format for the {string}', async (document) => {
-  const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
-  currentUploadPage = UploadPage // Set the active upload page
-  currentCheckPage = CheckPage // Set the active upload check page
+When(
+  'I choose a file type that is not in the specified format for the {string}',
+  async (document) => {
+    const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
+    currentUploadPage = UploadPage // Set the active upload page
+    currentCheckPage = CheckPage // Set the active upload check page
 
-  const filePath = join(__dirname, '../../TestFiles/test.txt')
-  await browser.url(UploadPage.path)
+    const filePath = join(__dirname, '../../TestFiles/test.txt')
+    await browser.url(UploadPage.path)
 
-  await UploadPage.govFileUpload.setFiles(filePath)
-  await UploadPage.continueButton.click()
-})
+    await UploadPage.govFileUpload.setFiles(filePath)
+    await UploadPage.continueButton.click()
+  }
+)
 
 Then('I should not be able to upload the file', async () => {
   expect(await browser.getTitle()).not.toContain(currentCheckPage.titleText)
@@ -145,17 +170,26 @@ Then('I should not be able to upload the file', async () => {
 
 Then('I am informed that the file is empty', async () => {
   await UploadPage.errorMsg.waitForExist({ timeout: 5000 })
-  await expect(UploadPage.errorMsg).toHaveText(expect.stringContaining('The selected file is empty'))
+  await expect(UploadPage.errorMsg).toHaveText(
+    expect.stringContaining('The selected file is empty')
+  )
 })
 
-Then('I am informed that the selected file does not have enough data', async () => {
-  await UploadPage.errorMsg.waitForExist({ timeout: 5000 })
-  await expect(UploadPage.errorMsg).toHaveText(expect.stringContaining('The selected file does not have enough data'))
-})
+Then(
+  'I am informed that the selected file does not have enough data',
+  async () => {
+    await UploadPage.errorMsg.waitForExist({ timeout: 5000 })
+    await expect(UploadPage.errorMsg).toHaveText(
+      expect.stringContaining('The selected file does not have enough data')
+    )
+  }
+)
 
 Then('I am informed that the selected file is not a valid Metric', async () => {
   await UploadPage.errorMsg.waitForExist({ timeout: 5000 })
-  await expect(UploadPage.errorMsg).toHaveText(expect.stringContaining('The selected file is not a valid Metric'))
+  await expect(UploadPage.errorMsg).toHaveText(
+    expect.stringContaining('The selected file is not a valid Metric')
+  )
 })
 
 Then('I am informed of what the allowed file types should be', async () => {
@@ -175,7 +209,9 @@ Then('I am informed of what the allowed file types should be', async () => {
       errorTxt = 'The selected file must be a DOC, DOCX or PDF'
   }
 
-  await expect(currentUploadPage.errorMsg).toHaveText(expect.stringContaining(errorTxt))
+  await expect(currentUploadPage.errorMsg).toHaveText(
+    expect.stringContaining(errorTxt)
+  )
 })
 
 When('I choose a different file', async () => {
@@ -219,7 +255,6 @@ When('I choose an empty {string} file', async (document) => {
     }
   }
 
-
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
@@ -232,7 +267,6 @@ When('I choose an empty {string} file', async (document) => {
 When('I choose a metric file with no data', async () => {
   filePath = join(__dirname, '../../TestFiles/test_metric_empty.xlsm')
 
-
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
@@ -244,7 +278,10 @@ When('I choose a metric file with no data', async () => {
 
 When('I upload a {string} file of {word}', async (document, filesize) => {
   const { UploadPage } = setUploadPagesForDocument(document)
-  filePath = join(__dirname, '../../TestFiles/test_' + filesize + '_decimal.pdf')
+  filePath = join(
+    __dirname,
+    '../../TestFiles/test_' + filesize + '_decimal.pdf'
+  )
   filename = await uploadFileForDocument(UploadPage, filePath)
 })
 
@@ -252,7 +289,7 @@ Then('The original document should be deleted', async function () {
   return 'pending'
 })
 
-async function uploadDocument (document) {
+async function uploadDocument(document) {
   const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
   currentUploadPage = UploadPage // Set the active upload page
   currentCheckPage = CheckPage // Set the active Check page
@@ -273,7 +310,10 @@ When('I add another {string} file', async (document) => {
   await listPage.continueButton.click()
 
   const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
-  await uploadFileForDocument(UploadPage, getFilePathForDocument(document, 'pdf'))
+  await uploadFileForDocument(
+    UploadPage,
+    getFilePathForDocument(document, 'pdf')
+  )
   await expect(browser).toHaveTitle(CheckPage.titleText, { containing: true })
   await CheckPage.radioYes.click()
   await CheckPage.continueButton.click()
@@ -283,6 +323,8 @@ When('I add another {string} file', async (document) => {
   await listPage.continueButton.click()
 })
 
-async function getcurrentUploadPagesOrDefault (defaultPage = 'legal-agreement-cc-upload') {
+async function getcurrentUploadPagesOrDefault(
+  defaultPage = 'legal-agreement-cc-upload'
+) {
   return currentUploadPage || pages[defaultPage] // Return the current page if set, otherwise use a default
 }

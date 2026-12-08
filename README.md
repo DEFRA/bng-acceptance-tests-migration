@@ -8,8 +8,8 @@ Browser tests for the Biodiversity Net Gain (BNG) service, written with Webdrive
 
 The service is in [bng-service-migration](https://github.com/DEFRA/bng-service-migration). Follow these two guides in that repository first:
 
-* [Run the service locally](https://github.com/DEFRA/bng-service-migration/blob/master/docs/run-locally.md): installs the tools, including Chrome, and sets up the service. Do the "Add the test values to the webapp settings" step too, because the tests need those values.
-* [Service Bus emulator](https://github.com/DEFRA/bng-service-migration/blob/master/docs/service-bus-emulator.md): the tests submit applications, which fails without it.
+- [Run the service locally](https://github.com/DEFRA/bng-service-migration/blob/master/docs/run-locally.md): installs the tools, including Chrome, and sets up the service. Do the "Add the test values to the webapp settings" step too, because the tests need those values.
+- [Service Bus emulator](https://github.com/DEFRA/bng-service-migration/blob/master/docs/service-bus-emulator.md): the tests submit applications, which fails without it.
 
 You only need to do this once.
 

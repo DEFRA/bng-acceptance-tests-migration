@@ -1,7 +1,7 @@
 const pages = require('../page_objects/page_objects')
 const { join, basename } = require('node:path')
 
-function setUploadPagesForDocument (document) {
+function setUploadPagesForDocument(document) {
   switch (document) {
     case 'written-authorisation': {
       return {
@@ -58,20 +58,20 @@ function setUploadPagesForDocument (document) {
       }
     }
     //* ***DEVELOPER JOURNEY UPLOADS*****
-    case 'developer-metric':{
+    case 'developer-metric': {
       return {
         UploadPage: pages['developer-metric-upload'],
         CheckPage: pages['check-developer-metric-file']
       }
     }
-    case 'planning-decision-notice':{
+    case 'planning-decision-notice': {
       return {
         UploadPage: pages['upload-planning-decision-notice'],
         CheckPage: pages['check-planning-decision-notice-file']
       }
     }
     //* ***CREDIT Purchase UPLOADS*****
-    case 'credits-purchase-metric':{
+    case 'credits-purchase-metric': {
       return {
         UploadPage: pages['credits-purchase-metric-upload'],
         CheckPage: pages['credits-purchase-check-metric-file']
@@ -101,23 +101,26 @@ function setUploadPagesForDocument (document) {
       return {
         UploadPage: pages['combined-case-metric-upload'],
         CheckPage: pages['combined-case-metric-check']
-      } }
-    case "combined-case-legal-agreement": {
-      return{
+      }
+    }
+    case 'combined-case-legal-agreement': {
+      return {
         UploadPage: pages['combined-case-legal-agreement-cc-upload'],
         CheckPage: pages['combined-case-legal-agreement-check']
-      }}
+      }
+    }
     case 'combined-case-local-land-charge': {
       return {
         UploadPage: pages['combined-case-local-land-charge-upload'],
         CheckPage: pages['combined-case-metric-check']
-      } }
-      case 'combined-case-planning-decision-notice':{
-        return {
-          UploadPage: pages['combined-case-upload-planning-decision-notice'],
-          CheckPage: pages['combined-case-check-planning-decision-notice-file']
-        }
       }
+    }
+    case 'combined-case-planning-decision-notice': {
+      return {
+        UploadPage: pages['combined-case-upload-planning-decision-notice'],
+        CheckPage: pages['combined-case-check-planning-decision-notice-file']
+      }
+    }
     // Combined case - allocation
     case 'combined-case-developer-metric': {
       return {
@@ -125,15 +128,16 @@ function setUploadPagesForDocument (document) {
         CheckPage: pages['combined-case-developer-metric-check']
       }
     }
-    case 'combined-case-check-and-submit': { return {} }
+    case 'combined-case-check-and-submit': {
+      return {}
+    }
     default: {
       throw new Error(`Document section ${document} doesn't exist`)
     }
   }
 }
 
-async function uploadFileForDocument (UploadPage, filePath) {
-
+async function uploadFileForDocument(UploadPage, filePath) {
   const group = filePath.split('\\')
   const filename = basename(group[group.length - 1])
 
@@ -148,7 +152,7 @@ async function uploadFileForDocument (UploadPage, filePath) {
   return filename
 }
 
-function getFilePathForDocument (document, filetype = 'docx') {
+function getFilePathForDocument(document, filetype = 'docx') {
   switch (document) {
     case 'geospatial':
       return join(__dirname, '../../TestFiles/test_geospatial.zip')
@@ -162,9 +166,15 @@ function getFilePathForDocument (document, filetype = 'docx') {
     case 'developer-metric':
       return join(__dirname, '../../TestFiles/test_developer_metric.xlsm')
     case 'combined-case-metric':
-      return join(__dirname, '../../TestFiles/test_combined_case_registration_metric.xlsm')
+      return join(
+        __dirname,
+        '../../TestFiles/test_combined_case_registration_metric.xlsm'
+      )
     case 'combined-case-developer-metric':
-      return join(__dirname, '../../TestFiles/test_combined_case_developer_metric.xlsx')
+      return join(
+        __dirname,
+        '../../TestFiles/test_combined_case_developer_metric.xlsx'
+      )
     default:
       return join(__dirname, `../../TestFiles/test_12kb.${filetype}`)
   }

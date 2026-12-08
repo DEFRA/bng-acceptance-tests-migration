@@ -1,11 +1,11 @@
 const LandOwnershipUploadPage = require('../../land_ownership/land-ownership-upload.page')
 
 class CombinedCaseLandOwnershipUploadPage extends LandOwnershipUploadPage {
-  get path () {
+  get path() {
     return 'combined-case/upload-ownership-proof'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

@@ -1,11 +1,11 @@
 const Page = require('../page')
 
 class ManagementPlanCheck extends Page {
-  get titleText () {
+  get titleText() {
     return 'Check the habitat management and monitoring plan file'
   }
 
-  open () {
+  open() {
     return super.open('land/check-management-plan-file')
   }
 }

@@ -1,11 +1,11 @@
 const ApplicantDetailsIsAgentPage = require('../../applicant_info/applicant-details-is-agent.page')
 
 class CombinedCaseApplicantDetailsIsAgentPage extends ApplicantDetailsIsAgentPage {
-  get path () {
+  get path() {
     return 'combined-case/applicant-details-is-agent'
   }
 
-  open () {
+  open() {
     return super.open(this.path)
   }
 }

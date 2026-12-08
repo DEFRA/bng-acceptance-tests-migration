@@ -138,7 +138,8 @@ module.exports = {
   // hmmp
   'management-plan-upload': new ManagementPlanUploadPage(),
   'management-plan-check': new ManagementPlanCheckPage(),
-  'check-management-monitoring-details': new ManagementMonitoringCheckDetailsPage(),
+  'check-management-monitoring-details':
+    new ManagementMonitoringCheckDetailsPage(),
   // legal agreement
   'legal-agreement-upload': new LegalAgreementUploadPage(),
   'legal-agreement-cc-upload': new LegalAgreementCCUploadPage(),
@@ -185,38 +186,62 @@ module.exports = {
   'add-credits': new AddStatutoryBiodiversityCreditsPage(),
   // "estimate-cost-of-credits": new EstimatedCostStatutoryBiodiversityCreditsPage(),
   'credits-purchase-metric-upload': new CreditsMetricUploadPage(),
-  'credits-purchase-check-metric-file': new CheckCreditsPurchaseMetricFilePage(),
-  'credits-development-project-information': new CreditsDevelopmentInformationPage(),
+  'credits-purchase-check-metric-file':
+    new CheckCreditsPurchaseMetricFilePage(),
+  'credits-development-project-information':
+    new CreditsDevelopmentInformationPage(),
   'credits-purchase-tasklist': new CreditsPurchaseTaskListPage(),
   'credits-purchase-check-and-submit': new CreditsPurchaseCheckAndSubmitPage(),
-  'credits-purchase-application-submitted': new CreditsPurchaseApplicationSubmittedPage(),
-  'check-statutory-biodiversity-credits': new CreditsPurchaseApplicationListPage(),
+  'credits-purchase-application-submitted':
+    new CreditsPurchaseApplicationSubmittedPage(),
+  'check-statutory-biodiversity-credits':
+    new CreditsPurchaseApplicationListPage(),
   // Combined Case Journey
   'combined-case-projects': new CombinedCaseApplicationListPage(),
   'combined-case/tasklist': new CombinedCaseTaskListPage(),
-  'combined-case-check-applicant-info': new CombinedCaseCheckApplicantInfoPage(),
-  'combined-case-written-authorisation-upload': new CombinedCaseUploadWrittenAuthorisationPage(),
-  'combined-case-check-written-authorisation-file': new CombinedCaseCheckWrittenAuthorisationPage(),
-  'combined-case-land-ownership-upload': new CombinedCaseLandOwnershipUploadPage(),
-  'combined-case-land-ownership-check': new CombinedCaseLandOwnershipCheckPage(),
-  'combined-case-land-boundary-upload': new CombinedCaseLandBoundaryUploadImageFilePage(),
-  'combined-case-land-boundary-check': new CombinedCaseLandBoundaryCheckImageFile(),
+  'combined-case-check-applicant-info':
+    new CombinedCaseCheckApplicantInfoPage(),
+  'combined-case-written-authorisation-upload':
+    new CombinedCaseUploadWrittenAuthorisationPage(),
+  'combined-case-check-written-authorisation-file':
+    new CombinedCaseCheckWrittenAuthorisationPage(),
+  'combined-case-land-ownership-upload':
+    new CombinedCaseLandOwnershipUploadPage(),
+  'combined-case-land-ownership-check':
+    new CombinedCaseLandOwnershipCheckPage(),
+  'combined-case-land-boundary-upload':
+    new CombinedCaseLandBoundaryUploadImageFilePage(),
+  'combined-case-land-boundary-check':
+    new CombinedCaseLandBoundaryCheckImageFile(),
   'combined-case-metric-upload': new CombinedCaseMetricUpload(),
   'combined-case-metric-check': new CombinedCaseMetricCheckPage(),
-  'combined-case-check-habitat-baseline': new CombinedCaseMetricDisplayBaselinePage(),
-  'combined-case-check-habitat-created': new CombinedCaseMetricDisplayHabitatCreationPage(),
-  'combined-case-check-metric-details': new CombinedCaseMetricCheckDetailsPage(),
-  'combined-case-legal-agreement-type': new CombinedCaseLegalAgreementTypePage(),
-  'combined-case-legal-agreement-cc-upload': new CombinedCaseLegalAgreementCCUploadPage(),
-  'combined-case-legal-agreement-check': new CombinedCaseLegalAgreementCheckFileCCPage(),
-  'combined-case-local-land-charge-upload': new CombinedCaseLocalLandChargeUploadPage(),
-  'combined-case-local-land-charge-check': new CombinedCaseLocalLandChargeCheckPage(),
-  'combined-case-development-project-details': new CombinedCaseDeveloperJourneyDevelopmentInformationPage(),
-  'combined-case-developer-metric-upload': new CombinedCaseDeveloperMetricUploadPage(),
-  'combined-case-developer-metric-check': new CombinedCaseDeveloperCheckMetricUploadPage(),
-  'combined-case-project-details': new CombinedCaseDeveloperJourneyDevelopmentInformationPage(),
+  'combined-case-check-habitat-baseline':
+    new CombinedCaseMetricDisplayBaselinePage(),
+  'combined-case-check-habitat-created':
+    new CombinedCaseMetricDisplayHabitatCreationPage(),
+  'combined-case-check-metric-details':
+    new CombinedCaseMetricCheckDetailsPage(),
+  'combined-case-legal-agreement-type':
+    new CombinedCaseLegalAgreementTypePage(),
+  'combined-case-legal-agreement-cc-upload':
+    new CombinedCaseLegalAgreementCCUploadPage(),
+  'combined-case-legal-agreement-check':
+    new CombinedCaseLegalAgreementCheckFileCCPage(),
+  'combined-case-local-land-charge-upload':
+    new CombinedCaseLocalLandChargeUploadPage(),
+  'combined-case-local-land-charge-check':
+    new CombinedCaseLocalLandChargeCheckPage(),
+  'combined-case-development-project-details':
+    new CombinedCaseDeveloperJourneyDevelopmentInformationPage(),
+  'combined-case-developer-metric-upload':
+    new CombinedCaseDeveloperMetricUploadPage(),
+  'combined-case-developer-metric-check':
+    new CombinedCaseDeveloperCheckMetricUploadPage(),
+  'combined-case-project-details':
+    new CombinedCaseDeveloperJourneyDevelopmentInformationPage(),
   'combined-case-check-and-submit': new CombinedCaseCheckAndSubmitPage(),
-  'combined-case-upload-planning-decision-notice': new CombinedCaseUploadPlanningDecisionNoticePage(),
-  'combined-case-check-planning-decision-notice-file': new CombinedCaseCheckPlanningDecisionNoticePage(),
-
+  'combined-case-upload-planning-decision-notice':
+    new CombinedCaseUploadPlanningDecisionNoticePage(),
+  'combined-case-check-planning-decision-notice-file':
+    new CombinedCaseCheckPlanningDecisionNoticePage()
 }
