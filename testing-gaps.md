@@ -9,6 +9,7 @@ BNG code is linked at `bng-service-migration` `37a58e10`; acceptance test code a
 The removed legal agreement and monitoring start date pages had journey tests for bad dates. The pages are gone, but the check they tested, `validateDate` in [`webapp/src/utils/helpers.js`](https://github.com/DEFRA/bng-service-migration/blob/37a58e10622779976363b6fa46ec0ea87b463c3e/packages/webapp/src/utils/helpers.js#L34), is still used by `land/enhancement-works-start-date`, `land/habitat-enhancements-end-date` and `credits-purchase/date-of-birth`.
 
 Unit tests (`utils/__tests__/test-helpers.spec.js` and the three pages' route tests) already cover empty fields, letters instead of numbers and a month of 23. Not covered:
+
 - dates that don't exist: 31/11/2022, 29/02/2022, 30/02/2022 (were BNGP-188 9 "I cannot add an invalid start date");
 - 1-digit day or month, e.g. 15/1/2022 (were BNGP-2172; the fix is the `padStart` in [`parsePayload`](https://github.com/DEFRA/bng-service-migration/blob/37a58e10622779976363b6fa46ec0ea87b463c3e/packages/webapp/src/utils/helpers.js#L12-L21)).
 
@@ -31,6 +32,7 @@ The old test BNGP-188 3 "I should be able to add multiple legal parties" started
 Only one test checks what the registration check-and-submit page shows: BNGP-190 1 in [`check-and-submit.feature`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c7983b71e884c14ec01656de3062f12d31a8fa05/src/features/check-and-submit.feature#L60-L88) (skipped at `c7983b7`). The journey itself is covered by BNGP-198 1, which walks the same steps and submits; BNGP-190 1 adds the check that the page shows what was entered. The developer, credits and combined case check pages are only passed through, never checked.
 
 Even updated to the current page, BNGP-190 1 checks no rows in the applicant information section ([`applicant-information.html`](https://github.com/DEFRA/bng-service-migration/blob/37a58e10622779976363b6fa46ec0ea87b463c3e/packages/webapp/src/views/common/applicant-information.html)). Its old applicant checks were commented out. The test journey answers as an agent acting for an individual client ([`applicant-info.steps.js`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c7983b71e884c14ec01656de3062f12d31a8fa05/src/features/step_definitions/applicant-info.steps.js#L55-L94)), so the page shows about 8 applicant rows, none checked:
+
 - acting on behalf of a client;
 - Defra account details are up to date;
 - client is an individual or organisation;
@@ -40,6 +42,7 @@ Even updated to the current page, BNGP-190 1 checks no rows in the applicant inf
 The other sections are checked: land ownership file; land boundary file, grid reference and hectares; metric file and both declarations; the legal agreement rows shown for a conservation covenant; local land charge file. Only values are checked, not row labels. The planning obligation rows (e.g. local planning authority) are never checked; see "Planning obligation (section 106) route" above.
 
 **Being closed (2026-12-04)** by the revived BNGP-190 1 and a new BNGP-190 2. BNGP-190 1 now checks:
+
 - the 8 applicant rows above;
 - each row's label as well as its value. Some labels depend on the answers, e.g. "Conservation covenant file uploaded" and "Other landowners or leaseholders on conservation covenant";
 - that rows this journey shouldn't show are not shown: the applicant's own "Applying as individual or organisation" and "Address" (only when not acting for a client), "Local planning authority" (planning obligation only) and "Habitat management and monitoring plan uploaded" (only when the plan isn't in the legal agreement). These are found by label, not test ID, so a wrong or renamed test ID can't make them pass;
@@ -51,15 +54,16 @@ Still not covered by any journey test, and not for BNGP-190 1 because they need 
 
 ## Race in the "add another file" step (found 2026-12-04)
 
-The step [`I add another {string} file`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/2101f69ed7025681a12a70d31331b2cf26fc4634/src/features/step_definitions/upload-documents.steps.js#L304-L323) ends by clicking Continue on the file list page and doesn't wait for the page that comes next. The next step then opens another page straight away, so the browser's request for it can reach BNG before the form has been saved. Only BNGP-190 2 in [`check-and-submit.feature`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/2101f69ed7025681a12a70d31331b2cf26fc4634/src/features/check-and-submit.feature#L107-L110) uses this step, twice in a row and then "I navigate to the "check-and-submit" page", so the race can happen at both points.
+The step [`I add another {string} file`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c2b9de64045db711b12becaaa3e749981e56624c/src/features/step_definitions/upload-documents.steps.js#L304-L323) ends by clicking Continue on the file list page and doesn't wait for the page that comes next. The next step then opens another page straight away, so the browser's request for it can reach BNG before the form has been saved. Only BNGP-190 2 in [`check-and-submit.feature`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c2b9de64045db711b12becaaa3e749981e56624c/src/features/check-and-submit.feature#L107-L110) uses this step, twice in a row and then "I navigate to the "check-and-submit" page", so the race can happen at both points.
 
-Seen in BNG's request log while comparing branches 6 and 10: on some runs `GET /land/check-and-submit` arrives before the legal agreement list is saved, and BNG redirects it to the task list because the section isn't complete. The test still passed every time, but which page the browser ends up on depends on timing, so it can fail or check the wrong page.
+Seen in BNG's request log while comparing test runs before and after the lint fixes (PR #23): on some runs `GET /land/check-and-submit` arrives before the legal agreement list is saved, and BNG redirects it to the task list because the section isn't complete. The test still passed every time, but which page the browser ends up on depends on timing, so it can fail or check the wrong page.
 
 **Plan:** end the step by waiting for the page it lands on (`toHaveTitle`), as the other steps do since the local-service fixes, before the next step navigates.
 
 ## Applicant information variants (found 2026-12-04)
 
 Every registration journey test answers applicant information the same way: an agent, acting for an individual client, with a UK address ([`applicant-info.steps.js`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c7983b71e884c14ec01656de3062f12d31a8fa05/src/features/step_definitions/applicant-info.steps.js#L55-L94)). No journey test:
+
 - applies as the landowner, not an agent: the "Applying as individual or organisation" and "Address" rows ([`applicant-information.html`](https://github.com/DEFRA/bng-service-migration/blob/37a58e10622779976363b6fa46ec0ea87b463c3e/packages/webapp/src/views/common/applicant-information.html)) are never shown;
 - acts for an organisation client: the organisation name page, and the client email and phone rows being hidden;
 - gives a non-UK address: the non-UK address page and how it's shown ([`applicant-information.js`](https://github.com/DEFRA/bng-service-migration/blob/37a58e10622779976363b6fa46ec0ea87b463c3e/packages/webapp/src/routes/land/helpers/applicant-information.js#L15-L32)).
@@ -94,6 +98,7 @@ Four acceptance tests are still skipped. What each would test, and what covers i
 ## Commented-out credits estimate test (found 2026-12-04, to look into)
 
 A second BNGP-2814 scenario in [`credits-journey.feature`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c7983b71e884c14ec01656de3062f12d31a8fa05/src/features/credits-journey.feature#L70-L83) is commented out, not tagged `@skip`, so it never runs and isn't in the skipped list above. It looks like an older version of the live outline just above it ([lines 55-68](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c7983b71e884c14ec01656de3062f12d31a8fa05/src/features/credits-journey.feature#L55-L68)), which adds one credit tier at a time and checks that tier's cost. What the commented one would add:
+
 - credits for several tiers in one go: its step `I add credits for my application` (with a table) was never written;
 - the total estimated cost: the step [`I should see the total estimated cost of`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c7983b71e884c14ec01656de3062f12d31a8fa05/src/features/step_definitions/credits-journey.steps.js#L120) exists, but no test uses it.
 
