@@ -1,44 +1,81 @@
-# biodiversity-net-gain-service-acceptance-tests
+# bng-acceptance-tests-migration
 
-A repository for storing acceptance tests (For testing the front end of the Biodiversity Net Gain Register Project)
+Browser tests for the Biodiversity Net Gain (BNG) service, written with WebdriverIO and Cucumber. They drive Chrome through the service's journeys.
 
-# **Prerequisites**
+## Run the tests against the service on your machine
 
-You must use Node.js version 14.x or above. Visit Node.js and choose the version for your system.
+### 1. Set up the service
 
-Install Node Version Manager.
+The service is in [bng-service-migration](https://github.com/DEFRA/bng-service-migration). Follow these two guides in that repository first:
 
-# **Installation**
+* [Run the service locally](https://github.com/DEFRA/bng-service-migration/blob/master/docs/run-locally.md): installs the tools, including Chrome, and sets up the service. Do the "Add the test values to the webapp settings" step too, because the tests need those values.
+* [Service Bus emulator](https://github.com/DEFRA/bng-service-migration/blob/master/docs/service-bus-emulator.md): the tests submit applications, which fails without it.
 
-First clone the repository and then drop into your new local repo
+You only need to do this once.
 
-git clone <https://github.com/DEFRA/biodiversity-net-gain-service-acceptance-tests.git> && cd biodiversity-net-gain-service-acceptance-tests
+### 2. Start the service
 
-Next install the dependencies
+These steps assume this repository and `bng-service-migration` are cloned next to each other, in the same folder. Run every command block from the root of this repository.
 
-'npm i'
+Start Redis, PostGIS, Azurite and the Service Bus emulator:
 
-# **Execution\***
+```sh
+cd bng-service-migration
+npm run docker:start-infrastructure
+npm run docker:start-service-bus-emulator
+```
 
-'npm run regression' to run all tests
+If you have pulled new database migrations, run them:
 
-## CI/CD Pipeline optimised tests
+```sh
+cd bng-service-migration/packages/database-version-control
+npm run local:cli-up
+```
 
-npm run test:ci '@e2e'
+In a new terminal, start the functions:
 
-### Feature tagging
+```sh
+cd bng-service-migration/packages/azure-functions
+func start
+```
 
-Use tags to run a specific set of tests e.g. 'npm run e2e' to run all tests tagged @e2e
+In another new terminal, start the webapp:
 
-The current tags in use are:
+```sh
+cd bng-service-migration/packages/webapp
+npm run local:start
+```
 
-@e2e - UI tests for end to end scenarios which will include submission of the payload to the operator. These will be used in the dev and test environments.
+Check that <http://localhost:3000/signin> signs you in as "John Smith".
 
-@smoke - UI tests for end to end scenarios. these wil not include submission of the payload to the operator. These will be used in the dev and test environments.
+### 3. Run the tests
 
-@regression - UI tests used for a full regression. These will be used in test and staging environment.
+From the root of this repository, using the same Node.js version as the service:
 
-@new - for local running of specific tests.
+```sh
+npm ci
+npm test
+```
 
-@Bug - Tagging a test where we know there is a bug in the application
-@skip - skips running any scenario, feature, or step tagged with this
+`npm test` runs every feature file in `src/features`, except scenarios tagged `@skip()`. The tests run in headless Chrome against `http://localhost:3000` and sign in with the service's mock sign-in, so they need no credentials.
+
+To run one feature file:
+
+```sh
+npm test -- --spec src/features/check-and-submit.feature
+```
+
+The tests run 3 browsers at the same time. If your machine is short of memory, run fewer:
+
+```sh
+npm test -- --maxInstances=2
+```
+
+### 4. Stop the service
+
+Stop the functions and the webapp with Ctrl+C in their terminals. Then stop the containers:
+
+```sh
+cd ../bng-service-migration
+npm run docker:stop
+```

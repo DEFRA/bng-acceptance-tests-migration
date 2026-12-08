@@ -5,7 +5,6 @@ const pages = require('../page_objects/page_objects')
 
 let filename = ''
 let filePath = ''
-let remoteFilePath = ''
 
 When('I choose to upload a {string} metric file', async (version) => {
   
@@ -26,30 +25,30 @@ When('I choose to upload a {string} metric file', async (version) => {
     }
   }
 
-  remoteFilePath = await browser.uploadFile(filePath)
-  browser.url(uploadPage.path)
-
   // get the filename for assertions
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
+  // wait for the journey to reach the upload page
+  await expect(browser).toHaveTitle(uploadPage.titleText, { containing: true })
+
   // set the remote path value to the upload element and continue
-  await uploadPage.govFileUpload.setValue(remoteFilePath)
+  await uploadPage.govFileUpload.setFiles(filePath)
   await uploadPage.uploadButton.click()
 })
 
-Then('The total for {string} should be {string}', async (HabitatType, total) => {
-  switch (HabitatType) {
+Then('The total for {string} on the {string} page should be {string}', async (habitatType, page, total) => {
+  switch (habitatType) {
     case 'Habitat type and condition': {
-      await expect(pages['check-habitat-baseline'].habitatTotal).toHaveText(total)
+      await expect(pages[page].habitatTotal).toHaveText(total)
       break
     }
     case 'Hedgerow type and condition': {
-      await expect(pages['check-habitat-baseline'].hedgeTotal).toHaveText(total)
+      await expect(pages[page].hedgeTotal).toHaveText(total)
       break
     }
     case 'River type and condition': {
-      await expect(pages['check-habitat-baseline'].riverTotal).toHaveText(total)
+      await expect(pages[page].riverTotal).toHaveText(total)
       break
     }
   }

@@ -1,4 +1,3 @@
-@regression
 Feature: Developer Journey Tests
 
     As a developer
@@ -23,7 +22,7 @@ Feature: Developer Journey Tests
         And I should see the "planning decision notice" section status as "Not started"
         And I should see the "check-and-submit" section status as "Cannot start yet"
 
-    @e2e
+    # @e2e: a full journey test. All tests are to be recategorised once they are in CDP.
     Scenario: https://eaflood.atlassian.net/browse/BNGP-2964 1 - The Allocation Biodiversity Gain Site Reference is displayed
         # Applicant Info
         # Add details about the applicant
@@ -70,7 +69,6 @@ Feature: Developer Journey Tests
             | internally-removed | This reference is for a gain site which is no longer registered.                            |
             | inactive           | This reference is for a gain site which has been withdrawn from registration.               |
             | doesNotExist       | The gain site reference was not recognised - enter a reference for an approved gain site.   |
-    @skip()
     Scenario Outline: https://eaflood.atlassian.net/browse/BNGP-5505 I should be able to upload and download a .<filetype> filetype for <document> files
         When I choose to add "<document>" details
         Then I should be able to upload a "<document>" file with a filetype of "<filetype>"

@@ -1,4 +1,3 @@
-@regression
 Feature: Credit Purchase Journey Tests
 
     As a developer
@@ -12,7 +11,7 @@ Feature: Credit Purchase Journey Tests
         And I choose to buy new statutory biodiversity credits
         And I am on the "credits-purchase-tasklist" page
 
-    @e2e
+    # @e2e: a full journey test. All tests are to be recategorised once they are in CDP.
     Scenario: Complete all credit application details
         # Statutory biodiversity metric
         And I choose to add "Statutory biodiversity metric" details

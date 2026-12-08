@@ -3,7 +3,8 @@
 // import cucumberJson from "wdio-cucumberjs-json-reporter";
 const path = require('path')
 const fs = require('fs')
-const downloadDir = path.resolve(process.cwd(), './src/TestFiles/downloads')
+// Each worker gets its own folder under this one (see beforeSession)
+const downloadRoot = path.resolve(process.cwd(), './src/TestFiles/downloads')
 
 exports.config = {
   // Browserstack Config
@@ -82,7 +83,6 @@ exports.config = {
           '--disable-background-timer-throttling'
         ],
         prefs: {
-          'download.default_directory': downloadDir,
           'download.prompt_for_download': false,
           'download.directory_upgrade': true,
           'safebrowsing.enabled': true
@@ -211,8 +211,6 @@ exports.config = {
     source: true,
     // <boolean> fail if there are any undefined or pending steps
     strict: false,
-    // <string> (expression) only execute the features or scenarios with tags matching the expression
-    tags: '@new',
     // <number> timeout for step definitions
     timeout: 60000,
     // <boolean> Enable this config to treat undefined definitions as warnings.
@@ -232,10 +230,10 @@ exports.config = {
    * @param {Object} config wdio configuration object
    * @param {Array.<Object>} capabilities list of capabilities details
    */
-  // onPrepare: function (config, capabilities) {
-  //   // Remove the `.tmp/` folder that holds the json and report files
-  //   // removeSync('.tmp/');
-  // },
+  onPrepare: () => {
+    // Delete download folders left by earlier runs
+    fs.rmSync(downloadRoot, { recursive: true, force: true })
+  },
   /**
    * Gets executed before a worker process is spawned and can be used to initialise specific service
    * for that worker as well as modify runtime environments in an async fashion.
@@ -264,8 +262,14 @@ exports.config = {
    * @param {Array.<String>} specs List of spec file paths that are to be run
    * @param {String} cid worker id (e.g. 0-0)
    */
-  //  beforeSession: function (config, capabilities, specs, cid) {
-  // },
+  beforeSession: (config, capabilities, specs, cid) => {
+    // Give each worker its own download folder, so workers running at the
+    // same time don't empty each other's folder in beforeScenario
+    const downloadDir = path.join(downloadRoot, cid)
+    fs.mkdirSync(downloadDir, { recursive: true })
+    capabilities['goog:chromeOptions'].prefs['download.default_directory'] = downloadDir
+    process.env.DOWNLOAD_DIR = downloadDir
+  },
   /**
    * Gets executed before test execution begins. At this point you can access to all global
    * variables like `browser`. It is the perfect place to define custom commands.
@@ -288,9 +292,17 @@ exports.config = {
 
     // Navigate to the login page URL
     await browser.url(startPageUrl)
-    await $('h1').waitForExist()
-    // assert against the page title
-    await expect(await browser.getTitle()).toContain(loginPage.titleText)
+
+    // Without credentials, the service is using its Defra ID mock, which signs
+    // in straight away and shows the service's start page
+    if (!username || !password) {
+      const ManageBngPage = require('../features/page_objects/manage-biodiversity-gains.page')
+      const manageBiodiversityGainsPage = new ManageBngPage()
+      await expect(browser).toHaveTitle(manageBiodiversityGainsPage.titleText, { containing: true })
+      return
+    }
+
+    await expect(browser).toHaveTitle(loginPage.titleText, { containing: true })
 
     // Log in the user before the feature
     await loginPage.login(username, password)
@@ -321,15 +333,11 @@ exports.config = {
    * @param {Object}                 context  Cucumber World object
    */
   beforeScenario: async () => {
-    // Check if the download directory exists
-    if (fs.existsSync(downloadDir)) {
-      // Read all files in the directory
-      fs.readdirSync(downloadDir).forEach((file) => {
-        const filePath = path.join(downloadDir, file)
-        // Delete each file individually
-        fs.unlinkSync(filePath)
-      })
-    }
+    // Empty this worker's download folder
+    const downloadDir = process.env.DOWNLOAD_DIR
+    fs.readdirSync(downloadDir).forEach((file) => {
+      fs.unlinkSync(path.join(downloadDir, file))
+    })
   },
   /**
    *
@@ -376,10 +384,12 @@ exports.config = {
    * @param {String}                   uri      path to feature file
    * @param {GherkinDocument.IFeature} feature  Cucumber feature object
    */
-  afterFeature: function (uri, feature) {
-    // reload browser session for long runs
-    browser.reloadSession()
-  }
+  // This used to call browser.reloadSession() to start each feature with a new browser. It isn't
+  // needed: each feature file already runs in its own worker with its own browser. It also caused
+  // problems: it wasn't awaited, so it raced with the worker closing the browser, failed the
+  // feature and left a Chrome running.
+  // afterFeature: function (uri, feature) {
+  // },
 
   /**
    * Runs after a WebdriverIO command gets executed
