@@ -49,6 +49,14 @@ BNGP-190 2 uploads a second land ownership file and a second legal agreement fil
 
 Still not covered by any journey test, and not for BNGP-190 1 because they need different journeys: the next two sections, and the planning obligation rows above.
 
+## Race in the "add another file" step (found 2026-12-04)
+
+The step [`I add another {string} file`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/2101f69ed7025681a12a70d31331b2cf26fc4634/src/features/step_definitions/upload-documents.steps.js#L304-L323) ends by clicking Continue on the file list page and doesn't wait for the page that comes next. The next step then opens another page straight away, so the browser's request for it can reach BNG before the form has been saved. Only BNGP-190 2 in [`check-and-submit.feature`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/2101f69ed7025681a12a70d31331b2cf26fc4634/src/features/check-and-submit.feature#L107-L110) uses this step, twice in a row and then "I navigate to the "check-and-submit" page", so the race can happen at both points.
+
+Seen in BNG's request log while comparing branches 6 and 10: on some runs `GET /land/check-and-submit` arrives before the legal agreement list is saved, and BNG redirects it to the task list because the section isn't complete. The test still passed every time, but which page the browser ends up on depends on timing, so it can fail or check the wrong page.
+
+**Plan:** end the step by waiting for the page it lands on (`toHaveTitle`), as the other steps do since the local-service fixes, before the next step navigates.
+
 ## Applicant information variants (found 2026-12-04)
 
 Every registration journey test answers applicant information the same way: an agent, acting for an individual client, with a UK address ([`applicant-info.steps.js`](https://github.com/DEFRA/bng-acceptance-tests-migration/blob/c7983b71e884c14ec01656de3062f12d31a8fa05/src/features/step_definitions/applicant-info.steps.js#L55-L94)). No journey test:
