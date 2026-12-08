@@ -37,6 +37,7 @@ class LoginPage extends Page {
     await this.UserID.setValue(username)
     await this.Password.setValue(password)
 
+    // eslint-disable-next-line wdio/no-pause -- Government Gateway login only runs with real login details, so it can't be tested locally; review when the tests move to CDP
     await browser.pause(5000)
     await this.SignInBtn.click()
   }
@@ -44,6 +45,7 @@ class LoginPage extends Page {
   async isLoggedIn() {
     /* set a wait for the gove gateway creds to redirect back to the service
     todo: this is very flaky and not sure its the best way to achieve this */
+    // eslint-disable-next-line wdio/no-pause -- Government Gateway login only runs with real login details, so it can't be tested locally; review when the tests move to CDP
     await browser.pause(5000)
 
     // check that we are logged in and not still on the sign in page
