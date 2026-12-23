@@ -1,35 +1,11 @@
-const { Given, When, Then } = require('@wdio/cucumber-framework')
-const { join } = require('node:path')
+/*
+ * CDP Migration
+ * Changes: moved the metric version upload step to upload-documents.steps.js
+ */
+
+const { Given, Then } = require('@wdio/cucumber-framework')
 // Import all page objects
 const pages = require('../page_objects/page_objects')
-
-let filePath = ''
-
-When('I choose to upload a {string} metric file', async (version) => {
-  const uploadPage = pages['metric-upload']
-
-  switch (version) {
-    case '3.0': {
-      filePath = join(__dirname, '../../TestFiles/test_metric_3.0.xlsm')
-      break
-    }
-    case '4.0': {
-      filePath = join(__dirname, '../../TestFiles/test_metric_4.0.xlsm')
-      break
-    }
-    case 'Draft 4.1': {
-      filePath = join(__dirname, '../../TestFiles/test_metric_draft_4.1.xlsm')
-      break
-    }
-  }
-
-  // wait for the journey to reach the upload page
-  await expect(browser).toHaveTitle(uploadPage.titleText, { containing: true })
-
-  // set the remote path value to the upload element and continue
-  await uploadPage.govFileUpload.setFiles(filePath)
-  await uploadPage.uploadButton.click()
-})
 
 Then(
   'The total for {string} on the {string} page should be {string}',

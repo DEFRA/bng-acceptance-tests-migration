@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: strict equality
+ */
+
 const { Given, When } = require('@wdio/cucumber-framework')
 // Developer journey
 const DeveloperMetricUploadPage = require('../page_objects/developer/biodiversity-gain-site-number.page')
@@ -13,7 +18,9 @@ Given(
   'I enter my off site gain reference number as {string}',
   async (bngRefNumber) => {
     // set the bngRefNumber to use the mock variable if the environment the tests are running on is pre prod  // https://eaflood.atlassian.net/browse/BNGP-5407
-    if (baseUrl == 'https://pre2-manage-biodiversity-gains.azure.defra.cloud') {
+    if (
+      baseUrl === 'https://pre2-manage-biodiversity-gains.azure.defra.cloud'
+    ) {
       bngRefNumber = 'gFSTO7ZSVI3oglCbbYAn4VMXDZmhMjY1'
     }
 

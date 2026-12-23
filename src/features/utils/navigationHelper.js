@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: title checks wait for the page to load
+ */
+
 const pages = require('../page_objects/page_objects')
 
 async function startNewRegistrationJourney() {
@@ -26,8 +31,9 @@ async function startNewCreditsPurchaseJourney() {
   // # And I am on the "biodiversity-gain-sites" page
   await pages['manage-biodiversity-gains'].manageCreditApplicationsLink.click()
 
-  expect(await browser.getTitle()).toContain(
-    pages['check-statutory-biodiversity-credits'].titleText
+  await expect(browser).toHaveTitle(
+    pages['check-statutory-biodiversity-credits'].titleText,
+    { containing: true }
   )
 
   // And I choose to start a new credit purchase application
@@ -35,8 +41,9 @@ async function startNewCreditsPurchaseJourney() {
     'check-statutory-biodiversity-credits'
   ].buyStatutoryCreditsLink.click()
 
-  expect(await browser.getTitle()).toContain(
-    pages['credits-purchase-tasklist'].titleText
+  await expect(browser).toHaveTitle(
+    pages['credits-purchase-tasklist'].titleText,
+    { containing: true }
   )
 }
 

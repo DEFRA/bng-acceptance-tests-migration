@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: strict equality; removed an unneeded await
+ */
+
 const { Given, When } = require('@wdio/cucumber-framework')
 
 const LegalAgreementCheckAddedAllFilesPage = require('../page_objects/legal_agreement/check-you-added-all-legal-files.page.js')
@@ -65,7 +70,7 @@ Given('I am informed I have to add all {string} files', async (legalType) => {
       break
     }
     default: {
-      throw new Error('Legaltype ' + legalType + " doesn't exist")
+      throw new Error(`Legaltype ${legalType} doesn't exist`)
     }
   }
 })
@@ -79,16 +84,14 @@ Given(
 
     switch (compliance) {
       case 'Local planning authority': {
-        await expect(pageTitleText).toContain(
+        expect(pageTitleText).toContain(
           needAddAllPlanningAuthoritiesPage.titleText
         )
         await needAddAllPlanningAuthoritiesPage.continueButton.click()
         break
       }
       default: {
-        throw new Error(
-          'Legal compliance section ' + compliance + " doesn't exist"
-        )
+        throw new Error(`Legal compliance section ${compliance} doesn't exist`)
       }
     }
   }
@@ -130,9 +133,9 @@ When(
 When(
   'I confirm other landowners or leaseholders are listed on the legal agreement as {string}',
   async (confirm) => {
-    if (confirm == 'true') {
+    if (confirm === 'true') {
       confirm = 'radioYes'
-    } else if (confirm == 'false') {
+    } else if (confirm === 'false') {
       confirm = 'radioNo'
     }
 

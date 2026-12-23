@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: await starting a new credits purchase
+ */
+
 const { Given, When } = require('@wdio/cucumber-framework')
 const { startNewCreditsPurchaseJourney } = require('../utils/navigationHelper')
 const ManageBngPage = require('../page_objects/manage-biodiversity-gains.page')
@@ -60,5 +65,5 @@ When(
 )
 
 Given('I choose to start a new credit purchase application', async () => {
-  startNewCreditsPurchaseJourney()
+  await startNewCreditsPurchaseJourney()
 })

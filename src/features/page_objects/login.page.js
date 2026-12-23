@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: const replaces var
+ */
+
 const Page = require('./page')
 
 class LoginPage extends Page {
@@ -49,8 +54,8 @@ class LoginPage extends Page {
     await browser.pause(5000)
 
     // check that we are logged in and not still on the sign in page
-    var pageUrl = browser.getUrl()
-    expect(await pageUrl).not.toContain(
+    const pageUrl = await browser.getUrl()
+    expect(pageUrl).not.toContain(
       'https://www.ete.access.service.gov.uk/login/signin/creds'
     )
     // expect(await pageUrl).not.toContain('https://dcidmtest.b2clogin.com');

@@ -90,7 +90,7 @@ To format your changes:
 npm run format
 ```
 
-The code is linted with [ESLint](https://eslint.org/), also set up as in the CDP journey test template. To check it:
+The code is linted with [ESLint](https://eslint.org/), set up as in the CDP journey test template, with extra rules that catch missing `await`s and other common mistakes. To check it:
 
 ```sh
 npm run lint
