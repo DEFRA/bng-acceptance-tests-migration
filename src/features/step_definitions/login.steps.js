@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: removed an unneeded async
+ */
+
 const { When, Then } = require('@wdio/cucumber-framework')
 const LoginPage = require('../page_objects/login.page')
 const username = process.env.BNG_FE_LOGIN_USER
@@ -23,6 +28,6 @@ Then('I am logged in to the service', async () => {
   await LoginPage.isLoggedIn()
 })
 
-Then('I should be able to continue with my previous journey', async () => {
+Then('I should be able to continue with my previous journey', () => {
   return 'pending'
 })

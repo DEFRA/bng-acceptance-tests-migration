@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "noEmit": true,
+    "module": "nodenext",
+    "target": "es2022",
+    "types": ["node", "@wdio/globals/types", "@wdio/cucumber-framework"]
+  },
+  "include": ["**/*.js", ".prettierrc.js", "lighthouse/.lighthouserc.js"],
+  "exclude": ["**/node_modules"]
+}

@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: call toBeClickable; await the geospatial click
+ */
+
 const Page = require('../page')
 
 class LandBoundaryChooseUploadOption extends Page {
@@ -30,12 +35,12 @@ class LandBoundaryChooseUploadOption extends Page {
   async chooseLandboundaryFileType(fileType) {
     switch (fileType) {
       case 'geospatial':
-        await expect(this.geospatialOption).toBeClickable
-        ;(await this.geospatialOption).click()
+        await expect(this.geospatialOption).toBeClickable()
+        await this.geospatialOption.click()
         break
       case 'Document or Image':
-        await expect(this.imageOption).toBeClickable
-        await (await this.imageOption).click()
+        await expect(this.imageOption).toBeClickable()
+        await this.imageOption.click()
         break
     }
 

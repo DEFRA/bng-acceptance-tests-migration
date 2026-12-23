@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: applicant details checks can now fail
+ */
+
 // window is used in functions that browser.execute runs inside the page
 /* global window */
 const { Given, When, Then } = require('@wdio/cucumber-framework')
@@ -155,7 +160,7 @@ Then('I should see the error {string}', async (message) => {
     throw new Error('Error message element is not displayed.')
   }
 
-  await expect(actualText).toContain(message)
+  expect(actualText).toContain(message)
 })
 
 Then('I should see the error and the error summary displayed', async () => {
@@ -222,9 +227,15 @@ async function confirmApplicantDetails() {
   await pages['check-your-details'].continueButton.waitForExist({
     timeout: 5000
   })
-  await expect(pages['check-your-details'].fullnameValue).not.toBeNull()
-  await expect(pages['check-your-details'].roleValue).not.toBeNull()
-  await expect(pages['check-your-details'].emailValue).not.toBeNull()
+  await expect(pages['check-your-details'].fullnameValue).toHaveText(
+    expect.stringMatching(/\S/)
+  )
+  await expect(pages['check-your-details'].roleValue).toHaveText(
+    expect.stringMatching(/\S/)
+  )
+  await expect(pages['check-your-details'].emailValue).toHaveText(
+    expect.stringMatching(/\S/)
+  )
   await pages['check-your-details'].continueButton.click()
 }
 
@@ -324,7 +335,7 @@ async function completeAddDevelopmentInfoSection(
       break
     }
     default: {
-      throw new Error('Journey ' + journey + " doesn't exist")
+      throw new Error(`Journey ${journey} doesn't exist`)
     }
   }
 }

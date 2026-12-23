@@ -71,7 +71,7 @@ const summaryRows = {
 function summaryValue(label) {
   const getter = summaryRows[label]
   if (!getter) {
-    throw new Error('Summary row ' + label + " doesn't exist")
+    throw new Error(`Summary row ${label} doesn't exist`)
   }
   return checkAndSubmitPage[getter]
 }

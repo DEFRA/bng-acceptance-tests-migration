@@ -1,3 +1,8 @@
+/*
+ * CDP Migration
+ * Changes: removed an unneeded async
+ */
+
 // for attatchments https://github.com/webdriverio-community/wdio-cucumberjs-json-reporter#attachment
 // https://www.npmjs.com/package/cucumber-html-reporter
 // import cucumberJson from "wdio-cucumberjs-json-reporter";
@@ -334,7 +339,7 @@ exports.config = {
    * @param {ITestCaseHookParameter} world    world object containing information on pickle and test step
    * @param {Object}                 context  Cucumber World object
    */
-  beforeScenario: async () => {
+  beforeScenario: () => {
     // Empty this worker's download folder
     const downloadDir = process.env.DOWNLOAD_DIR
     fs.readdirSync(downloadDir).forEach((file) => {

@@ -1,3 +1,9 @@
+/*
+ * CDP Migration
+ * Changes: one shared upload page instead of two; download link check can now
+ *   fail; strict equality; removed unneeded async and await
+ */
+
 const { When, Then } = require('@wdio/cucumber-framework')
 const { join, basename } = require('node:path')
 const pages = require('../page_objects/page_objects')
@@ -23,7 +29,6 @@ const fileListPages = {
   }
 }
 
-let UploadPage = ''
 let filename = ''
 let filePath = ''
 let currentUploadPage = pages['legal-agreement-cc-upload']
@@ -31,7 +36,7 @@ let currentCheckPage = pages['legal-agreement-check']
 
 When('I upload a {string} file', async (document) => {
   // pre steps/pages needed to get to the legal agreement upload page
-  if (document == 'legal-agreement') {
+  if (document === 'legal-agreement') {
     // await pages['register-land-task-list'].addLegalAgreement.click()
     await expect(browser).toHaveTitle(pages['legal-agreement-type'].titleText, {
       containing: true
@@ -50,7 +55,7 @@ When('I upload a {string} file', async (document) => {
 
 When('I try to upload a {string} without choosing a file', async (document) => {
   // pre steps/pages needed to get to the legal agreement upload page
-  if (document == 'legal-agreement') {
+  if (document === 'legal-agreement') {
     // await pages['register-land-task-list'].addLegalAgreement.click()
     await pages['legal-agreement-type'].conservationCovenant.click()
     await pages['legal-agreement-type'].continueButton.click()
@@ -64,15 +69,15 @@ When('I choose and upload the same file', async () => {
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  await UploadPage.govFileUpload.setFiles(filePath)
-  await UploadPage.continueButton.click()
+  await currentUploadPage.govFileUpload.setFiles(filePath)
+  await currentUploadPage.continueButton.click()
 })
 
 Then(
   'I should be able to upload a {string} file with a filetype of {string}',
   async (document, filetype) => {
     // pre steps/pages needed to get to the legal agreement upload page
-    if (document == 'legal-agreement') {
+    if (document === 'legal-agreement') {
       // await pages['register-land-task-list'].addLegalAgreement.click()
       await pages['legal-agreement-type'].conservationCovenant.click()
       await pages['legal-agreement-type'].continueButton.click()
@@ -83,10 +88,10 @@ Then(
     currentUploadPage = UploadPage // Set the active upload page
     currentCheckPage = CheckPage // Set the active Check page
 
-    if (document == 'metric') {
-      filePath = join(__dirname, '../../TestFiles/test_metric.' + filetype)
+    if (document === 'metric') {
+      filePath = join(__dirname, `../../TestFiles/test_metric.${filetype}`)
     } else {
-      filePath = join(__dirname, '../../TestFiles/test_12kb.' + filetype)
+      filePath = join(__dirname, `../../TestFiles/test_12kb.${filetype}`)
     }
 
     // Upload the document and get the filename
@@ -103,7 +108,7 @@ Then('There should be a link to download the {string}', async (_document) => {
   await currentCheckPage.downloadLink.waitForExist({ timeout: 5000 })
   const link = await currentCheckPage.downloadLink
   await expect(link).toHaveText(filename)
-  await expect(link.getAttribute('href')).not.toBeNull()
+  await expect(link).toHaveAttribute('href')
 })
 
 Then('I can download the {string}', async (_document) => {
@@ -116,7 +121,7 @@ Then('I can download the {string}', async (_document) => {
 
   // Wait and check if the file is downloaded
   const fileExists = await browser.waitUntil(
-    async () => await fs.existsSync(downloadPath),
+    () => fs.existsSync(downloadPath),
     {
       timeout: 10000,
       timeoutMsg: 'expected file to be downloaded after 10s'
@@ -137,15 +142,15 @@ Then(
 )
 
 When('I upload a file that contains malware or a virus', async () => {
-  const filePath = join(
+  filePath = join(
     __dirname,
     '../../TestFiles/test_eicar-adobe-acrobat-attachment.pdf'
   )
 
-  await browser.url(UploadPage.path)
+  await browser.url(currentUploadPage.path)
 
-  await UploadPage.govFileUpload.setFiles(filePath)
-  await UploadPage.continueButton.click()
+  await currentUploadPage.govFileUpload.setFiles(filePath)
+  await currentUploadPage.continueButton.click()
 })
 
 When(
@@ -155,7 +160,7 @@ When(
     currentUploadPage = UploadPage // Set the active upload page
     currentCheckPage = CheckPage // Set the active upload check page
 
-    const filePath = join(__dirname, '../../TestFiles/test.txt')
+    filePath = join(__dirname, '../../TestFiles/test.txt')
     await browser.url(UploadPage.path)
 
     await UploadPage.govFileUpload.setFiles(filePath)
@@ -168,8 +173,8 @@ Then('I should not be able to upload the file', async () => {
 })
 
 Then('I am informed that the file is empty', async () => {
-  await UploadPage.errorMsg.waitForExist({ timeout: 5000 })
-  await expect(UploadPage.errorMsg).toHaveText(
+  await currentUploadPage.errorMsg.waitForExist({ timeout: 5000 })
+  await expect(currentUploadPage.errorMsg).toHaveText(
     expect.stringContaining('The selected file is empty')
   )
 })
@@ -177,16 +182,16 @@ Then('I am informed that the file is empty', async () => {
 Then(
   'I am informed that the selected file does not have enough data',
   async () => {
-    await UploadPage.errorMsg.waitForExist({ timeout: 5000 })
-    await expect(UploadPage.errorMsg).toHaveText(
+    await currentUploadPage.errorMsg.waitForExist({ timeout: 5000 })
+    await expect(currentUploadPage.errorMsg).toHaveText(
       expect.stringContaining('The selected file does not have enough data')
     )
   }
 )
 
 Then('I am informed that the selected file is not a valid Metric', async () => {
-  await UploadPage.errorMsg.waitForExist({ timeout: 5000 })
-  await expect(UploadPage.errorMsg).toHaveText(
+  await currentUploadPage.errorMsg.waitForExist({ timeout: 5000 })
+  await expect(currentUploadPage.errorMsg).toHaveText(
     expect.stringContaining('The selected file is not a valid Metric')
   )
 })
@@ -236,20 +241,20 @@ When('I choose an empty {string} file', async (document) => {
 
   switch (document) {
     case 'metric': {
-      UploadPage = pages['metric-upload']
+      currentUploadPage = pages['metric-upload']
       filePath = join(__dirname, '../../TestFiles/test_empty_non_metric.xlsx')
       break
     }
     case 'land-ownership': {
-      UploadPage = pages['land-ownership-upload']
+      currentUploadPage = pages['land-ownership-upload']
       break
     }
     case 'land-boundary': {
-      UploadPage = pages['land-boundary-upload']
+      currentUploadPage = pages['land-boundary-upload']
       break
     }
     case 'legal-agreement': {
-      UploadPage = pages['legal-agreement-upload']
+      currentUploadPage = pages['legal-agreement-upload']
       break
     }
   }
@@ -257,10 +262,10 @@ When('I choose an empty {string} file', async (document) => {
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  await browser.url(UploadPage.path)
+  await browser.url(currentUploadPage.path)
 
-  await UploadPage.govFileUpload.setFiles(filePath)
-  await UploadPage.continueButton.click()
+  await currentUploadPage.govFileUpload.setFiles(filePath)
+  await currentUploadPage.continueButton.click()
 })
 
 When('I choose a metric file with no data', async () => {
@@ -269,22 +274,20 @@ When('I choose a metric file with no data', async () => {
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
 
-  await browser.url(pages['metric-upload'].path)
+  currentUploadPage = pages['metric-upload']
+  await browser.url(currentUploadPage.path)
 
-  await pages['metric-upload'].govFileUpload.setFiles(filePath)
-  await pages['metric-upload'].continueButton.click()
+  await currentUploadPage.govFileUpload.setFiles(filePath)
+  await currentUploadPage.continueButton.click()
 })
 
 When('I upload a {string} file of {word}', async (document, filesize) => {
   const { UploadPage } = setUploadPagesForDocument(document)
-  filePath = join(
-    __dirname,
-    '../../TestFiles/test_' + filesize + '_decimal.pdf'
-  )
+  filePath = join(__dirname, `../../TestFiles/test_${filesize}_decimal.pdf`)
   filename = await uploadFileForDocument(UploadPage, filePath)
 })
 
-Then('The original document should be deleted', async function () {
+Then('The original document should be deleted', function () {
   return 'pending'
 })
 
