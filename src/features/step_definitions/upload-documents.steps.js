@@ -1,7 +1,9 @@
 /*
  * CDP Migration
  * Changes: one shared upload page instead of two; download link check can now
- *   fail; strict equality; removed unneeded async and await
+ *   fail; the check that a file was not uploaded waits for the error and uses
+ *   the right page; metric version upload step moved here; strict equality;
+ *   removed unneeded async and await
  */
 
 const { When, Then } = require('@wdio/cucumber-framework')
@@ -169,7 +171,11 @@ When(
 )
 
 Then('I should not be able to upload the file', async () => {
-  expect(await browser.getTitle()).not.toContain(currentCheckPage.titleText)
+  // Wait for the reply to the upload, or the title is still the upload page's
+  await currentUploadPage.errorMsg.waitForExist({ timeout: 5000 })
+  await expect(browser).not.toHaveTitle(currentCheckPage.titleText, {
+    containing: true
+  })
 })
 
 Then('I am informed that the file is empty', async () => {
@@ -239,25 +245,13 @@ When('I confirm the correct file', async () => {
 When('I choose an empty {string} file', async (document) => {
   filePath = join(__dirname, '../../TestFiles/test_1k_empty.pdf')
 
-  switch (document) {
-    case 'metric': {
-      currentUploadPage = pages['metric-upload']
-      filePath = join(__dirname, '../../TestFiles/test_empty_non_metric.xlsx')
-      break
-    }
-    case 'land-ownership': {
-      currentUploadPage = pages['land-ownership-upload']
-      break
-    }
-    case 'land-boundary': {
-      currentUploadPage = pages['land-boundary-upload']
-      break
-    }
-    case 'legal-agreement': {
-      currentUploadPage = pages['legal-agreement-upload']
-      break
-    }
+  if (document === 'metric') {
+    filePath = join(__dirname, '../../TestFiles/test_empty_non_metric.xlsx')
   }
+
+  const { UploadPage, CheckPage } = setUploadPagesForDocument(document)
+  currentUploadPage = UploadPage // Set the active upload page
+  currentCheckPage = CheckPage // Set the active Check page
 
   const group = filePath.split('\\')
   filename = basename(group[group.length - 1])
@@ -275,10 +269,33 @@ When('I choose a metric file with no data', async () => {
   filename = basename(group[group.length - 1])
 
   currentUploadPage = pages['metric-upload']
+  currentCheckPage = pages['metric-check']
   await browser.url(currentUploadPage.path)
 
   await currentUploadPage.govFileUpload.setFiles(filePath)
   await currentUploadPage.continueButton.click()
+})
+
+When('I choose to upload a {string} metric file', async (version) => {
+  currentUploadPage = pages['metric-upload']
+  currentCheckPage = pages['metric-check']
+
+  switch (version) {
+    case '3.0': {
+      filePath = join(__dirname, '../../TestFiles/test_metric_3.0.xlsm')
+      break
+    }
+    case '4.0': {
+      filePath = join(__dirname, '../../TestFiles/test_metric_4.0.xlsm')
+      break
+    }
+    case 'Draft 4.1': {
+      filePath = join(__dirname, '../../TestFiles/test_metric_draft_4.1.xlsm')
+      break
+    }
+  }
+
+  filename = await uploadFileForDocument(currentUploadPage, filePath)
 })
 
 When('I upload a {string} file of {word}', async (document, filesize) => {

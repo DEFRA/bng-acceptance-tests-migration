@@ -1,6 +1,6 @@
 /*
  * CDP Migration
- * Changes: removed an unneeded async
+ * Changes: removed an unneeded async; title check waits for the page to load
  */
 
 const { When, Then } = require('@wdio/cucumber-framework')
@@ -15,7 +15,7 @@ When('I login to the Government Gateway', async () => {
   await $('h1').waitForExist({ timeout: 5000 })
 
   // assert against the page title
-  expect(await browser.getTitle()).toContain(LoginPage.titleText)
+  await expect(browser).toHaveTitle(LoginPage.titleText, { containing: true })
 
   // user associated to just an individual
   await LoginPage.login(username, password)

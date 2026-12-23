@@ -1,6 +1,7 @@
 /*
  * CDP Migration
- * Changes: applicant details checks can now fail
+ * Changes: applicant details checks can now fail; the 404 title check waits for
+ *   the page to load
  */
 
 // window is used in functions that browser.execute runs inside the page
@@ -39,7 +40,7 @@ When(
   /^I (?:am|should be) (?:shown|on|returned to) the "(.*)" page$/,
   async (page) => {
     if (page === '404') {
-      expect(await browser.getTitle()).toContain('Page not found')
+      await expect(browser).toHaveTitle('Page not found', { containing: true })
     } else {
       await expect(browser).toHaveTitle(pages[page].titleText, {
         containing: true

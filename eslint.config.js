@@ -52,7 +52,18 @@ module.exports = defineConfig([
       eqeqeq: 'error',
       'no-shadow': 'error',
       'no-var': 'error',
-      'prefer-template': 'error'
+      'prefer-template': 'error',
+      // Catches a check with its () missing, which never runs
+      'no-unused-expressions': 'error',
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'browser',
+          property: 'getTitle',
+          message:
+            'It reads the title once, without waiting for the page to load. Use expect(browser).toHaveTitle() instead.'
+        }
+      ]
     }
   },
 
